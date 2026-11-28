@@ -479,6 +479,7 @@ blockquote.more {
   &::before, > .more-title { color: #8cbcff; }
 }
 blockquote.note, p.note {
+  background-color: #0808;
   &::before, > .note-title { color: #8cbcff; }
 }
 [data-color-scheme="light"] {
