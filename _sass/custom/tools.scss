@@ -79,6 +79,11 @@ table#tool {
     color: inherit;
     background: var(--tool-output-bg);
   }
+  textarea.start-gcode {
+    min-height: 8rem;
+    height: auto;
+    resize: vertical;
+  }
 
   input, select { font-size: 100%; }
   input[type="number"] { width: 7.5rem; }

@@ -13,9 +13,6 @@ layout: tool
 <div id="calibpat" class="tool-page">
       <h1>Input Shaping Calibration Pattern</h1>
       <p><i>Based on the excellent work of <a href="//github.com/tombrazier">@tombrazier</a></i></p>
-<blockquote class="warning" markdown="1">
-Caution! Only for Cartesian printers. CoreXY kinematics are not yet tested.
-</blockquote>
       <p>Use this form to generate G-code that you can use to calibrate your Input Shaping Damping Frequency and Zeta/Damping factor. Default values apply to standard PLA filament and a 0.4mm nozzle.</p>
       <p>The generated G-code files print Frequency Sweeps (zigzag patterns with increasing speeds) to find Resonant Frequencies (frequencies to dampen) and Zeta/Damping Factors for the X axis (left-to-right) and Y axis (front-to-back).</p>
       <p>Three separate G-code files are generated for download:</p>
@@ -46,6 +43,10 @@ Caution! Only for Cartesian printers. CoreXY kinematics are not yet tested.
           <tr>
             <th><label for="PRINTER">Printer Name</label></th>
             <td><input name="PRINTER" id="PRINTER" value="printer name" /></td>
+          </tr>
+          <tr>
+            <th><label for="START_GCODE">Start G-code</label></th>
+            <td colspan="2"><textarea name="START_GCODE" id="START_GCODE" class="start-gcode" rows="8"></textarea></td>
           </tr>
           <tr>
             <th><label for="FILAMENT_DIAMETER">Filament Diameter</label></th>

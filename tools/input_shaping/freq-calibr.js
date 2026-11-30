@@ -130,6 +130,8 @@ G92 E0 ; Reset extruder distance
 M900 K0 ; Linear advance off
 M106 S${Math.round(FAN_SPEED * 2.55)} ; Fan speed
 `;
+  var prefix_script = $('#START_GCODE').val();
+  if (prefix_script && !prefix_script.endsWith('\n')) prefix_script += '\n';
 
   var end_script = `; -------------------------------------------
 ; FINISH
@@ -152,13 +154,16 @@ M501 ; Load settings from EEPROM
   try {
     let lines = generatePattern(settings);
 
-    let freq = '; ### Marlin IS Calibration Damping Frequency Pattern ###\n' +
+    let freq = prefix_script +
+               '; ### Marlin IS Calibration Damping Frequency Pattern ###\n' +
                start_script +
                'M593 F0 ; input shaping off\n' +
                lines['freq'] + end_script;
-    let zeta_x_script = '; ### Marlin IS Calibration Zeta/Damping Factor X Pattern ###\n' +
+    let zeta_x_script = prefix_script +
+                        '; ### Marlin IS Calibration Zeta/Damping Factor X Pattern ###\n' +
                         start_script + lines['zeta_x'] + end_script;
-    let zeta_y_script = '; ### Marlin IS Calibration Zeta/Damping Factor X Pattern ###\n' +
+    let zeta_y_script = prefix_script +
+                        '; ### Marlin IS Calibration Zeta/Damping Factor X Pattern ###\n' +
                         start_script + lines['zeta_y'] + end_script;
 
     gcodeOut.value = freq;
