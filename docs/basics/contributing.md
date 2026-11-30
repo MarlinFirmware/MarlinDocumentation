@@ -19,9 +19,9 @@ The core Marlin team consists of a few maintainers who review contributions, dis
 ## Ways to contribute
 
 ### Donate
-Marlin is currently maintained by [Scott Lahteine](//www.thinkyhead.com/donate-to-marlin) aka [@thinkyhead](//github.com/thinkyhead/) who maintains the *Marlin Test Lab* in Austin, TX and is responsible for reviewing and passing all Marlin contributions, maintaining documentation, and hosting the [Marlin Facebook Group](//www.facebook.com/groups/marlinfirmware) and [Marlin Discord](//discord.com/servers/marlin-firmware-461605380783472640).
+Maintaining Marlin is a full-time job that requires our total attention. Every day [@thinkyhead](//thinkyhead.com) and the Marlin minions review contributions, write code, update documentation, and oversee the [Facebook Group](//www.facebook.com/groups/marlinfirmware), and [Discord](//discord.com/servers/marlin-firmware-461605380783472640).
 
-Your sponsorship keeps the project alive and helps to support the development, testing, and evolution of this ambitious open source multi-platform 3D printing firmware. Several options are available:
+Your one-time donation or monthly sponsorship supports a valuable project with an exciting future. Help us bring Marlin to the Moon! Several options are available:
 
 - <span class="fa-brands fa-github"></span> [Github Sponsors](//github.com/sponsors/thinkyhead)
 - <span class="fa-brands fa-patreon"></span> [Patreon](//www.patreon.com/thinkyhead)
@@ -30,16 +30,19 @@ Your sponsorship keeps the project alive and helps to support the development, t
 - $$ [GoFundMe](//www.gofundme.com/marlin-firmware)
 
 ### Report bugs
-- Read [Reporting Bugs](/docs/development/reporting_bugs.html) first. It shows how to write a report that can be fixed.
-- Use the community links below for help with configuration and troubleshooting.
-- Submit your **[Confirmed Bugs](/docs/development/reporting_bugs.html)** to the [Issue Queue](//github.com/MarlinFirmware/Marlin/issues/new?labels=Bug%3A+Potential+%3F&template=bug_report.yml&title=%5BBUG%5D+%28bug+summary%29). Search the Issue Queue first!
+- Update to the latest firmware to see if the bug still exists.
+- Use the Support links below to get help fixing the issue or to confirm the bug is real.
+- Search the [Issue Queue](//github.com/MarlinFirmware/Marlin/issues) to see if the bug was already reported.
+- Read [Reporting Bugs](/docs/development/reporting_bugs.html) for guidance on writing a good bug report.
+- Now you're ready to [Submit a Bug Report](//github.com/MarlinFirmware/Marlin/issues/new?labels=Bug%3A+Potential+%3F&template=bug_report.yml&title=%5BBUG%5D+).
 
 ### Request features
-- Read **[Requesting Features](/docs/development/feature_request.html)** first for the full details.
-- Submit your **[Feature Requests](/docs/development/feature_request.html)** to the [Issue Queue](//github.com/MarlinFirmware/Marlin/issues/new?labels=T%3A+Feature+Request&template=feature_request.yml&title=%5BFR%5D+%28feature+summary%29). Search the Issue Queue first!
+- Search the [Issue Queue](//github.com/MarlinFirmware/Marlin/issues) to see if the feature has already been requested.
+- Read **[Requesting Features](/docs/development/feature_request.html)** for guidance on writing a request.
+- Gather your ideas and [Submit a Feature Request](//github.com/MarlinFirmware/Marlin/issues/new?labels=T%3A+Feature+Request&template=feature_request.yml&title=%5BFR%5D+).
 
 ### Submit code
-If you know C or C++ and can help to patch bugs, fix typos, or just add helpful comments, we welcome your expertise. See "[Contributing Code](/docs/development/getting_started_pull_requests.html)" to find out how to submit code.
+We welcome your expertise! If you (or your helpful assistant) knows C / C++ please share your amazing new features, long overdue improvements, and patches for bugs and typos. See "[Contributing Code](/docs/development/getting_started_pull_requests.html)" for details.
 
 - Submit **Bug Fixes** and **New Features** as Pull Requests to the ([bugfix-2.1.x](//github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x)) branch.
 - Follow the [Coding Standards](/docs/development/coding_standards.html) to gain points with the maintainers.
