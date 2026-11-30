@@ -20,6 +20,7 @@
 // Settings version of localStorage
 // Increase if default settings are changed / amended
 const SETTINGS_VERSION = '1.0';
+var defaultStartGcode = '';
 
 function genGcode() {
 
@@ -78,7 +79,7 @@ function genGcode() {
   };
 
   // Start G-code for pattern
-  var start_script = `; -------------------------------------------
+  var generated_start_gcode = `; -------------------------------------------
 ;
 ; Printer: ${PRINTER}
 ; Created: ${new Date()}
@@ -130,6 +131,11 @@ G92 E0 ; Reset extruder distance
 M900 K0 ; Linear advance off
 M106 S${Math.round(FAN_SPEED * 2.55)} ; Fan speed
 `;
+  if ($('#START_GCODE').val() === defaultStartGcode || !$('#START_GCODE').val()) {
+    $('#START_GCODE').val(generated_start_gcode);
+    defaultStartGcode = generated_start_gcode;
+  }
+  var start_script = $('#START_GCODE').val();
 
   var end_script = `; -------------------------------------------
 ; FINISH
@@ -624,6 +630,9 @@ $(() => {
       for (let f of cfields) $(`#${f}`).prop('checked', settings[f]);
     }
   }
+
+  genGcode();
+  defaultStartGcode = $('#START_GCODE').val();
 
   // Focus the first field
   $('#tool input:first').focus();
