@@ -10,7 +10,13 @@ back_to_top: true
 
 # Step Generation
 
-The stepper interrupt turns every planned move into step pulses on the motors. Three settings change how those pulses are produced or limited: multistepping lets the interrupt send several steps per call when the step rate is high, adaptive step smoothing improves timing at low step rates, and the XY frequency limit slows down short zigzag moves that reverse direction too quickly. None of them changes the path a move takes. They change how smoothly and how fast the steps are delivered, and the last one can reduce the speed of a print.
+The stepper interrupt turns every planned move into step pulses on the motors. Three settings change how those pulses are produced or limited:
+
+- Multistepping lets the interrupt send several steps per call when the step rate is high.
+- Adaptive Step Smoothing improves timing at low step rates.
+- The XY Frequency Limit slows down short zigzag moves that reverse too rapidly.
+
+None of these options changes the move path, only how smoothly and how fast the steps are delivered. The XY Frequency Limit can reduce the speed of a print.
 
 Most users leave these at their defaults. Read this page when you want higher feedrates on a slow board, when multi-axis diagonals sound rough at low speed, or when small zigzag infill shakes the frame.
 
@@ -30,9 +36,9 @@ A higher limit allows higher step rates on a slow board, but each burst of steps
 
 ## Adaptive step smoothing
 
-Adaptive step smoothing ([`ADAPTIVE_STEP_SMOOTHING`](/docs/settings/motion.html#ADAPTIVE_STEP_SMOOTHING)) raises the timing resolution of multi-axis moves at low step frequencies. Without it, the steps of two axes that move at different rates can fall close together, which is heard as a buzz and can leave marks on the surface. The option is off by default. The `Configuration_adv.h` comment describes it as most useful below about 1 kHz on AVR boards and about 10 kHz on 32-bit boards.
+Adaptive Step Smoothing ([`ADAPTIVE_STEP_SMOOTHING`](/docs/settings/motion.html#ADAPTIVE_STEP_SMOOTHING)) raises the timing resolution of multi-axis moves at low step frequencies. Without it, the steps of two axes that move at different rates can fall close together, which is heard as a buzz and can leave marks on the surface. The option is off by default. It's most useful at rates under about 1 kHz on AVR boards and about 10 kHz on 32-bit boards.
 
-Smoothing needs standard motion. It is removed from the build when [`NO_STANDARD_MOTION`](/docs/settings/motion_control.html#NO_STANDARD_MOTION) is enabled. On the [`DWIN_LCD_PROUI`](/docs/settings/lcd.html#DWIN_LCD_PROUI) display, Marlin also builds a toggle for it, so you can switch it on or off from the menu.
+Since ASS is part of standard motion it's not available with [`NO_STANDARD_MOTION`](/docs/settings/motion_control.html#NO_STANDARD_MOTION) enabled. The [`DWIN_LCD_PROUI`](/docs/settings/lcd.html#DWIN_LCD_PROUI) includes a toggle so you can switch it on or off. (The only runtime toggle available at this time.)
 
 ## XY frequency limit
 
