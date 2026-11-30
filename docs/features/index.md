@@ -37,6 +37,7 @@ repeated here.
 - [Fixed Time Motion](/docs/features/ft_motion.html): an alternative stepping engine for smoother, quieter motion on 32-bit boards.
 - [Junction Deviation](/docs/features/junction_deviation.html): how cornering speed is decided, and how to tune it.
 - [Motion Limits](/docs/features/motion_limits.html): acceleration, jerk, feedrate limits and minimum segment time, and where M201 to M205 set them.
+- [Step Generation](/docs/features/step_generation.html): multistepping, adaptive step smoothing and the XY frequency limit that slows zigzag infill, with M201 F and S.
 - [Firmware Retract](/docs/features/fwretract.html): G10/G11 retraction with Z hop, swap retract for tool changes, and auto-retract, tunable without reslicing.
 
 ## Temperature and safety
