@@ -43,8 +43,10 @@ the full option list is on the [Homing](/docs/settings/homing.html) settings pag
   with [`M119`](/docs/gcode/M119.html) before the first `G28` ([see below](#verifying-the-endstops-before-you-home)).
 - Homing Z with a probe needs `Z_HOME_DIR -1` and, in almost every case,
   [`Z_SAFE_HOMING`](/docs/settings/homing.html#Z_SAFE_HOMING). `HOME_Z_FIRST` can't be used with a probe, and
-  `DISABLE_X`/`DISABLE_Y`/`DISABLE_Z` can't be combined with `Z_SAFE_HOMING` or `HOME_AFTER_DEACTIVATE`; the firmware
-  refuses to compile these combinations.
+  `DISABLE_X`/`DISABLE_Y`/`DISABLE_Z` can't be combined with `Z_SAFE_HOMING` or `HOME_AFTER_DEACTIVATE`, `DISABLE_Z`
+  can't be combined with `Z_IDLE_HEIGHT`, and `DISABLE_[XYZ]` can't be combined with DELTA or AXEL_TPARA kinematics,
+  because those axes must hold their position when the steppers are unpowered. The firmware refuses to compile these
+  combinations.
 
 ## What G28 does
 
@@ -72,9 +74,10 @@ order, a full `G28` on a Cartesian or CoreXY printer does this:
    ([see below](#z-safe-homing)). The Z home is the only one that deploys and stows a probe.
 5. **Sets the position** of each homed axis as it finishes ([see below](#the-home-position)) and reports the result the
    way [`M114`](/docs/gcode/M114.html) does.
-6. **Moves Z up again** after a Z-min home, to [`Z_AFTER_HOMING`](/docs/settings/homing.html#Z_AFTER_HOMING) if it is
-   defined or back to `Z_CLEARANCE_FOR_HOMING` if not. So after `G28` the nozzle normally rests about 5 mm above the
-   bed with the display showing `Z 5.00`, not `Z 0.00`. [`XY_AFTER_HOMING`](/docs/settings/homing.html#XY_AFTER_HOMING)
+6. **Moves Z after a Z-min home.** If [`Z_AFTER_HOMING`](/docs/settings/homing.html#Z_AFTER_HOMING) is defined, Z moves
+   to that height, up or down. If it is not defined, Z is raised to `Z_CLEARANCE_FOR_HOMING` only when it is below that
+   height, and is never lowered. So after `G28` the nozzle normally rests about 5 mm above the bed with the display
+   showing `Z 5.00`, not `Z 0.00`. [`XY_AFTER_HOMING`](/docs/settings/homing.html#XY_AFTER_HOMING)
    then moves to an XY parking spot, and [`EVENT_GCODE_AFTER_HOMING`](/docs/settings/homing.html#EVENT_GCODE_AFTER_HOMING)
    runs any commands you want after every `G28` (see [Custom Commands](/docs/features/custom_commands.html) for how event scripts run). It does not run when `G28 O` finds nothing to home.
 7. **Restores bed leveling** only if you ask for it ([see below](#bed-leveling-after-g28)).
