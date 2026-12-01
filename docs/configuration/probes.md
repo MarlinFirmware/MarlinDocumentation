@@ -52,7 +52,7 @@ In general, on deltabots the probe should be connected to the unused Z-Min endst
 
 ### 2. Probe Type
 
-What kind of probe do you have?
+What kind of probe do you have? For how each type works and when to use it, see [Bed Probes](/docs/features/probes.html).
 
 #### FIX_MOUNTED_PROBE
 ![Fixed Probe - EZABL](/assets/images/config/fixed_probe_EZABL.png){: .floater.framed}
@@ -83,9 +83,23 @@ This is a popular solution on deltas. A spare Allen key is used with an endstop 
 #### PROBE_MANUALLY
 The bed-nozzle distance can be measured without a probe by following a [manual procedure](/docs/features/mesh_bed_leveling.html). The nozzle moves to each point and pauses. You adjust the Z height so that the nozzle is touching the bed. Once the Z height is adjusted, you tell the machine to go to the next point. Continue until all points are probed. This option can be used with all Auto Bed Leveling options except UBL, which is freestanding.
 
-#### Other
+#### RACK_AND_PINION_PROBE
+Enable this option for a probe that is pushed out and pulled back by the travel of the X axis. Set `Z_PROBE_DEPLOY_X` and `Z_PROBE_RETRACT_X` to the X positions where the probe deploys and retracts. See [Bed Probes](/docs/features/probes.html#rack-and-pinion-probe).
 
-See [Other Probe Types](/docs/features/probe_types.html) for the docking sled, rack-and-pinion, magnetically mounted, MagLev, Touch-MI, BD Sensor, and MicroProbe types.
+#### MAG_MOUNTED_PROBE
+Enable this option for a magnetically mounted probe, such as Euclid or Klicky, that is picked up from a dock. The dock moves are set by `MAG_MOUNTED_DEPLOY_1` through `MAG_MOUNTED_DEPLOY_5` and `MAG_MOUNTED_STOW_1` through `MAG_MOUNTED_STOW_5`. Start from the example configuration for your printer. Optional servo control uses `MAG_MOUNTED_PROBE_SERVO_NR` and `MAG_MOUNTED_PROBE_SERVO_ANGLES`. See [Bed Probes](/docs/features/probes.html#magnetically-mounted-probe).
+
+#### MAGLEV4
+Enable this option for a MagLev V4 probe. Set `MAGLEV_TRIGGER_PIN` to the pin that drives the probe's electromagnet, and leave `MAGLEV_TRIGGER_DELAY` at its default unless the probe documentation says otherwise. See [Bed Probes](/docs/features/probes.html#maglev-v4).
+
+#### TOUCH_MI_PROBE
+Enable this option for a Touch-MI probe. Set `TOUCH_MI_RETRACT_Z` to the height the probe rises to when stowed. If the magnet is on the right side of the bed, set `TOUCH_MI_DEPLOY_XPOS`. See [Bed Probes](/docs/features/probes.html#touch-mi).
+
+#### BD_SENSOR
+Enable this option for a Bed Distance (BD) Sensor. The sensor needs its own library and I²C wiring. See [Bed Probes](/docs/features/probes.html#bed-distance-bd-sensor).
+
+#### BIQU_MICROPROBE
+Enable `BIQU_MICROPROBE_V1` or `BIQU_MICROPROBE_V2` to match your probe version. Set `PROBE_ENABLE_PIN` for your board, and check that `Z_MIN_PROBE_ENDSTOP_HIT_STATE` matches your version. See [Bed Probes](/docs/features/probes.html#biqu-microprobe).
 
 ### 3. Other Probe Options
 
