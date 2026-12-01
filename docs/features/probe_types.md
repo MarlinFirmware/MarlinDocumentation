@@ -1,6 +1,6 @@
 ---
 title: Other Probe Types
-description: 'Probe types other than BLTouch: MagLev4, Touch-MI, BD Sensor, BIQU MicroProbe, the sled, rack-and-pinion and magnetically mounted probes, with their requirements and deploy and stow moves.'
+description: 'Probe types other than BLTouch: MagLev V4, Touch-MI, BD Sensor, BIQU MicroProbe, sled, rack-and-pinion and magnetically mounted probes.'
 parent: Features
 nav_order: 45
 layout: article
@@ -9,104 +9,88 @@ back_to_top: true
 author: perkins
 ---
 
-Marlin supports several probes beyond the switch and BLTouch types. Each one is selected with a single option in `Configuration.h`. This article covers the probe types that have their own deploy and stow moves or special requirements. For the simpler types (fixed switch, nozzle as probe, solenoid, servo endstop, Allen key, manual), see [Probe Configuration](/docs/configuration/probes.html). For the BLTouch, see the [BLTouch Probe](/docs/features/bltouch.html) article.
+Marlin supports several probes beyond the switch and BLTouch types. This article covers the types that need a few extra settings or that move into position on their own. For the simpler types, see [Probe Configuration](/docs/configuration/probes.html). For the BLTouch, see the [BLTouch Probe](/docs/features/bltouch.html) article.
 
 ## When this applies
 
-Use this article when your probe is one of these:
+Use this article if your probe is one of these:
 
 - A **MagLev V4** probe, released by an electromagnet.
 - A **Touch-MI** probe, unlocked by a magnet at the edge of the bed.
-- A **Bed Distance (BD) Sensor**, a non-contact I²C sensor.
-- A **BIQU MicroProbe**, a solenoid-driven probe in two versions.
+- A **Bed Distance (BD) Sensor**, a non-contact sensor.
+- A **BIQU MicroProbe**.
 - A **sled** probe that the X carriage picks up from a dock.
 - A **rack-and-pinion** probe that is pushed out and pulled back by X travel.
-- A **magnetically mounted** probe such as Euclid or Klicky, optionally with a servo.
+- A **magnetically mounted** probe such as Euclid or Klicky.
 
-## One probe type at a time
+## Choose one probe type
 
-Enable only one probe type. The firmware counts the enabled options in `SanityCheck.h` and refuses to compile if more than one is set, with the message `Please enable only one probe option`. This list includes `BLTOUCH`, `PROBE_MANUALLY`, `FIX_MOUNTED_PROBE`, `NOZZLE_AS_PROBE` and `SOLENOID_PROBE`, not only the types on this page.
+Enable only one probe type in `Configuration.h`. If you enable more than one, the build stops with an error message.
 
-## How the firmware uses a probe type
+## How the probe is moved
 
-All probe types share the same two entry points, `Probe::deploy()` and `Probe::stow()`, which call `Probe::set_deployed()` in `probe.cpp`. The probe type only supplies the moves that happen inside them:
-
-- **Deploy** moves the probe into position. For most types this is a set of motion moves, and for MagLev it is a timed pulse on a pin.
-- **Stow** returns the probe to its parked position so the nozzle is clear of the bed.
-
-Set `PAUSE_BEFORE_DEPLOY_STOW` if you want Marlin to pause and wait for you to confirm each deploy and stow. The message shown is the manual deploy or stow prompt. This is useful when you're testing a new probe or a manual deploy.
+Some probes must be moved into position before they can probe, and returned afterward. Marlin does this for you using the settings for your probe type. Some types need no movement at all.
 
 ## MagLev V4
 
-The MagLev V4 probe by MDD is deployed and activated by powering a built-in electromagnet, which Marlin drives from one output pin.
-
-- Enable `MAGLEV4` and set `MAGLEV_TRIGGER_PIN` to the output that drives the coil. The compile fails without the pin.
-- `MAGLEV_TRIGGER_DELAY` (default `15`) is how long the pin stays high to release the probe. The configuration comment warns that changing this risks overheating the coil.
-- Deploy pulses the pin high for the delay, then low. Stow calls `maglev_idle()`, which raises Z to 10 mm if it is lower, so the nozzle is clear before the next move.
+- Enable `MAGLEV4`.
+- Set `MAGLEV_TRIGGER_PIN` to the pin that powers the probe's magnet. The build fails without it.
+- `MAGLEV_TRIGGER_DELAY` sets how long the magnet is energized to release the probe. The default is 15. Do not raise it without checking the probe's documentation, because a longer pulse can overheat the coil.
 - Requires `Z_SAFE_HOMING`.
 
 ## Touch-MI
 
-Touch-MI is deployed and activated by moving the X axis onto a magnet at the edge of the bed.
-
-- Enable `TOUCH_MI_PROBE`. It requires `Z_SAFE_HOMING`, `TOUCH_MI_RETRACT_Z` (the height the probe retracts to; default `0.5`), and `Z_CLEARANCE_FOR_HOMING` of at least 10.
-- It also requires `BABYSTEPPING` with `BABYSTEP_ZPROBE_OFFSET`, `Z_AFTER_PROBING` disabled, and an LCD controller or `EMERGENCY_PARSER`. The endstop hit-state rules for Touch-MI are enforced in `SanityCheck.h`.
-- By default the magnet is on the left and the deploy move goes to `X_MIN_POS`. For a magnet on the right, set `TOUCH_MI_DEPLOY_XPOS` (for example `(X_MAX_BED + 2)`). `TOUCH_MI_MANUAL_DEPLOY` replaces the move with an LCD prompt for a manual deploy.
-- Stow turns off the Z probe endstop, moves down to `TOUCH_MI_RETRACT_Z`, then returns to the previous Z.
+- Enable `TOUCH_MI_PROBE`.
+- Requires `Z_SAFE_HOMING`, `BABYSTEPPING` with `BABYSTEP_ZPROBE_OFFSET`, and `Z_AFTER_PROBING` turned off.
+- Set `TOUCH_MI_RETRACT_Z` to the height the probe rises to when stowed. The default is 0.5.
+- Set `Z_CLEARANCE_FOR_HOMING` to 10 or more.
+- By default the magnet is on the left side of the bed. For a magnet on the right, set `TOUCH_MI_DEPLOY_XPOS`, for example `(X_MAX_BED + 2)`.
+- Set `TOUCH_MI_MANUAL_DEPLOY` if you prefer to deploy the probe by hand, using a prompt on the display.
 
 ## BD Sensor
 
-The Bed Distance sensor measures the distance from the nozzle to the bed through I²C instead of touching the bed.
-
-- Enable `BD_SENSOR`. Its configuration comment says it needs the `Panda_SoftMasterI2C` library and uses the I²C port.
-- `BD_SENSOR_PROBE_NO_STOP` makes the machine probe without stopping at each point.
-- It cannot be combined with another probe type (see the rule above).
+- Enable `BD_SENSOR`.
+- The sensor needs its own library and a connection to the I²C port. Follow the instructions that come with the sensor.
+- `BD_SENSOR_PROBE_NO_STOP` lets the printer probe without stopping at each point.
 
 ## BIQU MicroProbe
 
-The MicroProbe is a lightweight, solenoid-driven probe. Two versions exist, and they differ in the state of their trigger output.
-
-- `BIQU_MICROPROBE_V1` triggers HIGH. `BIQU_MICROPROBE_V2` triggers LOW.
-- It requires `PROBE_ENABLE_DISABLE` and a `PROBE_ENABLE_PIN`.
-- `Z_MIN_PROBE_ENDSTOP_HIT_STATE` must match the version. For V1 it is `HIGH`, or `LOW` when `INVERTED_PROBE_STATE` is enabled. For V2 it is `LOW`, or `HIGH` when `INVERTED_PROBE_STATE` is enabled. `SanityCheck.h` reports a mismatch.
+- Enable `BIQU_MICROPROBE_V1` or `BIQU_MICROPROBE_V2`, matching your probe version.
+- Requires `PROBE_ENABLE_DISABLE` and a `PROBE_ENABLE_PIN` defined for your board.
+- Set `Z_MIN_PROBE_ENDSTOP_HIT_STATE` to match your version. V1 is `HIGH`, and V2 is `LOW`. If you have enabled `INVERTED_PROBE_STATE`, reverse both values.
 
 ## Sled
 
-A sled-mounted probe, such as the design by Charles Bell, is a switch on a sled that the X carriage docks and picks up at the end of the X axis.
-
-- Enable `Z_PROBE_SLED`. It cannot be used with DELTA kinematics.
-- `SLED_DOCKING_OFFSET` (default `0`) is how far past `X_MAX_POS` the X axis travels to pick up the sled. The configuration comment suggests leaving it at 0 or increasing it if the sled does not capture reliably.
-- Stow moves X to dock the sled, then releases it. If `SOL1_PIN` is available and `EXT_SOLENOID` is not enabled, the solenoid on `SOL1_PIN` engages and releases the sled.
+- Enable `Z_PROBE_SLED`.
+- Not available on delta printers.
+- `SLED_DOCKING_OFFSET` sets how far past `X_MAX_POS` the X axis travels to pick up the sled. The default is 0. If the sled does not reliably attach, try a small positive value.
 
 ## Rack-and-pinion
 
-A rack-and-pinion probe, such as the design on the Wilson II, deploys and retracts with X travel alone.
-
-- Enable `RACK_AND_PINION_PROBE`. It requires both `Z_PROBE_DEPLOY_X` and `Z_PROBE_RETRACT_X`. The defaults in the configuration are `X_MIN_POS` for deploy and `X_MAX_POS` for retract.
-- Deploy moves X to `Z_PROBE_DEPLOY_X`, and stow moves X to `Z_PROBE_RETRACT_X`.
+- Enable `RACK_AND_PINION_PROBE`.
+- Set `Z_PROBE_DEPLOY_X`, where the probe is pushed out, and `Z_PROBE_RETRACT_X`, where it is pulled back. Both are required.
 
 ## Magnetically mounted
 
-A magnetically mounted probe, such as Euclid, Klicky or Klackender, is picked up from a dock by a sequence of XYZ moves. It may also use a servo to lock and release.
-
-- Enable `MAG_MOUNTED_PROBE`. Set `PROBE_DEPLOY_FEEDRATE` and `PROBE_STOW_FEEDRATE` (both default to 133 mm/s).
-- Deploy runs the `MAG_MOUNTED_DEPLOY_1` through `MAG_MOUNTED_DEPLOY_5` moves in order. Stow runs `MAG_MOUNTED_STOW_1` through `MAG_MOUNTED_STOW_5`. Unused entries are zero moves. The coordinates are specific to your dock, so copy the example config for your printer rather than using the defaults.
-- For a servo-operated probe, set `MAG_MOUNTED_PROBE_SERVO_NR` and `MAG_MOUNTED_PROBE_SERVO_ANGLES` (deployed angle, then stowed angle). Deploy and stow both follow the same pattern: the servo moves to the first angle before the XYZ moves and to the second angle after them.
-- Requires `Z_SAFE_HOMING` if the probe is used to home Z.
+- Enable `MAG_MOUNTED_PROBE`.
+- Set `PROBE_DEPLOY_FEEDRATE` and `PROBE_STOW_FEEDRATE`. Both default to 133 mm/s.
+- The deploy and stow moves depend on your dock. Copy the example configuration for your printer, and adjust the `MAG_MOUNTED_DEPLOY_` and `MAG_MOUNTED_STOW_` positions to match your dock. Do not use the defaults as they are.
+- If your probe uses a servo to lock and release, set `MAG_MOUNTED_PROBE_SERVO_NR` and `MAG_MOUNTED_PROBE_SERVO_ANGLES`.
+- Requires `Z_SAFE_HOMING` if the probe is also used to home Z.
 
 ## Error messages
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Please enable only one probe option` | Two probe types are enabled | Keep one probe type in `Configuration.h` |
+| `Please enable only one probe option` | More than one probe type is enabled | Keep one probe type enabled |
 | `MAGLEV4 requires MAGLEV_TRIGGER_PIN to be defined.` | The trigger pin is not set | Define `MAGLEV_TRIGGER_PIN` |
 | `MAGLEV4 requires Z_SAFE_HOMING.` | `Z_SAFE_HOMING` is off | Enable `Z_SAFE_HOMING` |
 | `TOUCH_MI_PROBE requires Z_SAFE_HOMING.` | `Z_SAFE_HOMING` is off | Enable `Z_SAFE_HOMING` |
-| `TOUCH_MI_PROBE requires TOUCH_MI_RETRACT_Z.` | `TOUCH_MI_RETRACT_Z` is not defined | Define it |
-| `TOUCH_MI_PROBE requires Z_AFTER_PROBING to be disabled.` | `Z_AFTER_PROBING` is on | Disable it |
-| `TOUCH_MI_PROBE requires Z_CLEARANCE_FOR_HOMING >= 10.` | Clearance is too small | Raise `Z_CLEARANCE_FOR_HOMING` to 10 or more |
-| `TOUCH_MI_PROBE requires BABYSTEPPING with BABYSTEP_ZPROBE_OFFSET.` | Babystepping options are off | Enable both |
-| `BIQU MicroProbe requires PROBE_ENABLE_DISABLE.` | The enable/disable option is off | Enable `PROBE_ENABLE_DISABLE` |
+| `TOUCH_MI_PROBE requires TOUCH_MI_RETRACT_Z.` | `TOUCH_MI_RETRACT_Z` is not set | Define it |
+| `TOUCH_MI_PROBE requires Z_AFTER_PROBING to be disabled.` | `Z_AFTER_PROBING` is on | Turn it off |
+| `TOUCH_MI_PROBE requires Z_CLEARANCE_FOR_HOMING >= 10.` | Clearance is too small | Set `Z_CLEARANCE_FOR_HOMING` to 10 or more |
+| `TOUCH_MI_PROBE requires BABYSTEPPING with BABYSTEP_ZPROBE_OFFSET.` | Babystepping is not set up | Enable both options |
+| `BIQU MicroProbe requires PROBE_ENABLE_DISABLE.` | The enable option is off | Enable `PROBE_ENABLE_DISABLE` |
 | `BIQU MicroProbe requires a PROBE_ENABLE_PIN.` | The pin is not defined | Define `PROBE_ENABLE_PIN` for your board |
 | `RACK_AND_PINION_PROBE requires Z_PROBE_DEPLOY_X and Z_PROBE_RETRACT_X.` | One or both positions are missing | Define both |
 | `You cannot use Z_PROBE_SLED with DELTA.` | A sled was enabled on a delta printer | Use a different probe type |
@@ -114,6 +98,6 @@ A magnetically mounted probe, such as Euclid, Klicky or Klackender, is picked up
 
 ## Pitfalls
 
-- A probe that moves the X axis (sled, rack-and-pinion, Touch-MI) depends on accurate `X_MIN_POS` and `X_MAX_POS`. If those are wrong, the deploy move lands in the wrong place. See [Homing](/docs/features/homing.html).
-- The probe offsets in `NOZZLE_TO_PROBE_OFFSET` still apply. Measure them after any change to deploy or stow positions. See [Z Offset and Babystepping](/docs/features/z_offset_babystepping.html).
-- Settings for each type are listed on the [probes settings page](/docs/settings/probes.html).
+- Probes that move along X (sled, rack-and-pinion, Touch-MI) depend on accurate `X_MIN_POS` and `X_MAX_POS`. If those are wrong, the probe will deploy in the wrong place. See [Homing](/docs/features/homing.html).
+- Measure `NOZZLE_TO_PROBE_OFFSET` again after you change any deploy or stow position. See [Z Offset and Babystepping](/docs/features/z_offset_babystepping.html).
+- All settings for these probes are listed on the [probes settings page](/docs/settings/probes.html).
