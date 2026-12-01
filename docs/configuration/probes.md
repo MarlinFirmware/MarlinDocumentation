@@ -73,8 +73,6 @@ Select this option for a switch mounted on a solenoid.
 ![BLTouch](/assets/images/config/BLTouch.png){: .floater.framed}
 The BLTouch by ANTCLABS is a compact probe specifically designed for use on inexpensive 3D printers. It uses a Hall effect sensor to detect the movement of a metal pin that can be magnetically extended and retracted. The BLTouch connects to the servo pins which function to send commands to the probe. For the deploy and stow sequence, voltage modes and troubleshooting, see the [BLTouch Probe](/docs/features/bltouch.html) feature article.
 
-The sled, rack-and-pinion, magnetically mounted, MagLev, Touch-MI, BD Sensor and MicroProbe types have their own article, with their requirements and deploy and stow moves: [Other Probe Types](/docs/features/probe_types.html).
-
 #### Z_PROBE_SLED
 ![Z-Probe Sled](/assets/images/config/zprobe_sled.png){: .floater.framed}
 This is a switch mounted on a "sled" that can be docked to the end of the X axis. The X carriage can pick up this sled, use it to perform probing, and put it back when done.
@@ -84,6 +82,10 @@ This is a popular solution on deltas. A spare Allen key is used with an endstop 
 
 #### PROBE_MANUALLY
 The bed-nozzle distance can be measured without a probe by following a [manual procedure](/docs/features/mesh_bed_leveling.html). The nozzle moves to each point and pauses. You adjust the Z height so that the nozzle is touching the bed. Once the Z height is adjusted, you tell the machine to go to the next point. Continue until all points are probed. This option can be used with all Auto Bed Leveling options except UBL, which is freestanding.
+
+#### Other
+
+See [Other Probe Types](/docs/features/probe_types.html) for the docking sled, rack-and-pinion, magnetically mounted, MagLev, Touch-MI, BD Sensor, and MicroProbe types.
 
 ### 3. Other Probe Options
 
