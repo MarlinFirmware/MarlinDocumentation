@@ -80,13 +80,11 @@ repository:
   builds: 'https://github.com/MarlinFirmware/MarlinBuilds'
   autobuild: 'https://github.com/MarlinFirmware/AutoBuildMarlin'
 
-# Google Analytics Tracking (optional)
-ga_tracking: UA-76230130-10
-ga_tracking_anonymize_ip: true # Use GDPR compliant Google Analytics settings (true/nil by default)
-
-analytics:
-  id: 'UA-76230130-1'
-  domain: 'marlinfw.org'
+# Google Analytics 4 (emitted by the just-the-docs head.html as gtag.js)
+# Found in GA Admin > Data streams > (stream) > Measurement ID (G-XXXXXXXXXX).
+# Leave empty to emit no tracking code. Comma-separate to send to several IDs.
+ga_tracking: G-T94B0K62NK
+ga_tracking_anonymize_ip: true # GDPR compliant Google Analytics settings (true/nil by default)
 
 markdown: kramdown
 highlighter: rouge
