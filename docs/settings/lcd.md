@@ -606,6 +606,7 @@ settings:
 - name: ZORTRAX_M200_OLED_PANEL
   file: Configuration.h
   type: switch
+  since: 2.1.3.1
   disabled: true
   brief: Zortrax M200 / M300 built-in 3.12" 256×64 grayscale OLED (SSD1322) with encoder.
   comment: Zortrax M200 / M300 panel with SSD1322 OLED 3.12" 256×64 grayscale display and encoder
