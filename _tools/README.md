@@ -11,6 +11,7 @@ Run everything from the site root. Rebuild with `bundle exec jekyll build`, then
 | bump_releases.py | Marlin and Configurations tags (`git ls-remote`) | _data/marlin.yml `downloads:` versions | Descriptions yes; versions no. Run after each release, see below |
 | gen_printers.py | Configurations/config/examples | _data/printers.yml, docs/appendix/printers/<vendor>.md (only when missing) | printers.yml: no. Vendor pages: yes |
 | migrate_features.py | old site | docs/features | One-shot migration |
+| check_pins.py | Marlin/src/pins/ (pin report list, board pins files), Configuration*.h | report | n/a. Checks that _data/pins.yml covers every pin and names none the firmware lacks; rendered by docs/appendix/pins.md. Needs a firmware checkout (`--marlin`), so CI does not run it |
 | check_links.py | _site | report | n/a |
 | check_feed.py | _site/feeds/feed.json | report | n/a. Guards the Auto Build Marlin search feed, see below |
 | check_site.py | source tree (and _site with `--built`) | report | n/a. Gates every commit, see below |

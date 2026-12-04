@@ -41,6 +41,16 @@ sensor on the same heater can be added with
 All of these are compile-time settings. To change any of them you edit the configuration, rebuild the firmware
 and flash it. None are changed by G-code or saved in EEPROM.
 
+## Required Pins
+
+Thermal protection watches the sensor and heater that the heater already uses, so it adds no pin. It does require that each protected heater has both of its own pins:
+
+- [`HEATER_0_PIN`](/docs/appendix/pins.html#HEATER_0_PIN) and [`TEMP_0_PIN`](/docs/appendix/pins.html#TEMP_0_PIN) (or [`TEMP_0_CS_PIN`](/docs/appendix/pins.html#TEMP_0_CS_PIN) for a MAX thermocouple) for each hotend. Hotend 1 and up use the same pattern.
+- [`HEATER_BED_PIN`](/docs/appendix/pins.html#HEATER_BED_PIN) and [`TEMP_BED_PIN`](/docs/appendix/pins.html#TEMP_BED_PIN) for the bed. The build stops with "The Heated Bed requires a TEMP_BED_PIN or Thermocouple." or "The Heated Bed requires HEATER_BED_PIN."
+- [`HEATER_CHAMBER_PIN`](/docs/appendix/pins.html#HEATER_CHAMBER_PIN) and [`TEMP_CHAMBER_PIN`](/docs/appendix/pins.html#TEMP_CHAMBER_PIN) for a heated chamber. [`TEMP_COOLER_PIN`](/docs/appendix/pins.html#TEMP_COOLER_PIN) for the laser cooler.
+- A redundant sensor needs the pin of the heater it watches: for example `TEMP_SENSOR_REDUNDANT_TARGET E0` requires `TEMP_0_PIN`.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How it works
 
 Marlin runs three separate checks on every heater. They apply at different times, and each one produces its own

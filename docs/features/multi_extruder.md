@@ -61,6 +61,16 @@ You can enable only one of `SINGLENOZZLE`, `DUAL_X_CARRIAGE`, `PARKING_EXTRUDER`
 - Servo-driven mechanisms need [`NUM_SERVOS`](/docs/settings/servos.html#NUM_SERVOS) and the servo pins; solenoid
   mechanisms need `SOL0_PIN` (and `SOL1_PIN` for a parking extruder); see [Solenoids](/docs/features/accessories.html#solenoids) for the pin numbering and M380/M381.
 
+## Required Pins
+
+- **Steppers:** [`E1_STEP_PIN`](/docs/appendix/pins.html#E1_STEP_PIN), [`E1_DIR_PIN`](/docs/appendix/pins.html#E1_DIR_PIN) and [`E1_ENABLE_PIN`](/docs/appendix/pins.html#E1_ENABLE_PIN) for each extra extruder (`E2` and so on in turn). The build stops with "E1_STEP_PIN, E1_DIR_PIN, or E1_ENABLE_PIN not defined for this board."
+- **Hotends:** [`HEATER_1_PIN`](/docs/appendix/pins.html#HEATER_1_PIN) and [`TEMP_1_PIN`](/docs/appendix/pins.html#TEMP_1_PIN) for each extra hotend, or `TEMP_1_CS_PIN` for a MAX thermocouple. The build stops with "HEATER_1_PIN not defined for this board."
+- **Servos:** [`SERVO0_PIN`](/docs/appendix/pins.html#SERVO0_PIN) through [`SERVO3_PIN`](/docs/appendix/pins.html#SERVO3_PIN) for `SWITCHING_NOZZLE` and `SWITCHING_EXTRUDER` (the build names the first one that is missing).
+- **Solenoids:** [`SOL0_PIN`](/docs/appendix/pins.html#SOL0_PIN) for `ELECTROMAGNETIC_SWITCHING_TOOLHEAD`, and [`SOL0_PIN`](/docs/appendix/pins.html#SOL0_PIN) with [`SOL1_PIN`](/docs/appendix/pins.html#SOL1_PIN) for `PARKING_EXTRUDER`.
+- **Tool sensors:** [`TOOL_SENSOR1_PIN`](/docs/appendix/pins.html#TOOL_SENSOR1_PIN) and up report which tool is mounted, when `TOOL_SENSOR` is enabled.
+- **Second X carriage and extra axes:** [`X2_STEP_PIN`](/docs/appendix/pins.html#X2_STEP_PIN) with its `DIR` and `ENABLE`, for `DUAL_X_CARRIAGE`. When the board does not name them, Marlin assigns them from the next free extruder socket.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How a tool change works
 
 ![The eight steps of a tool change in order, with the option that controls each step](/assets/images/features/tool-change-sequence.svg){: .framed }
