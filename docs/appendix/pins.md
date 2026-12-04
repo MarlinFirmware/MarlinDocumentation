@@ -54,7 +54,7 @@ Many pins can be set in `Configuration.h` or `Configuration_adv.h`. Where an opt
 
 Marlin's board files guard many such pins (fans, runout sensors, power-supply control, case light, RGB and NeoPixel outputs, servo outputs, probe inputs) so your definition wins. In the reference below, pins marked **Configuration** are the ones that the example configuration files list. They are safe to set that way.
 
-Other pins, notably the stepper pins and the pins of the board's main heaters and thermistors, are fixed by the board file. Setting one of those in a configuration file is not a supported way to move it, and whether it takes effect depends on the board file. If you rewire the board, the safe way to change those pins is to adapt the board's pins file. If you only want to remap a part-cooling fan, use the [`PART_COOLING_FAN#_PIN`](#PART_COOLING_FAN0_PIN) options.
+A pin that the board's pins file defines unconditionally cannot be overridden from configuration. The stepper pins and the pins of the main heaters and thermistors are usually defined that way. To change one, edit the board's pins file. The Marlin project aims to make most pins that people need to move overridable. If a pin ought to be overridable and is not, [open an issue](https://github.com/MarlinFirmware/Marlin/issues) and it will be considered case by case. If you only want to remap a part-cooling fan, use the [`PART_COOLING_FAN#_PIN`](#PART_COOLING_FAN0_PIN) options.
 
 {: .important }
 Check a pin against the board before you use it. Marlin does not know what else is wired to a pin; two functions on one pin is a wiring fault. A few of those combinations are caught at build time (a controller fan and a part-cooling fan on the same pin, for example), but most are not.
