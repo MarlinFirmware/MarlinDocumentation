@@ -947,6 +947,18 @@
   replaced_by: []
   note: FSMC_UPSCALE is now GRAPHICAL_TFT_UPSCALE.
   source: changes
+- name: FTM_SHAPING_DEFAULT_X_FREQ
+  until: null
+  replaced_by:
+  - FTM_SHAPING_DEFAULT_FREQ_X
+  note: FTM_SHAPING_DEFAULT_[XY]_FREQ is now FTM_SHAPING_DEFAULT_FREQ_[XY].
+  source: changes
+- name: FTM_SHAPING_DEFAULT_Y_FREQ
+  until: null
+  replaced_by:
+  - FTM_SHAPING_DEFAULT_FREQ_Y
+  note: FTM_SHAPING_DEFAULT_[XY]_FREQ is now FTM_SHAPING_DEFAULT_FREQ_[XY].
+  source: changes
 - name: GRAPHICAL_TFT_ROTATE_180
   until: 2.0.7.1
   replaced_by:
