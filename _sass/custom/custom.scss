@@ -655,3 +655,12 @@ img.framed { border: 4px solid #3a3a44; border-radius: 2px; }
 #site-nav > ul > li.nav-list-item.active > ul > li.nav-list-item.active > a {
     color: var(--marlin-nav-active-color);
 }
+
+// Appendix > Pins
+.pin-table td:first-child { white-space: nowrap; }
+.pin-table td p { margin: 0 0 0.4em; }
+.pin-table td p:last-child { margin-bottom: 0; }
+.pin-table details { font-size: 0.85em; white-space: normal; }
+.pin-table summary { cursor: pointer; opacity: 0.8; }
+.pin-table tr:target { background: rgba(44,132,250,0.15); }
+.pin-config { font-size: 0.8em; opacity: 0.85; }

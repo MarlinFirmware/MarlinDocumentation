@@ -38,6 +38,14 @@ page.
 - **A 5V-tolerant pin if you use 5V mode.** `BLTOUCH_SET_5V_MODE` is refused when the input pin is not 5V-tolerant
   on the boards that Marlin checks.
 
+## Required Pins
+
+- A servo signal: [`SERVO0_PIN`](/docs/appendix/pins.html#SERVO0_PIN), or the SERVO pin for the index in `Z_PROBE_SERVO_NR`. Marlin stops with "SERVO0_PIN must be defined for your servo or BLTOUCH probe." without it.
+- A probe input: either [`Z_MIN_PIN`](/docs/appendix/pins.html#Z_MIN_PIN) (when `USE_PROBE_FOR_Z_HOMING` is on, that is `Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN`) or [`Z_MIN_PROBE_PIN`](/docs/appendix/pins.html#Z_MIN_PROBE_PIN). Whichever it is, it needs a pull-up (see above).
+
+The board's pins file normally defines both. If it does not, set them in `Configuration.h`.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How it works
 
 Marlin does not send G-code to the probe. It moves the servo output to a set of fixed values, and the probe

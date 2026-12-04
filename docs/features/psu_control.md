@@ -49,6 +49,14 @@ The build checks these in `SanityCheck.h` and in the board's pins file:
 - [`AUTO_POWER_CONTROL`](/docs/settings/psu_control.html#AUTO_POWER_CONTROL) and the other options on this page
   sit inside the `PSU_CONTROL` block of `Configuration.h`, so they only take effect with `PSU_CONTROL` enabled.
 
+## Required Pins
+
+- [`PS_ON_PIN`](/docs/appendix/pins.html#PS_ON_PIN) switches the power supply. The build stops with "PSU_CONTROL requires PS_ON_PIN." if the board does not define one. Define your own in `Configuration.h` if it does not.
+- [`PS_ON1_PIN`](/docs/appendix/pins.html#PS_ON1_PIN) is a second output, needed only with `PSU_OFF_REDUNDANT`.
+- [`PS_ON_EDM_PIN`](/docs/appendix/pins.html#PS_ON_EDM_PIN) and [`PS_ON1_EDM_PIN`](/docs/appendix/pins.html#PS_ON1_EDM_PIN) are optional inputs that report the state of the relay. When one of them disagrees with the commanded state for longer than `PS_EDM_RESPONSE`, Marlin halts with a power-supply fault. See [Relay monitoring](#relay-monitoring).
+- [`SUICIDE_PIN`](/docs/appendix/pins.html#SUICIDE_PIN) is a different mechanism, used by boards whose power circuit is held on through this pin. It is not required for `PSU_CONTROL`.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## Wiring the PS_ON pin
 
 Marlin drives `PS_ON_PIN` as a plain output: at the active state the supply is on, at the opposite level it is off.

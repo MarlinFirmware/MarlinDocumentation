@@ -66,6 +66,21 @@ speeds, the material presets' fan speeds ([`M145`](/docs/gcode/M145.html) `F`), 
 (`M710`, with [`CONTROLLER_FAN_EDITABLE`](/docs/settings/fans.html#CONTROLLER_FAN_EDITABLE)) and the fan
 tachometer check switch. The part fan speeds are not saved; the others are saved to EEPROM with `M500`.
 
+## Required Pins
+
+Every fan is an output pin. The pin assignments for the first few come from the board's pins file.
+
+- [`FAN0_PIN`](/docs/appendix/pins.html#FAN0_PIN) through [`FAN11_PIN`](/docs/appendix/pins.html#FAN11_PIN) are the part-cooling outputs. Without at least one, `M106` and `M107` are not built. Marlin ignores a pin set to `-1`.
+- [`PART_COOLING_FAN0_PIN`](/docs/appendix/pins.html#PART_COOLING_FAN0_PIN) (and `PART_COOLING_FAN1_PIN` and so on) choose which output a part-cooling fan uses. Each defaults to the `FAN#_PIN` of the same number.
+- [`E0_AUTO_FAN_PIN`](/docs/appendix/pins.html#E0_AUTO_FAN_PIN) through [`E7_AUTO_FAN_PIN`](/docs/appendix/pins.html#E7_AUTO_FAN_PIN) are the hotend fans. They are `-1` (no fan) in the stock `Configuration_adv.h`.
+- [`CONTROLLER_FAN_PIN`](/docs/appendix/pins.html#CONTROLLER_FAN_PIN) is required by `USE_CONTROLLER_FAN`. The build stops with "USE_CONTROLLER_FAN requires a CONTROLLER_FAN_PIN." Further controller fans use [`CONTROLLER_FAN2_PIN`](/docs/appendix/pins.html#CONTROLLER_FAN2_PIN) and up.
+- [`CHAMBER_AUTO_FAN_PIN`](/docs/appendix/pins.html#CHAMBER_AUTO_FAN_PIN) and [`COOLER_AUTO_FAN_PIN`](/docs/appendix/pins.html#COOLER_AUTO_FAN_PIN) drive the chamber and laser-cooler fans.
+- [`E0_FAN_TACHO_PIN`](/docs/appendix/pins.html#E0_FAN_TACHO_PIN) through [`E7_FAN_TACHO_PIN`](/docs/appendix/pins.html#E7_FAN_TACHO_PIN) are tachometer inputs. `AUTO_REPORT_FANS` requires at least one fan with a tach pin.
+- [`FANMUX0_PIN`](/docs/appendix/pins.html#FANMUX0_PIN), [`FANMUX1_PIN`](/docs/appendix/pins.html#FANMUX1_PIN) and [`FANMUX2_PIN`](/docs/appendix/pins.html#FANMUX2_PIN) select between multiplexed fans. `FAN0_PIN` must be defined to use them, and each of the later pins requires the earlier ones.
+
+No two fan roles may share a pin: a hotend fan or the controller fan cannot use a part-cooling fan's pin, and a hotend fan cannot use the controller fan's pin.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## Part-cooling fans
 
 ### Setting the speed

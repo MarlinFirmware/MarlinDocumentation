@@ -63,6 +63,19 @@ The firmware refuses to build when these are not met (`SanityCheck.h`):
   `NEOPIXEL_LED`. [`LED_CONTROL_MENU`](/docs/settings/lcd.html#LED_CONTROL_MENU) also needs a display with MarlinUI
   menus or the Creality ProUI.
 
+## Required Pins
+
+Which pins you need depends on the kind of light:
+
+- **Case light:** [`CASE_LIGHT_PIN`](/docs/appendix/pins.html#CASE_LIGHT_PIN), unless the light is a NeoPixel or an RGB LED. It cannot be a part-cooling fan pin.
+- **RGB LED:** [`RGB_LED_R_PIN`](/docs/appendix/pins.html#RGB_LED_R_PIN), [`RGB_LED_G_PIN`](/docs/appendix/pins.html#RGB_LED_G_PIN) and [`RGB_LED_B_PIN`](/docs/appendix/pins.html#RGB_LED_B_PIN). `RGBW_LED` also needs [`RGB_LED_W_PIN`](/docs/appendix/pins.html#RGB_LED_W_PIN).
+- **NeoPixel strip:** [`NEOPIXEL_PIN`](/docs/appendix/pins.html#NEOPIXEL_PIN). Marlin takes it from the display or the board if either provides one. A second strip needs [`NEOPIXEL2_PIN`](/docs/appendix/pins.html#NEOPIXEL2_PIN).
+- **Temperature status LEDs:** [`STAT_LED_RED_PIN`](/docs/appendix/pins.html#STAT_LED_RED_PIN) and/or [`STAT_LED_BLUE_PIN`](/docs/appendix/pins.html#STAT_LED_BLUE_PIN), for `TEMP_STAT_LEDS`.
+- **Display backlight switch:** [`LCD_BACKLIGHT_PIN`](/docs/appendix/pins.html#LCD_BACKLIGHT_PIN), used by `LCD_BACKLIGHT_TIMEOUT_MINS` unless the display has a NeoPixel backlight.
+
+The build stops with a message naming the missing pin when any of these is absent.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## Wiring and power
 
 The controller pin only carries a signal. What lights the LEDs is a separate supply, and getting that supply right
