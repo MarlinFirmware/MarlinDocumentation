@@ -603,6 +603,13 @@ settings:
   disabled: true
   brief: K.3D SSD1309 OLED 2.42" 128×64 Full Graphics Controller.
   comment: K.3D SSD1309 OLED 2.42" 128×64 Full Graphics Controller
+- name: ZORTRAX_M200_OLED_PANEL
+  file: Configuration.h
+  type: switch
+  since: 2.1.3.1
+  disabled: true
+  brief: Zortrax M200 / M300 built-in 3.12" 256×64 grayscale OLED (SSD1322) with encoder.
+  comment: Zortrax M200 / M300 panel with SSD1322 OLED 3.12" 256×64 grayscale display and encoder
 - name: DGUS_LCD_UI
   file: Configuration.h
   type: enum

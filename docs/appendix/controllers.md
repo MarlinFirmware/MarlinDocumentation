@@ -490,6 +490,11 @@ groups:
       description: K.3D OLED 2.42" 128×64 Full Graphics Controller.
       interface: SSD1309
 
+    - name: ZORTRAX_M200_OLED_PANEL
+      since: 2.1.3.1
+      description: Zortrax M200 / M300 built-in 3.12" 256×64 grayscale OLED with encoder.
+      interface: SSD1322
+
   #
   # COLOR GRAPHICAL DISPLAYS
   #

@@ -269,6 +269,9 @@
   - name: RAMPS_S_12_EFFB
     brief: "Ramps S 1.2 by Sakul.cz (Power outputs: Hotend, Fan0, Fan1, Bed)"
     since: 2.0.8
+  - name: RAMPS_PANCAKEBOT
+    brief: PancakeBot (RAMPS 1.3 based)
+    since: 2.1.3
   - name: LONGER3D_LK1_PRO
     brief: Longer LK1 PRO / Alfawise U20 Pro (PRO version)
     since: 2.0.8
@@ -1084,6 +1087,9 @@
   - name: ATOMSTACK_FB5_V2
     brief: Atomstack FB5 V2.0 (STM32F103RCT6)
     since: 2.1.3
+  - name: ZORTRAX_M200
+    brief: Zortrax M200/M300 (STM32F103VC)
+    since: 2.1.3.1
 
 #
 # ARM Cortex-M4F
@@ -1474,6 +1480,12 @@
     since: 2.1.3
   - name: BTT_RODENT_V1
     brief: BigTreeTech Rodent V1.0/V1.1 CNC controller based on ESP32 (with I2S stepper stream)
+    since: 2.1.3
+  - name: ESPRESSIF_ESP32S3
+    brief: Generic ESP32-S3
+    since: 2.1.3
+  - name: ESPRESSIF_ESP32S2
+    brief: Generic ESP32-S2
     since: 2.1.3
 
 #

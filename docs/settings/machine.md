@@ -336,6 +336,7 @@ settings:
   - value: BOARD_VOXELAB_AQUILA
   - value: BOARD_SPRINGER_CONTROLLER
   - value: BOARD_ATOMSTACK_FB5_V2
+  - value: BOARD_ZORTRAX_M200
   - value: BOARD_TEENSY31_32
   - value: BOARD_TEENSY35_36
   - value: BOARD_ARMED
@@ -440,6 +441,8 @@ settings:
   - value: BOARD_MM_JOKER
   - value: BOARD_MKS_DLC32_V2_1
   - value: BOARD_BTT_RODENT_V1
+  - value: BOARD_ESPRESSIF_ESP32S3
+  - value: BOARD_ESPRESSIF_ESP32S2
   - value: BOARD_AGCM4_RAMPS_144
   - value: BOARD_BRICOLEMON_V1_0
   - value: BOARD_BRICOLEMON_LITE_V1_0
