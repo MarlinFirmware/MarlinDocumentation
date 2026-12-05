@@ -61,6 +61,7 @@ repeated here.
 - [Multi-Material Units (MMU)](/docs/features/multi_material.html): the Průša MMU2, MMU2S and MMU3, their required options, tool changes, the T? / Tx / Tc commands and their troubleshooting.
 - [Print Progress and Statistics](/docs/features/print_progress_stats.html): progress and remaining time on the screen, print statistics, service reminders, and Freeze.
 - [Host Interface](/docs/features/host_interface.html): serial ports and baud, the ok/resend protocol, M115 capabilities, auto-reports, host actions and prompts.
+- [Networking and Expansion Buses](/docs/features/networking_buses.html): Ethernet telnet on the Teensy 4.1, Wi-Fi options, the RS485 bus with M485, and the CAN bus.
 
 ## Displays and customization
 
