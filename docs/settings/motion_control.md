@@ -104,7 +104,7 @@ settings:
   type: enum
   requires: FT_MOTION
   long: |-
-    Set the default shaper modes for both X and Y axes. These control how motion commands are shaped to reduce vibrations and improve performance. Available options include:
+    Set the default shaper mode for each axis. These control how motion commands are shaped to reduce vibrations and improve performance. Available options include:
     - `ftMotionShaper_NONE`: No shaping (default).
     - `ftMotionShaper_ZV, ZVD, ZVDD, ZVDDD`: Zero-Vibration shapers.
     - `ftMotionShaper_EI, 2HEI, 3HEI`: Enhanced Input shapers.
@@ -125,7 +125,8 @@ settings:
   type: float
   units: Hz
   requires: FT_MOTION
-  long: Set the default peak frequencies for X and Y axes, as well as default parameters for Linear Advance. These settings can be fine-tuned based on your specific printer setup.
+  long: |-
+    The resonant frequency each axis's Input Shaper tries to cancel. Measure it with an accelerometer or a ringing tower. See [Input Shaper Settings](/docs/features/ft_motion.html#input-shaper-settings). Change it at runtime with [`M493`](/docs/gcode/M493.html) `A`.
   comment: (Hz) Default peak frequency used by input shapers
   members:
   - id: X
@@ -141,6 +142,8 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: FT_MOTION
+  long: |-
+    The damping ratio (ζ) the Input Shaper assumes for the axis: how quickly its ringing dies out on its own, from 0 (never) to 1 (critically damped). It sets the size of the shaper's echoes, so **a higher value means less shaping effect**. It is a description of the machine, not a strength setting, so use a measured value (typically 0.05 to 0.2). See [Input Shaper Settings](/docs/features/ft_motion.html#zeta). Change it at runtime with [`M493`](/docs/gcode/M493.html) `I`.
   comment: Zeta used by input shapers for X axis
   members:
   - id: X
@@ -156,7 +159,8 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: FT_MOTION
-  long: Specify the vibration tolerance levels for the X and Y axes, which are particularly important when using Enhanced Input (EI) shaper modes.
+  long: |-
+    The fraction of residual vibration the shaper may leave at the target frequency in return for working over a wider band. Only the EI, 2HEI and 3HEI shapers use it; the others ignore it. At 0 EI behaves like ZVD. See [Input Shaper Settings](/docs/features/ft_motion.html#vibration-tolerance). Change it at runtime with [`M493`](/docs/gcode/M493.html) `Q`.
   comment: Vibration tolerance used by EI input shapers for X axis
   members:
   - id: X
@@ -198,6 +202,7 @@ settings:
   type: float
   default: 0.03
   requires: FT_MOTION
+  long: The damping ratio the extruder's Input Shaper assumes. Higher values mean less shaping. See [Input Shaper Settings](/docs/features/ft_motion.html#zeta).
   comment: Zeta used by input shapers for E axis
 - name: FTM_SHAPING_V_TOL_E
   file: Configuration_adv.h
@@ -362,6 +367,7 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: ANY(INPUT_SHAPING_X, INPUT_SHAPING_Y, INPUT_SHAPING_Z) && INPUT_SHAPING_X
+  long: The damping ratio the classic ZV Input Shaper assumes for the axis, from 0 (undamped) to 1 (critically damped). It is a description of the machine, so **a higher value means less shaping effect**. See [Input Shaper Settings](/docs/features/ft_motion.html#zeta).
   comment: 'Damping ratio of the X axis (range: 0.0 = no damping to 1.0 = critical damping).'
   members:
   - id: X

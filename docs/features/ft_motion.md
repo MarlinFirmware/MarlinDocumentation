@@ -59,6 +59,56 @@ As with standard motion, the smoothest lines results from dividing up time into 
 ### Should You Use FT Motion?
 Give it a try! It has been tested and found to work for many setups. If you run into trouble let us know! This is an important new feature for the future of hobbyist motion systems, and once more complete it will become the *default* motion system.
 
+## Input Shaper Settings
+
+Each axis with an Input Shaper has four values, set at compile time with the `FTM_*` options in `Configuration_adv.h` and at runtime with [`M493`](/docs/gcode/M493.html). The best values come from measuring your machine (see [Shaper Calibration](/docs/features/input_shaping.html#shaper-calibration)), not from guessing.
+
+| Setting | `M493` | Configuration | Meaning |
+|---|---|---|---|
+| Shaper type | `C` | `FTM_DEFAULT_SHAPER_*` | Which impulse pattern to use. |
+| Frequency | `A` | `FTM_SHAPING_DEFAULT_FREQ_*` | The resonant frequency (Hz) to cancel. |
+| Zeta | `I` | `FTM_SHAPING_ZETA_*` | The damping ratio the shaper assumes your axis has. |
+| Vibration tolerance | `Q` | `FTM_SHAPING_V_TOL_*` | Residual vibration allowed. Only the EI shapers use it. |
+
+### Frequency
+The ringing frequency of the axis, which is usually between 15 and 60Hz on a hobby printer. The shaper delays an "echo" of each move by half of one ringing cycle, so that the echo cancels the vibration the move started. A wrong frequency means the cancellation misses, which is why a shaper with more echoes (ZVD and up) tolerates error better.
+
+### Zeta
+Zeta (ζ) is the **damping ratio** of the printer's own ringing: how quickly the vibration dies out by itself. `0` would ring forever; `1` is critically damped and would not ring at all. Typical 3D printer axes measure somewhere around 0.05 to 0.2.
+
+Zeta is not a strength knob. It is a description of the machine that the shaper uses to decide how strong its echoes should be. If the frame damps its own ringing quickly (high zeta), little correction is needed. If it rings for a long time (low zeta), the correction must be nearly as strong as the original move.
+
+So **a higher zeta means a weaker shaping effect**, because you are telling the shaper that the machine will damp the vibration on its own. Set it too high and ringing returns at the resonance. Set it too low and the echoes are stronger than the machine needs, so the shaper over-corrects for no benefit. The effect is similar for every shaper type.
+
+Zeta is also how Marlin's classic ZV shaper ([`M593`](/docs/gcode/M593.html), `SHAPING_ZETA_*`) models the machine, and the effect of the value is the same.
+
+{: .note }
+Don't use zeta to turn shaping up or down. To use less shaping, pick a shaper with fewer echoes. Use a measured zeta (the [USB Resonance Tester](/docs/features/input_shaping.html#with-an-accelerometer) reports it) or the damping pattern from the [calibration tool](/tools/input_shaping/freq-calibr.html).
+
+### Vibration Tolerance
+Vibration tolerance (`V`) is used only by the **EI**, **2HEI** and **3HEI** shapers and is ignored by the others. It is the fraction of residual vibration the shaper is allowed to leave at the target frequency, in exchange for being effective over a wider band of frequencies around it. At `0` EI behaves like ZVD; the default `0.05` accepts up to 5% residual vibration. Raise it if your resonance drifts (for example with Z height or toolhead mass); lower it if your frequency is well known.
+
+### Shaper Types
+Each type adds more echoes. More echoes tolerate frequency error better but delay the motion more and cost more memory and CPU time.
+
+| Shaper | Echoes | Notes |
+|---|---|---|
+| ZV | 1 | Least delay; sensitive to frequency error. |
+| MZV | 2 | Good compromise between ZV and ZVD. |
+| ZVD | 2 | Tolerates frequency error better than ZV. |
+| EI | 2 | Like ZVD, with tolerance trade-off set by `V`. |
+| ZVDD, 2HEI | 3 | Wider tolerance, longer delay. |
+| ZVDDD, 3HEI | 4 | Widest tolerance, longest delay. |
+
+Unused shapers can be disabled with `FTM_SHAPER_*` to save Flash. Z and E shaping must be enabled with `FTM_SHAPER_Z` and `FTM_SHAPER_E`, and the extruder shaper is required to keep the extruder synchronized with the shaped XYZ motion.
+
+## Smoothing and Trajectories
+
+Beyond shaping, `M494` selects how FT Motion draws each acceleration ramp and how much it smooths each axis. See [`M494`](/docs/gcode/M494.html) for details.
+
+- **Trajectory** (`FTM_TRAJECTORY_TYPE`): `TRAPEZOIDAL` respects the planner's acceleration exactly. `POLY5` and `POLY6` make acceleration continuous, which reduces resonance without rounding corners and is gentler on the extruder under Linear Advance. `CONSTANT_JOLT` ramps acceleration at a fixed jolt (the rate of change of acceleration, unrelated to Marlin's "classic jerk").
+- **Smoothing** (`FTM_SMOOTHING`, `FTM_SMOOTHING_TIME_*`): a low-pass filter on each axis, in seconds. Too little leaves noise and ringing; too much rounds corners. The extruder defaults to a small value to tame Linear Advance spikes. `FTM_MAX_SMOOTHING_TIME` sets the largest value `M494` may use and costs RAM.
+
 ## See Also
 - [`M493` Fixed Time Motion](/docs/gcode/M493.html) G-code for configuration and control.
 - [Marlin Input Shaping](/docs/features/input_shaping.html), including measuring resonance with the [USB Resonance Tester](/docs/features/input_shaping.html#with-an-accelerometer) and entering its result with `M493`.
