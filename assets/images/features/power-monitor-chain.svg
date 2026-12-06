@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+  <title>How the power monitor turns a sensor voltage into amps, volts and watts</title>
+  <desc>Two parallel chains. A current sensor feeds POWER_MONITOR_CURRENT_PIN and a voltage divider feeds POWER_MONITOR_VOLTAGE_PIN. Each analog reading is averaged, divided by the volts-per-amp or volts-per-volt scale, and corrected by its offset. Current times voltage gives watts. The results are reported by M430 and shown on the LCD.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5 0 10z" fill="#8a8f98"/>
+    </marker>
+    <style>
+      .t    { fill: #8a8f98; }
+      .tm   { fill: #8a8f98; text-anchor: middle; }
+      .mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+      .blue { fill: rgba(44, 132, 250, 0.22); stroke: #5a8fd6; stroke-width: 1.2; }
+      .teal { fill: rgba(45, 212, 191, 0.22); stroke: #2dd4bf; stroke-width: 1.2; }
+      .org  { fill: rgba(224, 129, 63, 0.22); stroke: #e0813f; stroke-width: 1.4; }
+      .ln   { stroke: #8a8f98; stroke-width: 1.2; fill: none; marker-end: url(#ar); }
+      .lj   { stroke: #8a8f98; stroke-width: 1.2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- current chain -->
+  <text class="t" x="12" y="22">Current</text>
+  <rect class="blue" x="12" y="30" width="96" height="44" rx="6"/>
+  <text class="tm" x="60" y="49">Current</text><text class="tm" x="60" y="64">sensor</text>
+  <rect class="blue" x="150" y="30" width="96" height="44" rx="6"/>
+  <text class="tm mono" x="198" y="49">CURRENT</text><text class="tm mono" x="198" y="64">_PIN</text>
+  <rect class="blue" x="288" y="30" width="96" height="44" rx="6"/>
+  <text class="tm" x="336" y="49">Average of</text><text class="tm" x="336" y="64">ADC samples</text>
+  <rect class="blue" x="426" y="30" width="122" height="44" rx="6"/>
+  <text class="tm mono" x="487" y="49">÷ VOLTS_PER_AMP</text><text class="tm mono" x="487" y="64">+ CURRENT_OFFSET</text>
+  <line class="ln" x1="108" y1="52" x2="148" y2="52"/>
+  <line class="ln" x1="246" y1="52" x2="286" y2="52"/>
+  <line class="ln" x1="384" y1="52" x2="424" y2="52"/>
+
+  <!-- voltage chain -->
+  <text class="t" x="12" y="112">Voltage</text>
+  <rect class="teal" x="12" y="120" width="96" height="44" rx="6"/>
+  <text class="tm" x="60" y="139">Voltage</text><text class="tm" x="60" y="154">divider</text>
+  <rect class="teal" x="150" y="120" width="96" height="44" rx="6"/>
+  <text class="tm mono" x="198" y="139">VOLTAGE</text><text class="tm mono" x="198" y="154">_PIN</text>
+  <rect class="teal" x="288" y="120" width="96" height="44" rx="6"/>
+  <text class="tm" x="336" y="139">Average of</text><text class="tm" x="336" y="154">ADC samples</text>
+  <rect class="teal" x="426" y="120" width="122" height="44" rx="6"/>
+  <text class="tm mono" x="487" y="139">÷ VOLTS_PER_VOLT</text><text class="tm mono" x="487" y="154">+ VOLTAGE_OFFSET</text>
+  <line class="ln" x1="108" y1="142" x2="148" y2="142"/>
+  <line class="ln" x1="246" y1="142" x2="286" y2="142"/>
+  <line class="ln" x1="384" y1="142" x2="424" y2="142"/>
+
+  <!-- results -->
+  <path class="ln" d="M548 52 H555 V212 H550"/>
+  <rect class="org" x="150" y="190" width="398" height="44" rx="6"/>
+  <text class="tm" x="349" y="209">Amps (A)   ·   Volts (V)   ·   Watts (W) = A × V</text>
+  <text class="tm" x="349" y="225">M430 report, and the status screen and Power monitor menu</text>
+  <path class="ln" d="M487 164 V188"/>
+  <text class="t" x="12" y="212">Watts need a</text>
+  <text class="t" x="12" y="227">current reading</text>
+</svg>
