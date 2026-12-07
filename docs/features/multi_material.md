@@ -16,7 +16,7 @@ slots. This page covers the Průša family. The Chameleon and the single-multipl
 [`MMU_MODEL`](/docs/settings/multi_material.html#MMU_MODEL) option but are not described here yet.
 
 Use an MMU when you want several colors or materials in one print and you accept the extra time each change takes.
-If your printer has more than one hotend or a single-nozzle toolhead, see [Multiple Extruders and Tool Changing](/docs/features/multi_extruder.html) instead.
+If your printer has more than one hotend or a single-nozzle toolhead, see [Multiple Extruders and Tool Changing](/docs/features/multi_extruder.html) instead. If it swaps whole toolheads in and out of docks, see [Tool Changers](/docs/features/tool_changers.html).
 
 ## Requirements
 

@@ -29,7 +29,7 @@ are offset from each other, and what has to move to change tools.
 | Several hotends on one carriage | Two or more nozzles side by side that always move together | [`EXTRUDERS`](/docs/settings/extruder.html#EXTRUDERS) 2 or more, nothing else | One per extruder | Yes |
 | One nozzle, several filaments | One hotend; filaments meet in a splitter or a multi-inlet heat break | [`SINGLENOZZLE`](/docs/settings/extruder.html#SINGLENOZZLE) | One | No |
 | Switching nozzle or extruder | A servo lifts the idle nozzle, or picks which filament one drive gear pushes | [`SWITCHING_NOZZLE`](/docs/settings/extruder.html#SWITCHING_NOZZLE), [`SWITCHING_EXTRUDER`](/docs/settings/extruder.html#SWITCHING_EXTRUDER) | See below | Yes, with two nozzles |
-| Parking and docking toolheads | Idle tools wait at the ends of X or in a dock; the carriage picks one up | `PARKING_EXTRUDER` and the `*_SWITCHING_TOOLHEAD` options | One per tool | Yes |
+| Parking extruders and [tool changers](/docs/features/tool_changers.html) | Idle tools wait at the ends of X or in a dock; the carriage picks one up | `PARKING_EXTRUDER`, `MAGNETIC_PARKING_EXTRUDER` and the `*_SWITCHING_TOOLHEAD` options | One per tool | Yes |
 | Independent dual X carriages (IDEX) | Two X carriages, each with its own motor and hotend | [`DUAL_X_CARRIAGE`](/docs/settings/idex.html#DUAL_X_CARRIAGE) | Two | Y and Z; X comes from homing |
 | Mixing extruder | One nozzle fed by several motors at the same time, in proportion | [`MIXING_EXTRUDER`](/docs/settings/extruder.html#MIXING_EXTRUDER) | One | No |
 | Multi-material unit (MMU) | An external box selects the filament for one extruder | [`MMU_MODEL`](/docs/settings/multi_material.html#MMU_MODEL) | One | No |
@@ -187,32 +187,18 @@ Two options give each filament its own settings on the shared hotend:
   [`MPE_TRAVEL_DISTANCE`](/docs/settings/extruder.html#MPE_TRAVEL_DISTANCE) (default 10 mm) at
   [`MPE_SLOW_SPEED`](/docs/settings/extruder.html#MPE_SLOW_SPEED) (default 4500 mm/min). Adjust them at runtime
   with [`M951`](/docs/gcode/M951.html). X must be homed first.
-- [`SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD): a tool changer with a dock along the
-  back (Y) edge and a servo lock, such as the E3D Tool Changer. Marlin moves to the old tool's X position in
-  [`SWITCHING_TOOLHEAD_X_POS`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_X_POS), approaches the dock at
-  [`SWITCHING_TOOLHEAD_Y_POS`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_POS) less
-  [`SWITCHING_TOOLHEAD_Y_SECURITY`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_SECURITY), unlocks with the
-  servo ([`SWITCHING_TOOLHEAD_SERVO_NR`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_SERVO_NR),
-  [`SWITCHING_TOOLHEAD_SERVO_ANGLES`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_SERVO_ANGLES) for lock and
-  unlock), slides the tool in, backs off by
-  [`SWITCHING_TOOLHEAD_Y_CLEAR`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_CLEAR), and repeats in reverse
-  to pick up the new tool. With [`TOOL_SENSOR`](/docs/settings/tool_change.html#TOOL_SENSOR), Marlin checks that
-  the expected tool is attached and halts with "Tool Sensor error" if it isn't.
-- [`MAGNETIC_SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#MAGNETIC_SWITCHING_TOOLHEAD): a dock that holds
-  tools with magnets and no servo. It adds
-  [`SWITCHING_TOOLHEAD_Y_RELEASE`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_RELEASE) and
-  [`SWITCHING_TOOLHEAD_X_SECURITY`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_X_SECURITY) for the release
-  move, and [`PRIME_BEFORE_REMOVE`](/docs/settings/extruder.html#PRIME_BEFORE_REMOVE) to prime the new tool while
-  it is still in the dock.
-- [`ELECTROMAGNETIC_SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#ELECTROMAGNETIC_SWITCHING_TOOLHEAD): for
-  CoreXY and H-bot printers. Tools park along one edge and an electromagnet on `SOL0_PIN` holds the active one.
-  Marlin lifts Z by [`SWITCHING_TOOLHEAD_Z_HOP`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Z_HOP) (default
-  2 mm) before the change. It supports more than two tools.
+- **Tool changers.** [`SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD) (a servo locks the
+  tool), [`MAGNETIC_SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#MAGNETIC_SWITCHING_TOOLHEAD) (magnets, no
+  lock) and [`ELECTROMAGNETIC_SWITCHING_TOOLHEAD`](/docs/settings/extruder.html#ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
+  (an electromagnet, for CoreXY and H-bot machines) keep each whole toolhead in a dock; the carriage puts one down
+  and picks up the next. The docks can be at either end of Y. The moves of each kind, the dock geometry, hotend
+  offsets and commissioning are on the [Tool Changers](/docs/features/tool_changers.html) page.
 
 {: .warning }
 > Docking sequences move fast into fixed hardware. Before the first real change, run the moves by hand with the
 > dock removed or the motors at low current, and confirm each position in `SWITCHING_TOOLHEAD_X_POS` and
-> `PARKING_EXTRUDER_PARKING_X` against the machine.
+> `PARKING_EXTRUDER_PARKING_X` against the machine. The [Tool Changers](/docs/features/tool_changers.html#commissioning)
+> page has the full routine.
 
 ### Independent dual X carriages (IDEX)
 

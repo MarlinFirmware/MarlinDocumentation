@@ -284,7 +284,7 @@ settings:
   type: switch
   disabled: true
   brief: Switching Toolhead
-  long: Support for swappable and dockable toolheads, such as the E3D Tool Changer. Toolheads are locked with a servo.
+  long: Support for swappable and dockable toolheads, such as the E3D Tool Changer. Toolheads are locked with a servo. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Switching Toolhead
 
@@ -294,7 +294,7 @@ settings:
   type: switch
   disabled: true
   brief: Magnetic Switching Toolhead
-  long: Support swappable and dockable toolheads with a magnetic docking mechanism using movement and no servo.
+  long: Support swappable and dockable toolheads with a magnetic docking mechanism using movement and no servo. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Magnetic Switching Toolhead
 
@@ -304,7 +304,7 @@ settings:
   type: switch
   disabled: true
   brief: Electromagnetic Switching Toolhead
-  long: Parking for CoreXY / HBot kinematics. Toolheads are parked at one edge and held with an electromagnet. Supports more than 2 Toolheads.
+  long: Parking for CoreXY / HBot kinematics. Toolheads are parked at one edge and held with an electromagnet. Supports more than 2 Toolheads. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Electromagnetic Switching Toolhead
 
@@ -314,7 +314,7 @@ settings:
   type: int
   units: mm
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
-  long: Adjust the relevant settings to your specifications for use with `SWITCHING_TOOLHEAD`, `PARKING_EXTRUDER` or `MAGNETIC_PARKING_EXTRUDER`.
+  long: Where the toolhead docks are. `SWITCHING_TOOLHEAD_Y_POS` is the Y of the docks and `SWITCHING_TOOLHEAD_X_POS` lists one X per tool. Marlin puts the docks at the low-Y end when `Y_POS` is in the lower half of the Y travel, otherwise at the high-Y end. See [the dock geometry](/docs/features/tool_changers.html#the-dock-geometry).
   comment: (mm) Y position of the toolhead dock. The docks are at the low-Y end if this is in the lower half of the Y travel, else at the high-Y end.
   members:
   - id: Y
