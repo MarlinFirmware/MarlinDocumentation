@@ -354,8 +354,54 @@ power. The wiring checks for each connection kind are on the
 
 Two more forms are useful: `M122 V` prints the raw registers of each driver, and `M122 I` re-sends Marlin's settings
 to all drivers (after a driver lost motor power, for example). With `TMC_DEBUG` and `MONITOR_DRIVER_STATUS` both on,
-`M122 S1` prints a one-line status for each driver every half second and `M122 S0` stops it; `M122 P1000` sets the
-interval in milliseconds.
+`M122` can also print driver status continuously; see below.
+
+### Continuous status output
+
+With both [`TMC_DEBUG`](/docs/settings/tmc_config.html#TMC_DEBUG) and
+[`MONITOR_DRIVER_STATUS`](/docs/settings/tmc_status.html#MONITOR_DRIVER_STATUS) enabled, `M122 S1` makes Marlin print
+one status entry per driver at a regular interval until `M122 S0` turns it off. The default interval is 500 ms.
+`M122 P<ms>` starts the output with your own interval; Marlin never goes below 250 ms. This is the way to watch what a
+driver does *during* a move, such as sensorless homing.
+
+Marlin first prints a legend. The fields shown depend on your drivers:
+
+```
+axis:pwm_scale/curr_scale/mech_load|flags|warncount
+```
+
+Each polling round then prints tab-separated entries, one per driver:
+
+```
+X:13/12/-|GTI|	Y:19/10/-|GTI|	Z:50/25/-|G|	Z2:51/25/-|G|
+```
+
+| Field | Meaning |
+|---|---|
+| `axis` | The driver, such as `X`, `Y2` or `E0`. |
+| `pwm_scale` | The StealthChop PWM amplitude the driver is using now. |
+| `curr_scale` | The current scale in use now (`CS actual`, 0 to 31). Left out, with its slash, on drivers that don't report it. |
+| `mech_load` | The StallGuard reading, on drivers that have StallGuard. Lower means more mechanical load. Shown as `-` while the motor is at standstill, or when the value isn't meaningful. Left out on drivers without StallGuard. |
+| `flags` | One letter for each condition that is true (below). Empty means none. |
+| `warncount` | How many polls in a row the over-temperature pre-warning has been active. Empty when zero. |
+
+| Flag | Meaning |
+|---|---|
+| `E` | The error count is above zero. Over-temperature or a short to ground was seen recently; the count rises on each such poll and falls on each clean one. |
+| `O` | Over-temperature shutdown. |
+| `W` | Over-temperature pre-warning, active now. |
+| `G` | StallGuard reports a stall. |
+| `T` | The driver is in StealthChop mode now. With a hybrid threshold it leaves StealthChop at speed, so `T` comes and goes. |
+| `I` | The motor is at standstill. |
+| `F` | The pre-warning has occurred since it was last cleared with [`M912`](/docs/gcode/M912.html). |
+
+So `X:13/12/-|GTI|` means: X has PWM scale 13 and current scale 12, no StallGuard value (standstill), and is in
+StealthChop and at standstill, with the stall bit set. `Z:50/25/-|G|` is a Z driver that is moving (no `I`), in
+SpreadCycle (no `T`), also with the stall bit set. During homing the `G` bit is expected, since it is what sensorless
+homing watches for. Any `E`, `O` or `W`, or a number in `warncount`, means the driver is running hot or faulty.
+
+The output shares the serial line with everything else, so turn it off with `M122 S0` before printing or when a host
+program is parsing responses.
 
 ## Driver monitoring and warnings
 
