@@ -46,6 +46,14 @@ the full option list is on the [Homing](/docs/settings/homing.html) settings pag
   `DISABLE_X`/`DISABLE_Y`/`DISABLE_Z` can't be combined with `Z_SAFE_HOMING` or `HOME_AFTER_DEACTIVATE`; the firmware
   refuses to compile these combinations.
 
+## Required Pins
+
+- **An endstop pin for each axis you home.** Each axis needs a pin for the end it homes toward: [`X_MIN_PIN`](/docs/appendix/pins.html#X_MIN_PIN) or [`X_MAX_PIN`](/docs/appendix/pins.html#X_MAX_PIN) (and the same for `Y`, `Z` and the extra axes), or the single connector [`X_STOP_PIN`](/docs/appendix/pins.html#X_STOP_PIN), or sensorless homing. The build stops with, for example, "X_MIN_PIN, X_STOP_PIN, or X_SPI_SENSORLESS is required for X axis homing."
+- **Z with a probe:** [`Z_MIN_PROBE_PIN`](/docs/appendix/pins.html#Z_MIN_PROBE_PIN), or `Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN` to share [`Z_MIN_PIN`](/docs/appendix/pins.html#Z_MIN_PIN). The build stops with "Z_MIN_PROBE_PIN must be defined if Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN is not enabled."
+- **Sensorless homing:** the driver's DIAG pin, for instance [`X_DIAG_PIN`](/docs/appendix/pins.html#X_DIAG_PIN). The board's pins file or `pins_postprocess.h` connects it to the axis's endstop signal.
+- **Dual endstops:** [`Z2_STOP_PIN`](/docs/appendix/pins.html#Z2_STOP_PIN), [`Z3_STOP_PIN`](/docs/appendix/pins.html#Z3_STOP_PIN) and [`Z4_STOP_PIN`](/docs/appendix/pins.html#Z4_STOP_PIN) (and `X2_STOP_PIN`, `Y2_STOP_PIN`). They may not duplicate another axis's endstop pin. `DUAL_X_CARRIAGE` needs both `X_MIN_PIN` and `X_MAX_PIN`.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## What G28 does
 
 ![Timeline of the moves made to home one axis: raise Z, fast approach, trigger, back off, slow approach, trigger again and set the position; with an inset showing the Z safe homing move to the bed center](/assets/images/features/homing-sequence.svg){: .framed }

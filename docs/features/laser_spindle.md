@@ -71,6 +71,19 @@ the tool may switch on at power-up or when a host connects over USB (which usual
 - Air assist and fume extraction need `AIR_ASSIST_PIN` and `AIR_EVACUATION_PIN`. No board pin file defines these,
   so you must set them yourself. Coolant control needs `COOLANT_MIST_PIN` and/or `COOLANT_FLOOD_PIN`.
 
+## Required Pins
+
+- [`SPINDLE_LASER_ENA_PIN`](/docs/appendix/pins.html#SPINDLE_LASER_ENA_PIN): the on/off output. Required unless the tool is controlled with PWM or a servo.
+- [`SPINDLE_LASER_PWM_PIN`](/docs/appendix/pins.html#SPINDLE_LASER_PWM_PIN): required when `SPINDLE_LASER_USE_PWM` is on. It must be a PWM-capable pin that no other function uses.
+- [`SPINDLE_DIR_PIN`](/docs/appendix/pins.html#SPINDLE_DIR_PIN): required for `SPINDLE_CHANGE_DIR`.
+- [`COOLANT_FLOOD_PIN`](/docs/appendix/pins.html#COOLANT_FLOOD_PIN) and [`COOLANT_MIST_PIN`](/docs/appendix/pins.html#COOLANT_MIST_PIN): required for `COOLANT_FLOOD` and `COOLANT_MIST`.
+- [`AIR_ASSIST_PIN`](/docs/appendix/pins.html#AIR_ASSIST_PIN) and [`AIR_EVACUATION_PIN`](/docs/appendix/pins.html#AIR_EVACUATION_PIN): outputs for air assist and fume extraction. No board file defines these.
+- [`COOLER_PIN`](/docs/appendix/pins.html#COOLER_PIN) and [`TEMP_COOLER_PIN`](/docs/appendix/pins.html#TEMP_COOLER_PIN): the cooler's switch and temperature input. A cooler's temperature sensor requires `TEMP_COOLER_PIN`.
+- [`FLOWMETER_PIN`](/docs/appendix/pins.html#FLOWMETER_PIN): required for `LASER_COOLANT_FLOW_METER`.
+
+Define the ones the board lacks in `Configuration_adv.h`, where the stock file lists them.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How power control works
 
 ### The output signal

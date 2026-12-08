@@ -250,6 +250,19 @@ A few more wiring facts from the pins files:
 - Some panels set `FORCE_SOFT_SPI` because their data lines are not on a hardware SPI port. Soft SPI is slower
   and can disturb TMC UART drivers; `LCD_FORCE_SOFT_SPI` limits it to the panel when the SD card has its own bus.
 
+## Required Pins
+
+You normally set no pins for a display. The board's pins file wires the EXP1 and EXP2 headers to the pin names the display needs, and the `pins_lcd.h` file in the firmware assigns them for the display type you enable. If you wire a panel by hand, or your board has no header for it, these are the names that matter:
+
+- [`BTN_EN1`](/docs/appendix/pins.html#BTN_EN1), [`BTN_EN2`](/docs/appendix/pins.html#BTN_EN2) and [`BTN_ENC`](/docs/appendix/pins.html#BTN_ENC) are the encoder's two phases and its button. Marlin sets up the encoder pins with pull-ups at startup.
+- [`LCD_PINS_RS`](/docs/appendix/pins.html#LCD_PINS_RS), [`LCD_PINS_EN`](/docs/appendix/pins.html#LCD_PINS_EN) and [`LCD_PINS_D4`](/docs/appendix/pins.html#LCD_PINS_D4) to [`LCD_PINS_D7`](/docs/appendix/pins.html#LCD_PINS_D7) are the data and control lines of a character LCD.
+- [`DOGLCD_CS`](/docs/appendix/pins.html#DOGLCD_CS), [`DOGLCD_A0`](/docs/appendix/pins.html#DOGLCD_A0), [`DOGLCD_MOSI`](/docs/appendix/pins.html#DOGLCD_MOSI) and [`DOGLCD_SCK`](/docs/appendix/pins.html#DOGLCD_SCK) are the lines of a graphical LCD or OLED. `PANCAKEBOT_PANEL` stops the build if any is missing.
+- [`BEEPER_PIN`](/docs/appendix/pins.html#BEEPER_PIN) drives the buzzer. `STARTUP_TUNE` and the Anycubic Chiron and Kobra displays require it.
+- [`SD_DETECT_PIN`](/docs/appendix/pins.html#SD_DETECT_PIN) is the card-detect switch of a display that has an SD slot.
+- [`LCD_BACKLIGHT_PIN`](/docs/appendix/pins.html#LCD_BACKLIGHT_PIN) switches the backlight where the display supports it.
+
+TFT and touch displays use their own set of lines ([`TFT_CS_PIN`](/docs/appendix/pins.html#TFT_CS_PIN), [`TOUCH_CS_PIN`](/docs/appendix/pins.html#TOUCH_CS_PIN) and others), which the board's pins file defines for the boards that support them. The [Pins](/docs/appendix/pins.html#controllers) appendix lists all of them.
+
 ## First boot: what to check
 
 Flash the firmware with the display enabled and watch the first ten seconds.

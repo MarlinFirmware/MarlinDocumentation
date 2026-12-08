@@ -47,6 +47,16 @@ by default the drive replaces the SD card. To keep both, enable the experimental
 The card must be formatted **FAT16 or FAT32**. Marlin's file system code reads the first partition (or a card with
 no partition table) and only understands FAT; exFAT and NTFS cards do not mount.
 
+## Required Pins
+
+The pins of the card reader come from the board's pins file (or the display's, with `SDCARD_CONNECTION LCD`).
+
+- [`SD_DETECT_PIN`](/docs/appendix/pins.html#SD_DETECT_PIN) reports whether a card is in the slot. Without it (the pin is `-1`, or `NO_SD_DETECT` is enabled) Marlin does not notice a card being inserted, so you mount it with `M21` or the menu.
+- [`SD_SS_PIN`](/docs/appendix/pins.html#SD_SS_PIN), [`SD_MISO_PIN`](/docs/appendix/pins.html#SD_MISO_PIN), [`SD_MOSI_PIN`](/docs/appendix/pins.html#SD_MOSI_PIN) and [`SD_SCK_PIN`](/docs/appendix/pins.html#SD_SCK_PIN) are the card's SPI lines. Boards with an SDIO card use [`SDIO_CK_PIN`](/docs/appendix/pins.html#SDIO_CK_PIN), [`SDIO_CMD_PIN`](/docs/appendix/pins.html#SDIO_CMD_PIN) and [`SDIO_D0_PIN`](/docs/appendix/pins.html#SDIO_D0_PIN) to [`SDIO_D3_PIN`](/docs/appendix/pins.html#SDIO_D3_PIN) instead.
+- [`LCD_SDSS_PIN`](/docs/appendix/pins.html#LCD_SDSS_PIN) and [`ONBOARD_SD_CS_PIN`](/docs/appendix/pins.html#ONBOARD_SD_CS_PIN) are chip-select lines for a second card slot, on boards that have one.
+- [`USB_CS_PIN`](/docs/appendix/pins.html#USB_CS_PIN) and [`USB_INTR_PIN`](/docs/appendix/pins.html#USB_INTR_PIN) are required for `USB_FLASH_DRIVE_SUPPORT` (the build stops with "USB_CS_PIN and USB_INTR_PIN (or USE_OTG_USB_HOST) are required for USB_FLASH_DRIVE_SUPPORT.") unless the board uses its native USB host port.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How media printing works
 
 ### Detecting and mounting the card

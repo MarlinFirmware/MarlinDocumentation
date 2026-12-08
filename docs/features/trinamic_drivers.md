@@ -52,6 +52,17 @@ What each driver supports, as Marlin uses it:
 | TMC2660 | SPI | no | accepted by the configuration, but Marlin doesn't enable the stall output on this driver | -64 to 63 |
 | TMC2100 | none | fixed by pins | no | — |
 
+## Required Pins
+
+What you need depends on how the driver is wired:
+
+- **SPI drivers** (TMC2130, TMC2160, TMC2240, TMC5130, TMC5160, TMC2660): the axis's chip-select pin, [`X_CS_PIN`](/docs/appendix/pins.html#X_CS_PIN) for X and so on for every axis. The build stops with "An SPI driven TMC driver on X requires X_CS_PIN." When drivers are chained, each must have a CS pin and all the chained drivers share the same one. Boards without hardware SPI to the drivers use `TMC_USE_SW_SPI` with [`TMC_SPI_MOSI`](/docs/appendix/pins.html#TMC_SPI_MOSI), [`TMC_SPI_MISO`](/docs/appendix/pins.html#TMC_SPI_MISO) and [`TMC_SPI_SCK`](/docs/appendix/pins.html#TMC_SPI_SCK).
+- **UART drivers** (TMC2208, TMC2209 and the like): either a hardware serial port for the axis or the pair [`X_SERIAL_TX_PIN`](/docs/appendix/pins.html#X_SERIAL_TX_PIN) and [`X_SERIAL_RX_PIN`](/docs/appendix/pins.html#X_SERIAL_RX_PIN). If only the TX pin is defined the RX pin uses the same pin. The build stops with "TMC2208 or TMC2209 on X requires X_HARDWARE_SERIAL or X_SERIAL_(RX|TX)_PIN."
+- **Sensorless homing:** the driver's DIAG output, such as [`X_DIAG_PIN`](/docs/appendix/pins.html#X_DIAG_PIN). Marlin uses the DIAG pin as the axis's endstop signal.
+
+The same names with `Y`, `Z`, `E0` and the other axis letters apply to each stepper.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## Choosing the driver type
 
 Each stepper has its own `*_DRIVER_TYPE` line in `Configuration.h`:

@@ -34,6 +34,14 @@ Marlin checks these at build time in `SanityCheck.h`, and the build stops with a
 The MMU3 firmware is version 3.x.x, as the `MMU_MODEL` comment in `Configuration.h` states. The MMU2 family also checks
 the unit's firmware build number and reports a mismatch.
 
+## Required Pins
+
+- [`MMU_RST_PIN`](/docs/appendix/pins.html#MMU_RST_PIN) is an optional output that resets the unit. When the board defines it, the MMU menu shows a reset command.
+- [`FIL_RUNOUT_PIN`](/docs/appendix/pins.html#FIL_RUNOUT_PIN) is required for the MMU2S and MMU3, because they need `FILAMENT_RUNOUT_SENSOR`. With an MMU, `NUM_RUNOUT_SENSORS` must be 1.
+
+The unit's data lines are a serial port (`MMU_SERIAL_PORT`), not a pin.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How a tool change works
 
 When a slicer or a person sends `T0` through `T4`, Marlin hands the request to the MMU driver instead of moving a
