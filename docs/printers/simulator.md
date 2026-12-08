@@ -88,9 +88,7 @@ On macOS the system `gcc` is really Apple's Clang, which can't build Marlin. The
 Homebrew or MacPorts and uses it for that build only. To choose one yourself, set `CXX`, as in
 `CXX=g++-15 pio run -e simulator_macos_debug`.
 
-Marlin's `ini/native.ini` fetches MarlinSimUI as a library from GitHub, as a tagged release
-(`MarlinSimUI/archive/v26.11.21.zip` at the time of writing). To build against a copy you have
-changed, point its `lib_deps` line at your checkout:
+Marlin's `ini/native.ini` fetches MarlinSimUI as a library from GitHub, as a tagged release. To build against a copy you have changed, point its `lib_deps` line at your checkout:
 
 ```ini
 MarlinSimUI=symlink:///path/to/MarlinSimUI
