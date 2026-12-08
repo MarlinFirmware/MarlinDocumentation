@@ -38,7 +38,7 @@ settings:
   default: 10
   units: mm
   disabled: true
-  comment: (mm) Height to move to after homing (if Z was homed)
+  comment: (mm) Height to move to after homing (if Z was homed) If not set, Z only rises (if needed) to `Z_CLEARANCE_FOR_HOMING`.
 - name: XY_AFTER_HOMING
   file: Configuration.h
   type: int[]
