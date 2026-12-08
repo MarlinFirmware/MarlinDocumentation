@@ -346,6 +346,10 @@ page.
 - **`AUTO_POWER_CONTROL` and `HOTEND_IDLE_TIMEOUT` combine.** When the idle timeout drops the heater targets, the
   supply follows after `POWER_TIMEOUT`, once the hotend has cooled.
 
+## Related features
+
+- [Power Monitor](/docs/features/power_monitor.html): measure the supply's current, voltage and power with analog sensors.
+
 ## Related G-codes
 
 - [`M80`](/docs/gcode/M080.html): Power On (`S` reports the state)
