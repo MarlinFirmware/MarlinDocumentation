@@ -88,8 +88,7 @@ On macOS the system `gcc` is really Apple's Clang, which can't build Marlin. The
 Homebrew or MacPorts and uses it for that build only. To choose one yourself, set `CXX`, as in
 `CXX=g++-15 pio run -e simulator_macos_debug`.
 
-Marlin's `ini/native.ini` fetches MarlinSimUI as a library from GitHub. To build against a copy you have
-changed, point its `lib_deps` line at your checkout:
+Marlin's `ini/native.ini` fetches MarlinSimUI as a library from GitHub, as a tagged release. To build against a copy you have changed, point its `lib_deps` line at your checkout:
 
 ```ini
 MarlinSimUI=symlink:///path/to/MarlinSimUI
@@ -123,13 +122,35 @@ see [Displays](/docs/features/displays.html).
 The Viewport draws a whole printer that moves with the simulation, sized from your configuration.
 
 - **Which model.** A **Bedslinger** (i3 style) and a **Cube** (head on top, the bed moves in Z) are offered for
-  most builds. A build with `DELTA` shows the **Delta**, and a `SCARA` build the **SCARA**. Choose from the
-  **Printer** menu, or start the program with `--machine bedslinger|cube|delta|scara`.
+  most builds. Four kinds of build allow only their own model: `DELTA` shows the **Delta**, `SCARA` the **SCARA**,
+  `BELTPRINTER` the **Belt** printer, and a switching toolhead build (`SWITCHING_TOOLHEAD`,
+  `MAGNETIC_SWITCHING_TOOLHEAD` or `ELECTROMAGNETIC_SWITCHING_TOOLHEAD`) the **Toolchanger**. Choose from the
+  **Printer** menu, or start the program with `--machine bedslinger|cube|delta|scara|belt|toolchanger`.
 - **Several hotends.** One hotend appears for each of `HOTENDS`, at its tool offset. The model follows
   [`M218`](/docs/gcode/M218.html), [`M501`](/docs/gcode/M501.html) and anything else that changes the offsets.
 - **Temperature colors.** Hotends go from light blue (cold) to pink (at target), and the bed from dark blue to
   dark red. The active hotend glows.
 - **Show Printer** in the **Printer** menu hides the model and leaves the bed and the print.
+
+### The Toolchanger model
+
+On a switching toolhead build the Viewport draws a dock for each tool, placed from
+`SWITCHING_TOOLHEAD_X_POS` and `SWITCHING_TOOLHEAD_Y_POS`. The docks are at one end of the Y travel, and the
+side follows `SWITCHING_TOOLHEAD_Y_POS`, as it does in the firmware. Each tool sits in its dock until the carriage
+picks it up, and then rides along with the carriage until it is put back. The model follows the carriage position
+alone, so a tool change that goes wrong in the firmware looks wrong here too.
+
+The bed is held either on Z rods or on one central pillar and threaded rod. Pick one with `--bed-mount rods|pillar`.
+The default is a pillar when the docks are at the rear and rods when they are at the front.
+
+The [agent interface](#driving-it-from-a-script) can report which tool is on the carriage, how many times a held
+tool overlapped a parked one, and the dock side and bed mount (`GET /view`), so a script can check the order of a
+tool change on a configuration before it goes near a printer.
+
+### The Belt model
+
+A `BELTPRINTER` build shows a belt printer, with its gantry tilted from the belt. Set the angle with
+`--belt-angle <deg>`, from 1 to 89 degrees.
 
 ### Bed markings
 
@@ -173,6 +194,24 @@ The camera has two modes, chosen in **Camera > Mode**.
 | `M` | Show or hide the bed markings (either mode) |
 | `V` | Show or hide the printable volume, on a Delta (either mode) |
 
+## What is simulated
+
+Besides the motion system, heaters and display, the Simulator models these parts of a machine:
+
+- **Prusa MMU2 and MMU3** filament changers, as far as Marlin can see them: which filament is loaded, and so the
+  color of the extrusion. A **Chameleon** is simulated the same way, from its button.
+- **Extruder colors.** Each extruder has a color you choose in the UI, and the extrusion is drawn in it. On a mixing
+  extruder the color is blended from how much filament each stepper actually moves, so a wrong mix shows in the
+  Viewport.
+- **Endstop interrupts.** Pins that Marlin attaches an interrupt to (endstops, a probe) fire when their level
+  changes, including when you change it from the UI or the agent interface.
+- **SD card image.** The simulated SD card reads a FAT image named `fs.img` in the folder the program was started
+  from.
+- **Display encoder and buttons.** An LCD with an encoder can be turned and pressed from a script through the agent
+  interface.
+- **Watchdog.** When `USE_WATCHDOG` is enabled, the Simulator stops Marlin with a `WATCHDOG RESET` message if the
+  firmware goes too long without feeding the watchdog, as a board would. Set `MARLIN_SIM_WATCHDOG=0` to turn this off.
+
 ## A first session
 
 1. Start the Simulator. Wait for the Serial Monitor to show Marlin's start-up text.
@@ -212,17 +251,20 @@ curl -s -X POST http://127.0.0.1:8100/kernel/control -d '{"realtime_scale":10}' 
 accepted and then ignored.
 
 The complete list of requests is in the
-[agent interface reference](//github.com/MarlinFirmware/MarlinSimUI/blob/cutting-edge/docs/agent-interface.md).
+[agent interface reference](//github.com/MarlinFirmware/MarlinSimUI/blob/v26.11.21/docs/agent-interface.md).
 
 ## Command-line options
 
 | Option | Meaning |
 |--------|---------|
-| `--agent-port <n>` | Turn on the agent interface at `127.0.0.1:<n>` (or set `MARLIN_SIM_AGENT_PORT`). |
 | `--serial-port <n>` | TCP port for the raw G-code socket (default 8099, or `MARLIN_SIM_SERIAL_PORT`). |
+| `--agent-port <n>` | Turn on the agent interface at `127.0.0.1:<n>` (or set `MARLIN_SIM_AGENT_PORT`). |
+| `--webcam-port <n>` | Serve the Viewport as a webcam on port `<n>`, as a snapshot and as an MJPEG stream (or set `MARLIN_SIM_WEBCAM_PORT`). Off by default. The Viewport menu can turn it on, using the serial port + 2. |
 | `--no-audio` | Turn off buzzer emulation. |
-| `--machine <type>` | The Viewport model: `bedslinger`, `cube`, `delta` or `scara`. A `DELTA` build accepts only `delta` and a `SCARA` build only `scara`. |
-| `--help` | Show the options. |
+| `--machine <type>` | The Viewport model: `bedslinger`, `cube`, `delta`, `scara`, `belt` or `toolchanger`. The default comes from the Marlin configuration. `corexy` is the same as `cube`, `beltprinter` the same as `belt`, and `tools` the same as `toolchanger`. `DELTA`, `SCARA`, `BELTPRINTER` and switching toolhead builds each allow only their own model. |
+| `--belt-angle <deg>` | Belt printer gantry tilt from the belt, 1 to 89 degrees. |
+| `--bed-mount <type>` | Toolchanger bed support: `rods` (Z rods and screws) or `pillar` (one central pillar and threaded rod). The default is a pillar for rear docks and rods for front docks. |
+| `--help` | Show the options (`-h` also works). |
 
 ## Troubleshooting
 
@@ -232,14 +274,19 @@ The complete list of requests is in the
 | The build can't find SDL2, GLM or OpenGL. | A system library is missing. Install the list at the top of `ini/native.ini`. |
 | G-code sent to the agent interface does nothing. | `SERIAL_PORT_2` is not `3` in `Configuration.h`. |
 | The window layout or EEPROM contents differ from last time. | `imgui.ini` and `eeprom.dat` are read from the folder the program was started in. |
-| The model is not the one you wanted. | Only some models fit each build. Delta and SCARA builds show their own printer; other builds offer the Bedslinger and the Cube. |
+| The model is not the one you wanted, or `--machine` stops with "not available for this build's kinematics". | Only some models fit each build. Delta, SCARA, belt printer and switching toolhead builds each allow only their own model (`delta`, `scara`, `belt`, `toolchanger`). Other builds offer the Bedslinger and the Cube. |
+| `--belt-angle` or `--bed-mount` is refused. | The angle must be from 1 to 89, and the mount must be `rods` or `pillar`. |
 
 ## Branches
 
 MarlinSimUI lives in the [MarlinSimUI repository](//github.com/MarlinFirmware/MarlinSimUI). The `master`
-branch is stable. The `cutting-edge` branch holds newer work (the printer models, camera, agent interface) and is what
-Marlin's `ini/native.ini` fetches. A third branch, `cutting-edge-more-printers`, adds a Prusa i3 demo model
-(`--machine i3`).
+branch is the older, stable branch. Releases are tagged, and Marlin's `ini/native.ini` fetches a tagged release
+zip, so this page describes that release (v26.11.21). The `cutting-edge` branch holds newer work that is not in a
+release yet.
+
+To try `cutting-edge`, change the `MarlinSimUI=` line in `ini/native.ini` to
+`https://github.com/MarlinFirmware/MarlinSimUI/archive/cutting-edge.zip`, or to a local checkout with
+`symlink:///path/to/MarlinSimUI`. Options and features on `cutting-edge` may differ from this page.
 
 ## See also
 
