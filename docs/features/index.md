@@ -43,6 +43,7 @@ repeated here.
 ## Temperature and safety
 
 - [Thermal Protection](/docs/features/thermal_protection.html): the heater safety checks, MINTEMP/MAXTEMP, the watchdog, and what each error means.
+- [Temperature Sensors](/docs/features/temperature_sensors.html): choosing and wiring thermistors, MAX31865 RTDs, thermocouple boards, pullups, and the chamber, board, probe and redundant sensors.
 - [PID Temperature Control](/docs/features/pid_tuning.html): tune the hotend, bed and chamber with M303, or choose bang-bang.
 - [Model Predictive Temperature Control](/docs/features/model_predictive_control.html): a physics-based alternative to PID for steadier hotend temperatures.
 - [Fans](/docs/features/fans.html): part-cooling fans and their PWM options, hotend auto fans, the controller fan, chamber and cooler fans.
