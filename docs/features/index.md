@@ -47,6 +47,7 @@ repeated here.
 - [Model Predictive Temperature Control](/docs/features/model_predictive_control.html): a physics-based alternative to PID for steadier hotend temperatures.
 - [Fans](/docs/features/fans.html): part-cooling fans and their PWM options, hotend auto fans, the controller fan, chamber and cooler fans.
 - [Power Supply Control](/docs/features/psu_control.html): switch the supply with M80/M81, automatic power on and off, idle shutdown.
+- [Power Monitor](/docs/features/power_monitor.html): measure supply current, voltage and watts with analog sensors, read them with M430, and show them on the LCD.
 
 ## Printing and recovery
 
