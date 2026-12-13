@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="dcp-t dcp-d">
+  <title id="dcp-t">Delta calibration probe points</title>
+  <desc id="dcp-d">Top view of the bed. Three tower points A, B and C sit at 210, 330 and 90 degrees on the radius. Three points halfway between the towers, AB, BC and CA, sit at 270, 30 and 150 degrees. A filled center point is in the middle. Not to scale.</desc>
+  <style>
+    .bed { fill: rgba(136,136,136,0.22); stroke: #8a8f98; stroke-width: 1.5; }
+    .guide { stroke: #8a8f98; stroke-width: 1; stroke-dasharray: 6 4; fill: none; }
+    .lbl { font: 13px system-ui, -apple-system, sans-serif; fill: #8a8f98; }
+    .mono { font: 11px ui-monospace, Menlo, monospace; fill: #8a8f98; }
+    .tower { fill: #5a8fd6; stroke: #2b5f9e; stroke-width: 1.5; }
+    .pt { fill: #2dd4bf; }
+    .pt-hollow { fill: none; stroke: #2dd4bf; stroke-width: 2; }
+    .tower-lbl { font: 600 13px system-ui, -apple-system, sans-serif; fill: #5a8fd6; }
+  </style>
+  <!-- bed outline, centered at (280,215) -->
+  <circle class="bed" cx="280" cy="215" r="135"/>
+  <!-- spokes from center to the six radius points -->
+  <line class="guide" x1="280" y1="215" x2="176" y2="275"/>
+  <line class="guide" x1="280" y1="215" x2="384" y2="275"/>
+  <line class="guide" x1="280" y1="215" x2="280" y2="95"/>
+  <line class="guide" x1="280" y1="215" x2="280" y2="335"/>
+  <line class="guide" x1="280" y1="215" x2="384" y2="155"/>
+  <line class="guide" x1="280" y1="215" x2="176" y2="155"/>
+  <!-- center point -->
+  <circle class="pt" cx="280" cy="215" r="5"/>
+  <!-- tower points A, B, C -->
+  <rect class="tower" x="170" y="269" width="12" height="12" rx="2"/>
+  <rect class="tower" x="378" y="269" width="12" height="12" rx="2"/>
+  <rect class="tower" x="274" y="89" width="12" height="12" rx="2"/>
+  <!-- points halfway between towers -->
+  <circle class="pt-hollow" cx="280" cy="335" r="5"/>
+  <circle class="pt-hollow" cx="384" cy="155" r="5"/>
+  <circle class="pt-hollow" cx="176" cy="155" r="5"/>
+  <!-- labels -->
+  <text class="tower-lbl" x="153" y="292" text-anchor="end">A</text>
+  <text class="tower-lbl" x="407" y="292" text-anchor="start">B</text>
+  <text class="tower-lbl" x="280" y="78" text-anchor="middle">C</text>
+  <text class="mono" x="280" y="361" text-anchor="middle">AB</text>
+  <text class="mono" x="407" y="146" text-anchor="start">BC</text>
+  <text class="mono" x="153" y="146" text-anchor="end">CA</text>
+  <!-- legend -->
+  <g class="lbl" transform="translate(40,390)">
+    <rect x="0" y="-10" width="12" height="12" rx="2" class="tower"/>
+    <text x="18" y="0" font-size="12">A, B, C: tower points at 210°, 330° and 90°</text>
+    <circle cx="6" cy="22" r="5" class="pt"/>
+    <text x="18" y="26" font-size="12">Center point (filled)</text>
+    <circle cx="206" cy="22" r="5" class="pt-hollow"/>
+    <text x="218" y="26" font-size="12">AB, BC, CA: halfway between towers</text>
+  </g>
+</svg>
