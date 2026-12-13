@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (259 pages).
+Every G-code page, organized by category (264 pages).
 
 ### Motion
 
@@ -274,6 +274,7 @@ Host interaction, reporting, and serial communication.
 | [M550](/docs/gcode/M550.html) | Machine Name | - |
 | [M575](/docs/gcode/M575.html) | Serial baud rate | 2.0.0 |
 | [M876](/docs/gcode/M876.html) | Handle Prompt Response | - |
+| [M960](/docs/gcode/M960.html) | CAN Bus Status | 2.1.3 |
 
 ### EEPROM and Settings
 
