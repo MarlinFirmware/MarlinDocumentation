@@ -140,6 +140,25 @@ Diagrams are SVG files that must read well on both the dark and light theme, so 
 See the `config/bed-geometry-top.svg`, `config/probe-z-offset-side.svg` and `basics/marlin-pipeline.svg` files
 for the house style.
 
+## Videos and outside guides
+
+Good guides already exist for many topics, so link to them instead of rewriting them. Michael Laws'
+[Teaching Tech](https://teachingtechyt.github.io/) calibration and troubleshooting guides, Thomas Sanladerer and
+CNC Kitchen are the usual first choices. Pick videos that match current Marlin, and say when one is old.
+
+Embed a YouTube video with the include (it uses the privacy-enhanced player and loads lazily):
+
+```liquid
+{% raw %}{% include video.html id="qCtL0Yd_w0I" title="Two easy fixes for 3D printer temperature swings - PID autotune" by="Teaching Tech" %}{% endraw %}
+```
+
+- Use the video's real title and channel name. Check the ID first:
+  `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json"`.
+- Put a blank line before and after the include. Embed one or two videos per page (one per major section on long guides); list the rest as links.
+- On Features pages, collect them in a `## Videos and guides` section at the end of the page.
+- G-code pages list video IDs under `videos:` in the front matter instead.
+- On long pages with outside sources, cite them as footnotes (`text.[^key]` and `[^key]: Source` at the end).
+
 ## Code and G-code samples
 
 - Fenced blocks with a language: ` ```gcode `, ` ```cpp `, ` ```ini `, ` ```sh `.

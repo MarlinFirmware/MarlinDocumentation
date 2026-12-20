@@ -115,3 +115,4 @@ Host software runs on your computer (or Raspberry Pi) and provides a user interf
 - [Configuration](/docs/configuration.html) — Customize Marlin for your machine
 - [G-code Reference](/docs/gcode/) — Complete command reference
 - [Features](/docs/features/) — How Marlin's major features work
+- [Printing & Design Tips](/docs/basics/printing.html) — Calibration, choosing a material, and designing parts that print well

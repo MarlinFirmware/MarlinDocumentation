@@ -83,3 +83,11 @@ Marlin uses one of two methods for corner speed. Only one is active in a given b
 - **The right values depend on the machine.** Frame stiffness, belt and motor torque, and the driver's current all limit how far acceleration can go before layers shift or steps are skipped. Raise limits in small steps, and watch for ringing or layer shifts before going further.
 
 Other motion options (for example `ADAPTIVE_STEP_SMOOTHING` and `MULTISTEPPING_LIMIT`) are listed on the [Motion](/docs/settings/motion.html) settings page.
+
+## Videos and guides
+
+{% include video.html id="Mnvj6xCzikM" title="Remove ringing by tuning acceleration and junction deviation - step by step guide" by="Teaching Tech" %}
+
+- [Acceleration tuning](https://teachingtechyt.github.io/calibration.html#accel) — Teaching Tech calibration guide
+- [Speed and max flow tuning](https://teachingtechyt.github.io/calibration.html#speed) — Teaching Tech calibration guide
+- [Wobbly 3D printer makes for better parts!](https://www.youtube.com/watch?v=EWxpN_Sw5Pg) — Thomas Sanladerer

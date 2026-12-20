@@ -68,3 +68,8 @@ The build produces firmware files in the `.pio/build/<environment>/` directory. 
 After a successful install, the `firmware.bin` file may be renamed to `FIRMWARE.CUR` on the SD card. This file can be deleted.
 
 If the build fails, see the [Build Tips](install.html#build-tips).
+
+## Videos and guides
+
+{% include video.html id="eq_ygvHF29I" title="Updated Marlin firmware setup guide - VS Code and Auto Build Marlin" by="Teaching Tech" %}
+

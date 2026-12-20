@@ -374,3 +374,8 @@ them in a print.
 > `PAUSE_PARK_NO_STEPPER_TIMEOUT` is set. Hosts can take over runout handling entirely with
 > [`M412 H1`](/docs/gcode/M412.html), in which case the runout script never runs and the host decides what to do
 > with the `//action:prompt` it receives.
+
+## Videos and guides
+
+{% include video.html id="gwHpXaj_6xE" title="DIY filament runout sensor + M600 colour changing" by="Teaching Tech" %}
+

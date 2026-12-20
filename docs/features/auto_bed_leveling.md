@@ -71,3 +71,10 @@ For even more exciting details about ABL, see:
 - [`G29` ABL (3-Point)](/docs/gcode/G029-abl-3point.html)
 - [`G29` ABL (Linear)](/docs/gcode/G029-abl-linear.html)
 - [`G29` ABL (Bilinear)](/docs/gcode/G029-abl-bilinear.html)
+
+# Videos and guides
+
+{% include video.html id="2o8woJfTEVc" title="Six popular ABL probes compared: Accuracy, price, wiring and more!" by="Teaching Tech" %}
+
+- [Autoleveling on 3D printers: 9 myths and 12 sensors tested!](https://www.youtube.com/watch?v=il9bNWn66BY) — Thomas Sanladerer (2017)
+- [BLTouch and ABL probe troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#bltouch) — Teaching Tech troubleshooting guide

@@ -115,3 +115,5 @@ The symptoms in the [troubleshooting table](#troubleshooting) overlap (ringing, 
 - [Computing JD for Marlin Firmware](//blog.kyneticcnc.com/2018/10/computing-junction-deviation-for-marlin.html), the source of the jerk conversion formula
 - [JD Explained and Visualized, by Paul Wanamaker](//reprap.org/forum/read.php?1,739819)
 - [Improving GRBL: Cornering Algorithm](//onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/), the algorithm Marlin's JD is based on
+- [Remove ringing by tuning acceleration and junction deviation](https://www.youtube.com/watch?v=Mnvj6xCzikM) — Teaching Tech
+- [Acceleration tuning](https://teachingtechyt.github.io/calibration.html#accel) — Teaching Tech calibration guide

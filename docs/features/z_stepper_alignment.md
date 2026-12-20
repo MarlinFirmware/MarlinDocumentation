@@ -293,3 +293,8 @@ you need.
 
 **`G34` runs but Z seems to move only a fraction of the reported difference** — that is the amplification at
 work. The reported numbers are measured at the probe points; the motors are at the screws. Let it iterate.
+
+## Videos and guides
+
+{% include video.html id="6UgT9YqY3UA" title="3 ways to add a dual Z axis - Including G34 auto Z levelling" by="Teaching Tech" %}
+

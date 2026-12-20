@@ -208,3 +208,9 @@ In Marlin, all the work is done in the `stepper.*` and `planner.*` files. In the
 In the `Stepper::isr` method, `LIN_ADVANCE` calculates the number of extra steps needed to reach the required nozzle pressure. To avoid missing steps, it doesn't execute them all at once, but distributes them over future calls to the interrupt service routine.
 
 In v1.0 there is no check if the extruder acceleration, speed or jerk will exceed the limits set inside Configuration.h!
+
+## Videos and guides
+
+{% include video.html id="n3yK0lJ8TWM" title="Linear advance guide - Free and easy print quality improvement" by="Teaching Tech" %}
+
+- [Linear Advance tuning](https://teachingtechyt.github.io/calibration.html#linadv) — Teaching Tech calibration guide

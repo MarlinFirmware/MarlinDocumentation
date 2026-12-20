@@ -184,3 +184,10 @@ Both are free and open source, and both work with any Marlin printer. OctoPrint 
 established choice with the largest community and plugin library. Mainsail offers a faster, more modern
 interface if you don't mind that it is built around Klipper and reaches Marlin through a bridge. Try
 either one — you can switch hosts without changing anything on the printer.
+
+## Videos and guides
+
+{% include video.html id="13XDMQ6UWy4" title="How to connect to your 3D printer via terminal - Pronterface & Octoprint" by="Teaching Tech" %}
+
+- [Connecting via terminal](https://teachingtechyt.github.io/troubleshooting.html#terminal) — Teaching Tech troubleshooting guide
+- [Octoprint Raspberry 4B + 4K webcam guide and the latest great plugins](https://www.youtube.com/watch?v=h--RLbvQKYc) — Teaching Tech

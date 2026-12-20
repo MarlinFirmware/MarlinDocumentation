@@ -528,3 +528,11 @@ the configuration at every startup. [`M503`](/docs/gcode/M503.html) lists the sa
 - [`M911`](/docs/gcode/M911.html), [`M912`](/docs/gcode/M912.html): Report and clear the overtemperature pre-warning
 - [`M500`](/docs/gcode/M500.html), [`M503`](/docs/gcode/M503.html), [`M502`](/docs/gcode/M502.html): Save, report and
   reset settings
+
+## Videos and guides
+
+{% include video.html id="dOJbSrWVu_Q" title="TMC2209 and TMC 5160: Guide for MKS Gen L and SKR V1.3" by="Teaching Tech" %}
+
+- [Stepper motor driver current](https://teachingtechyt.github.io/calibration.html#steppers) — Teaching Tech calibration guide
+- [How to make your 3D printer smart and silent with the TMC2130!](https://www.youtube.com/watch?v=sPvTB3irCxQ) — Thomas Sanladerer (2017)
+- [Are you using your stepper drivers wrong?](https://www.youtube.com/watch?v=GjwPWPhLR8M) — Thomas Sanladerer (StealthChop vs SpreadCycle on an extruder)

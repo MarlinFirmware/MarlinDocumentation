@@ -301,3 +301,10 @@ for how the mesh is applied and saved.
   of homing
 - [`M914`](/docs/gcode/M914.html): StallGuard sensitivity for sensorless homing
 - [`M210`](/docs/gcode/M210.html): Homing Feedrate
+
+## Videos and guides
+
+{% include video.html id="OUadiW5QLBE" title="TMC2130 Guide - stepper motors driver upgrades part 3 - Sensorless homing" by="Teaching Tech" %}
+
+- [Endstop troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#endstops) — Teaching Tech troubleshooting guide
+- [Motor direction troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#direction) — Teaching Tech troubleshooting guide

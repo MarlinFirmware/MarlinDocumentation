@@ -643,6 +643,20 @@ img.framed { border: 4px solid #3a3a44; border-radius: 2px; }
   img.floater, img.float-right, .floater { float: none !important; display: block; max-width: min(100%, 20rem); margin: 0 auto 1em; }
 }
 
+// Embedded YouTube videos (_includes/video.html)
+.video-embed {
+  max-width: 40rem;
+  margin: 1.5em 0;
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    background: #0004;
+    border-radius: 4px;
+    overflow: hidden;
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  }
+  figcaption { margin-top: .4em; font-size: .85em; font-style: italic; opacity: .85; }
+}
+
 // ============================================================
 // Heading, table header and active-section colors (follow the theme toggle)
 // ============================================================
