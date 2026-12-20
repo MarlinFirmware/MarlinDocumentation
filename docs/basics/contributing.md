@@ -27,6 +27,7 @@ Your one-time donation or monthly sponsorship supports a valuable project with a
 - <span class="fa-brands fa-patreon"></span> [Patreon](//www.patreon.com/thinkyhead)
 - <span class="fa-brands fa-paypal"></span> [PayPal](//www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=KMTV4WEYBEMWU&source=url)
 - ☕️ [Buy Me a Coffee!](//buymeacoff.ee/thinkyhead)
+- ☕️ [Ko-fi](//ko-fi.com/thinkyhead)
 - $$ [GoFundMe](//www.gofundme.com/marlin-firmware)
 
 ### Report bugs
