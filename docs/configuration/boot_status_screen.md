@@ -31,7 +31,7 @@ Use [Marlin converter tool](/tools/u8glib/converter.html) to generate custom boo
 #define CUSTOM_BOOTSCREEN_Y 5
 ```
 - `CUSTOM_BOOTSCREEN_TIMEOUT` - Value specifies the time the boot screen is displayed in ms. Default is 2500 if not specified.
-- `CUSTOM_BOOTSCREEN_[X|Y]` - Absolute pixel or character offet. If omitted is set to centre the image.
+- `CUSTOM_BOOTSCREEN_[X|Y]` - Absolute pixel or character offset. If omitted is set to centre the image.
 
 ## Bitmap Options
 ```cpp

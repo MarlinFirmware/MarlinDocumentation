@@ -48,7 +48,7 @@ In general, on deltabots the probe should be connected to the unused Z-Min endst
 
 - If the probe is connected to the Z-Min pin, enable `Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN`.
 - For Marlin 2.0.5.2 and earlier, if the probe is connected to any other pin, enable `Z_MIN_PROBE_ENDSTOP`.
-- The probe-specific pin is defined with `Z_MIN_PROBE_PIN`. Most boards have a default, but it can be overriden in the configuration.
+- The probe-specific pin is defined with `Z_MIN_PROBE_PIN`. Most boards have a default, but it can be overridden in the configuration.
 
 ### 2. Probe Type
 

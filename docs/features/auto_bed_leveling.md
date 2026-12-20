@@ -38,7 +38,7 @@ Unless you know you have a very flat bed, you should always use `AUTO_BED_LEVELI
 
 2. Configure the points (for 3-point leveling) or boundaries (for the others) where probing will occur. For the grid-based leveling options specify how many points to probe in X and Y. These may be set to different values, but for a square bed they should be equal.
 
-3. For testing, enable `DEBUG_LEVELING_FEATURE`. With this option enabled, use `M111 S32` to turn on detailed logging of homing and bed leveling. This will cause [`G28`](/docs/gcode/G028.html) and [`G29`](/docs/gcode/G029.html) to report everything they do, step-by-step, and can be indispensible for troubleshooting when things go wrong.
+3. For testing, enable `DEBUG_LEVELING_FEATURE`. With this option enabled, use `M111 S32` to turn on detailed logging of homing and bed leveling. This will cause [`G28`](/docs/gcode/G028.html) and [`G29`](/docs/gcode/G029.html) to report everything they do, step-by-step, and can be indispensable for troubleshooting when things go wrong.
 
 4. Upload Marlin to the board and get ready for that first test. As always, do [`M502`](/docs/gcode/M502.html) followed by [`M500`](/docs/gcode/M500.html) to ensure that the configured "default" settings are stored in the [EEPROM](/docs/features/eeprom.html). Otherwise, older saved settings might be loaded and used.
 
@@ -49,7 +49,7 @@ Unless you know you have a very flat bed, you should always use `AUTO_BED_LEVELI
 
 Begin with `M111 S247` for maximum logging. Before leveling the bed the machine must be homed with [`G28`](/docs/gcode/G028.html). This establishes the current position and makes sure that the carriage won't try to move outside the physical limits.
 
-Begin Automatic Bed Leveling with a plain [`G29`](/docs/gcode/G029.html) command. This will use the settings as configured. Stay close to the power switch in case the machine tries to move out of bounds. For the intial test we just want to determine whether probing works.
+Begin Automatic Bed Leveling with a plain [`G29`](/docs/gcode/G029.html) command. This will use the settings as configured. Stay close to the power switch in case the machine tries to move out of bounds. For the initial test we just want to determine whether probing works.
 
 If all goes well, move the nozzle down close to the bed and use a piece of paper to test the nozzle height. The paper should slide with a little bit of catch, but not too much. Now move the nozzle to different points on the bed with [`G1`](/docs/gcode/G000-G001.html) and re-test the height with the paper at each point. The feel should be close to the same at all points. If you find that the leveling isn't very accurate, use [`M48`](/docs/gcode/M048.html) to test the accuracy of the bed probe.
 
