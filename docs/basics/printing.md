@@ -105,8 +105,8 @@ For functional parts start with 3–4 perimeters and 15–30% infill, and add wa
 
 ### Overhangs, bridges and holes
 
-- **Overhangs** up to about 45° from vertical print without support. Steeper than that, reorient the part,
-  add support, or redesign the face.[^prusa-design][^hubs]
+- **Overhangs** up to about 45° from vertical print without support.[^hubs] Steeper than that, reorient the part,
+  add support, or redesign the face.[^prusa-design]
 - **Bridges** over short gaps (under about 5 mm) print cleanly. Longer bridges sag.[^hubs]
 - **Edges on the bed**: use a 45° chamfer, not a fillet. A fillet turns into a steep overhang at the bottom, and a
   chamfer also hides "elephant's foot."[^prusa-design]

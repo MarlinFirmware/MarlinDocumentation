@@ -405,3 +405,7 @@ At the same time, we also realize that for mesh-based bed leveling, splitting up
 
 ### More Information
  - See also [G26 Mesh Validation](/docs/gcode/G026.html) and [G29 for UBL](/docs/gcode/G029-ubl.html).
+
+## Videos and guides
+
+{% include video.html id="ONpKxkil16Q" title="Marlin Unified Bed Leveling - How To - Chris's Basement" by="Chris Riley (2019)" %}

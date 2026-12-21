@@ -89,5 +89,9 @@ To check or fine-tune the values afterward, use [`M665`](/docs/gcode/M665.html) 
 - [Delta settings](/docs/settings/delta.html), [`G33`](/docs/gcode/G033.html), [`M665`](/docs/gcode/M665.html)
 - [Printer directory](/docs/appendix/printers/): look for "Delta" under Type
 
+## Videos and guides
+
+{% include video.html id="5G8GdNywsUQ" title="Delta Auto Calibration - Marlin 1.1.9 - Chris's Basement" by="Chris Riley (2018)" %}
+
 <small>Photo: John Rood, [CC BY 2.0](//creativecommons.org/licenses/by/2.0), via
 [Wikimedia Commons](//commons.wikimedia.org/wiki/File:Finished_kossel.jpg).</small>
