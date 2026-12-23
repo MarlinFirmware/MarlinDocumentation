@@ -115,19 +115,23 @@ settings:
   file: Configuration.h
   type: switch
   disabled: true
+  since: 2.1.3
   comment: |-
     CAN bus
 
     Use the board's CAN port (CAN_RX_PIN / CAN_TX_PIN) to talk to CAN devices, such as toolhead boards running Klipper. Classic CAN 2.0 frames only. Requires an STM32 with bxCAN (F1/F2/F4/F7) or FDCAN (G0/G4/H7), and a CAN transceiver.
 
-    - `M960` reports the bus state and lists Klipper / Katapult nodes found on the bus.
+    - [`M960`](/docs/gcode/M960.html) reports the bus state and lists Klipper / Katapult nodes found on the bus.
 - name: CAN_BITRATE
   file: Configuration.h
   type: int
   default: 1000000
   units: bits/s
+  since: 2.1.3
   requires: CAN_BUS
   comment: (bits/s) All nodes must agree. Klipper's default is 1000000.
+  long: |
+    The bit rate of the CAN bus. Every node on the bus must use the same rate, so match the rate your toolhead's Klipper firmware was built with. The build stops with an error if the value is not from 10000 to 1000000.
 - name: BLUETOOTH
   file: Configuration.h
   type: switch
