@@ -326,3 +326,9 @@ see the temperature sag during heavy extrusion with PID. The two cannot be enabl
 - **Values that look odd.** A *Kd* several times larger than *Kp* is normal (the stock hotend values are
   `22.20 / 1.08 / 114.00`). A result wildly different from that, with a hotend that behaves normally, usually means
   the test ran with a loose thermistor or a fan blowing straight at the block.
+
+## Videos and guides
+
+{% include video.html id="qCtL0Yd_w0I" title="Two easy fixes for 3D printer temperature swings - PID autotune" by="Teaching Tech" %}
+
+- [PID Autotune](https://teachingtechyt.github.io/calibration.html#pid) — Teaching Tech calibration guide

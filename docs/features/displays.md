@@ -351,3 +351,9 @@ the display family.
 - [`M117`](/docs/gcode/M117.html), [`M300`](/docs/gcode/M300.html), [`M73`](/docs/gcode/M073.html),
   [`M250`](/docs/gcode/M250.html), [`M255`](/docs/gcode/M255.html), [`M256`](/docs/gcode/M256.html),
   [`M995`](/docs/gcode/M995.html).
+
+## Videos and guides
+
+{% include video.html id="l1Putn10_Ek" title="BTT TFT35 dual mode touch screen guide" by="Teaching Tech" %}
+
+- [Get more out of Marlin & Octoprint with these lesser known tips - Macros, auto-start, custom menus](https://www.youtube.com/watch?v=fpphvl5C2Cw) — Teaching Tech

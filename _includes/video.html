@@ -1,0 +1,14 @@
+{%- comment -%}
+  Embed a YouTube video with a caption that links to it on YouTube.
+
+    {% include video.html id="VIDEO_ID" title="Video title" by="Channel name" %}
+
+  Optional: start=SECONDS to begin playback partway in.
+  Uses the privacy-enhanced youtube-nocookie.com player and loads lazily.
+  Put a blank line before and after the include so Markdown doesn't wrap it in a paragraph.
+{%- endcomment -%}
+{%- capture yt_query -%}{% if include.start %}?start={{ include.start }}{% endif %}{%- endcapture -%}
+<figure class="video-embed">
+  <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}{{ yt_query }}" title="{{ include.title | xml_escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <figcaption><a href="https://www.youtube.com/watch?v={{ include.id }}{% if include.start %}&amp;t={{ include.start }}s{% endif %}">{{ include.title | xml_escape }}</a>{% if include.by %} — {{ include.by | xml_escape }}{% endif %}</figcaption>
+</figure>

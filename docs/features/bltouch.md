@@ -148,3 +148,10 @@ when the machine is consistently reliable.
 - [Probes settings](/docs/settings/probes.html): the options that apply to every probe type.
 - [Automatic Bed Leveling](/docs/features/auto_bed_leveling.html): where the probe is used for leveling.
 - [M401](/docs/gcode/M401.html) and [M402](/docs/gcode/M402.html): deploy and stow the probe.
+
+## Videos and guides
+
+{% include video.html id="eF060dBEnfs" title="BLtouch for any 3D printer - Comprehensive step by step guide" by="Teaching Tech" %}
+
+- [BLTouch wiring and Marlin setup](https://teachingtechyt.github.io/upgrades.html#bltouch) — Teaching Tech upgrades guide
+- [BLTouch and ABL probe troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#bltouch) — Teaching Tech troubleshooting guide

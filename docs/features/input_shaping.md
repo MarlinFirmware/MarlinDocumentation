@@ -82,3 +82,10 @@ If you prefer to save some filament and get a faster result, the [ZV Input Shape
 ### With a Ringing Tower
 
 With this method you'll download the [Ringing Tower STL](/assets/stl/ringing_tower.stl) then slice it using Cura or Prusa Slicer to test a frequency range. If you have a CoreXY printer you'll rotate the model 45 degrees (which isolates the A and B components of the motion system). For more details see [`M593`](/docs/gcode/M593.html) for the ZV Shaper or [`M493`](/docs/gcode/M493.html) for the Fixed-Time Motion shapers.
+
+## Videos and guides
+
+{% include video.html id="7VLuz3hReYw" title="Marlin Input Shaping - Step by step guide to more speed and less ringing" by="Teaching Tech" %}
+
+- [How 3D printers got FAST](https://toms3d.org/2026/03/24/how-3d-printers-got-fast/) — Thomas Sanladerer (article and video)
+- [Wobbly 3D printer makes for better parts!](https://toms3d.org/2022/05/30/wobbly-3d-printer-makes-for-better-parts/) — Thomas Sanladerer (what causes ringing)

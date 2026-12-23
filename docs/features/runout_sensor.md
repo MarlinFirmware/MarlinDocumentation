@@ -359,3 +359,9 @@ configured defaults. Host handling (`H`) is never saved.
 - [`M75`](/docs/gcode/M075.html), [`M76`](/docs/gcode/M076.html), [`M77`](/docs/gcode/M077.html): start, pause
   and stop the Print Job Timer
 - [`M500`](/docs/gcode/M500.html), [`M503`](/docs/gcode/M503.html): save and report settings
+
+## Videos and guides
+
+{% include video.html id="9gLSJIxiuwo" title="BTT Smart filament sensor guide - Detect filament runout and jams" by="Teaching Tech" %}
+
+- [Endstop and runout sensor troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#endstops) — Teaching Tech troubleshooting guide

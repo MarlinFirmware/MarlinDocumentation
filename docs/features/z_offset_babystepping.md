@@ -243,3 +243,10 @@ more negative offset also raises the probe moves by the same amount.
 | Babystep adjustment is lost after `G28` | `BABYSTEP_ZPROBE_OFFSET` not enabled | Apply the total with `M851` and `M500`, or enable the option |
 | Changed the offset, first layer did not move (endstop-homed Z) | Offset only enters through the mesh | Re-run `G29` and save the mesh |
 | Good first layer cold, wrong when warm | Probe temperature drift | [Probe Temperature Compensation](/docs/features/probe_temp_compensation.html) |
+
+## Videos and guides
+
+{% include video.html id="fN_ndWvXGBQ" title="ABL offset guide including new probe Z offset wizard" by="Teaching Tech" %}
+
+- [First layer calibration](https://teachingtechyt.github.io/calibration.html#firstlayer) — Teaching Tech calibration guide
+- [First layer troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#firstlayer) — Teaching Tech troubleshooting guide
