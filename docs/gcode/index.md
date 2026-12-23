@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (264 pages).
+Every G-code page, organized by category (265 pages).
 
 ### Motion
 
@@ -161,6 +161,7 @@ Probing, bed leveling, and machine calibration.
 | [M423](/docs/gcode/M423.html) | X Twist Compensation | 2.0.9.4 |
 | [M425](/docs/gcode/M425.html) | Backlash compensation | - |
 | [M665](/docs/gcode/M665.html) | Delta Configuration | - |
+| [M665](/docs/gcode/M665-polargraph.html) | Polargraph Configuration | - |
 | [M665](/docs/gcode/M665-scara.html) | SCARA Configuration | - |
 | [M666](/docs/gcode/M666.html) | Set Delta endstop adjustments | - |
 | [M666](/docs/gcode/M666-dual.html) | Dual endstop offsets | - |
