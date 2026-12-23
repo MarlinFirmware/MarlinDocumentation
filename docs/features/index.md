@@ -30,6 +30,7 @@ repeated here.
 ## Motion and homing
 
 - [Homing](/docs/features/homing.html): what G28 does step by step, Z-safe homing, sensorless homing, and what to do when it fails.
+- [Delta Calibration](/docs/features/delta_calibration.html): measure and correct a delta's height, endstops, radius and tower angles with G33, with or without a probe.
 - [Trinamic Drivers](/docs/features/trinamic_drivers.html): motor current, StealthChop and SpreadCycle, StallGuard, and M122 diagnostics for TMC drivers.
 - [Skew, Backlash and X-Twist Compensation](/docs/features/mechanical_compensation.html): correct an out-of-square frame, drive-train play and a twisted X gantry with M852, M425, G425 and M423.
 - [Linear Advance](/docs/features/lin_advance.html): control pressure in the nozzle for sharp corners and even lines.
