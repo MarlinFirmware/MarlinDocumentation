@@ -27,7 +27,7 @@ The main improvements over the previous systems are:
 
 ### Baseline Calibration
 
-Calibrated probe offsets are crucial to get strong bed adhesion and a perfect first layer. But even without leveling your printer should be tuned well enough to successfully print a small object at the center of the bed. It's important at the start to verify your `Configuration.h` settings before trying diving into UBL. Poor initial calibration is where many problems with UBL actuall occur. With this in mind, pay particular attention to your `NOZZLE_TO_PROBE_OFFSET` (`M851 Z`) value.
+Calibrated probe offsets are crucial to get strong bed adhesion and a perfect first layer. But even without leveling your printer should be tuned well enough to successfully print a small object at the center of the bed. It's important at the start to verify your `Configuration.h` settings before trying diving into UBL. Poor initial calibration is where many problems with UBL actually occur. With this in mind, pay particular attention to your `NOZZLE_TO_PROBE_OFFSET` (`M851 Z`) value.
 
 Usually it's best to home the Z-Axis with the probe aligned over the center of the bed. But however and wherever you decide to home, the Z value reported on the LCD (or with [`M114`](/docs/gcode/M114.html)) should be _very_ close to 0.0 when the nozzle is just touching the center of the bed.
 
