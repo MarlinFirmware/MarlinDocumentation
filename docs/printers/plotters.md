@@ -157,9 +157,6 @@ the pen hangs on the center line, below the motors. Marlin then takes the pen to
 - `MANUAL_X_HOME_POS` must be 0, the center line. If it isn't defined, Marlin takes home to be at
   `X_MAX_POS`, and every drawing comes out shifted and distorted.
 
-  {: .warning }
-  > The Polargraph example has `MANUAL_X_HOME_POS` commented out. Enable it and set it to 0.
-
 - `MANUAL_Y_HOME_POS` is how far below the top the pen hangs with both belts fully out:
 
   `MANUAL_Y_HOME_POS = Y_MAX_POS - √(belt² - (width / 2)²)`
