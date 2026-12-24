@@ -55,6 +55,8 @@ A slow board may need a lower value.
 
 ## Calibration
 
+[![A simulated delta printer: three towers with arms holding the effector over a round bed with a purple vase](/assets/images/printers/sim-delta.jpg){: .framed }](/assets/images/printers/sim-delta.jpg "A delta printer, rendered in the Marlin Simulator."){: .zoom .float-right }
+
 A delta needs a few more values to account for small build errors: a height trim for each tower's endstop
 ([`DELTA_ENDSTOP_ADJ`](/docs/settings/delta.html#DELTA_ENDSTOP_ADJ)) and a small angle correction for each
 tower ([`DELTA_TOWER_ANGLE_TRIM`](/docs/settings/delta.html#DELTA_TOWER_ANGLE_TRIM)). You don't have to

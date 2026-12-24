@@ -18,6 +18,8 @@ fast printers such as the Voron, the Tronxy X5SA, and many enclosed designs.
 
 ## What's Different About CoreXY?
 
+[![A simulated CoreXY printer in a cube frame, printing a yellow vase](/assets/images/printers/sim-corexy.jpg){: .framed }](/assets/images/printers/sim-corexy.jpg "A CoreXY printer, rendered in the Marlin Simulator. The head moves in X and Y; the bed moves only in Z."){: .zoom .float-right }
+
 Neither motor belongs to a single axis. The two motors are called A and B, and every X or Y move uses both:
 
 - When A and B turn the same way, the head moves in X.

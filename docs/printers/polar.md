@@ -21,6 +21,8 @@ linear axis for Z.
 
 ![Polar printer seen from above, with a round bed that rotates and a nozzle that moves along a radius](/assets/images/printers/diagram-polar.svg){: .framed }
 
+[![A simulated polar printer: a round bed that turns under the nozzle, with a pink vase](/assets/images/printers/sim-polar.jpg){: .framed }](/assets/images/printers/sim-polar.jpg "A polar printer, rendered in the Marlin Simulator. The bed turns while the nozzle moves along a radius."){: .zoom .float-right }
+
 You still give Marlin X and Y positions, as with any printer. Marlin converts each one to a distance from
 the center of the bed, the radius, and an angle, in degrees.
 
