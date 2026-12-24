@@ -82,3 +82,7 @@ After flashing the printer with a different UI, reset the EEPROM (accept "Initia
 
 - [Displays and Controllers](/docs/features/displays.html): the display families, options and wiring.
 - [LCD settings](/docs/settings/lcd.html): every display option, including the five DWIN UIs.
+
+## Videos and guides
+
+{% include video.html id="7i7PnBZ6cnM" title="Ender 3 V2 - Marlin Firmware Upgrade" by="Chris Riley (2022)" %}

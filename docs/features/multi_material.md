@@ -123,3 +123,7 @@ page has every option with its comment.
 
 - `T` commands are not the same as the M704–M709 commands. Those control the MMU directly: M704 preloads filament, M705 ejects it, M706 cuts it, M707 and M708 read and write MMU registers, and M709 powers or resets the unit. See the [M704](/docs/gcode/M704.html) to [M709](/docs/gcode/M709.html) pages.
 - The MMU2 family and MMU3 are not interchangeable. A configuration that builds for one still needs the other's firmware and sequences.
+
+## Videos and guides
+
+{% include video.html id="nf7TexBAR80" title="Prusa MMU2S On Any Printer Running Marlin" by="Chris Riley (2019)" %}

@@ -16,3 +16,7 @@ This table is generated from the list in `Configuration.h`.
 |------:|--------|
 {% for t in site.data.thermistors %}| `{{ t.value }}` | {{ t.label | replace: '|', '&#124;' }} |
 {% endfor %}
+
+## Videos and guides
+
+{% include video.html id="qwboQDMY-h8" title="Thermistor Temp Table - Marlin - How To" by="Chris Riley (2019)" %}

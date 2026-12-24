@@ -509,3 +509,7 @@ Check each fan separately, with the printer cold first.
 - [`M141`](/docs/gcode/M141.html) chamber temperature and [`M143`](/docs/gcode/M143.html) laser cooler temperature.
 - [Thermal Protection](/docs/features/thermal_protection.html), [PID Temperature Control](/docs/features/pid_tuning.html)
   and [Multiple Extruders](/docs/features/multi_extruder.html).
+
+## Videos and guides
+
+{% include video.html id="qEXKQUJnbAU" title="Auto Hotend Fan Using RAMPS" by="Chris Riley (2018)" %}

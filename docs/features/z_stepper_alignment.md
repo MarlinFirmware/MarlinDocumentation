@@ -298,3 +298,4 @@ work. The reported numbers are measured at the probe points; the motors are at t
 
 {% include video.html id="6UgT9YqY3UA" title="3 ways to add a dual Z axis - Including G34 auto Z levelling" by="Teaching Tech" %}
 
+- [All Things Z - Deep Dive - Marlin Tricks](https://www.youtube.com/watch?v=3jAFQdTk8iw) — Chris Riley (2021)

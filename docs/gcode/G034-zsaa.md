@@ -65,6 +65,7 @@ parameters:
 
 videos:
 - 6UgT9YqY3UA
+- 3jAFQdTk8iw
 
 examples:
 - pre: 'Align Z steppers:'

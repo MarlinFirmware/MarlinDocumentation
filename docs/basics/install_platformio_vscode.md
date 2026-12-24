@@ -115,3 +115,5 @@ Most bootloaders require a specific filename (e.g., `firmware.bin`, `elegoo.bin`
 {% include video.html id="eq_ygvHF29I" title="Updated Marlin firmware setup guide - VS Code and Auto Build Marlin" by="Teaching Tech" %}
 
 - [Beginner guide to editing Marlin firmware](https://www.youtube.com/watch?v=J9vxJT5Tgh4) — Teaching Tech
+- [VSCODE - Edit Marlin Firmware - How To](https://www.youtube.com/watch?v=W6zYvRgGr3Q) — Chris Riley (2019)
+- [Marlin 2.0 On 8-Bit Boards - Upgrade - CR10 - VSCode](https://www.youtube.com/watch?v=Ib188-ACa08) — Chris Riley (2020)

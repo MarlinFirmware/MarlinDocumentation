@@ -365,3 +365,4 @@ configured defaults. Host handling (`H`) is never saved.
 {% include video.html id="9gLSJIxiuwo" title="BTT Smart filament sensor guide - Detect filament runout and jams" by="Teaching Tech" %}
 
 - [Endstop and runout sensor troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#endstops) — Teaching Tech troubleshooting guide
+- [Filament Runout Sensor - Native Marlin](https://www.youtube.com/watch?v=tl4VZ4zlxFQ) — Chris Riley (2018)

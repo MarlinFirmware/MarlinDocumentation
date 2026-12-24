@@ -379,3 +379,4 @@ them in a print.
 
 {% include video.html id="gwHpXaj_6xE" title="DIY filament runout sensor + M600 colour changing" by="Teaching Tech" %}
 
+- [Marlin Filament Change M600](https://www.youtube.com/watch?v=CDz2IxxINBE) — Chris Riley (2018)

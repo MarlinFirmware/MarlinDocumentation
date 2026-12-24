@@ -181,3 +181,9 @@ Use [Marlin converter tool](/tools/u8glib/converter.html) to generate custom sta
 - `STATUS_HEATERS_X` - Position of first hotend icon
 - `STATUS_LOGO_WIDTH` - Width of status logo in bits
 - `STATUS_LOGO_[X|Y]` - Start X|Y position of status logo
+
+## Videos and guides
+
+{% include video.html id="YcDO8Bawy1Y" title="Animated Boot Screen - Marlin Firmware - How To" by="Chris Riley (2021)" %}
+
+- [Custom Bootscreen On Your 3D Printer - Marlin](https://www.youtube.com/watch?v=WMxXvIHYupU) — Chris Riley (2018)

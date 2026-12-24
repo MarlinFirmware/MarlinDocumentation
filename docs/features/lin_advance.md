@@ -214,3 +214,4 @@ In v1.0 there is no check if the extruder acceleration, speed or jerk will excee
 {% include video.html id="n3yK0lJ8TWM" title="Linear advance guide - Free and easy print quality improvement" by="Teaching Tech" %}
 
 - [Linear Advance tuning](https://teachingtechyt.github.io/calibration.html#linadv) — Teaching Tech calibration guide
+- [Linear Advance - Marlin 1.1.9 - Faster 3D Prints](https://www.youtube.com/watch?v=V-bKfYF3I-o) — Chris Riley (2018)

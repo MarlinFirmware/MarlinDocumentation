@@ -155,3 +155,5 @@ when the machine is consistently reliable.
 
 - [BLTouch wiring and Marlin setup](https://teachingtechyt.github.io/upgrades.html#bltouch) — Teaching Tech upgrades guide
 - [BLTouch and ABL probe troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#bltouch) — Teaching Tech troubleshooting guide
+- [BLtouch Bed Leveling Sensor - Everything Install](https://www.youtube.com/watch?v=p504oU-D6iE) — Chris Riley (2020)
+- [Ender 3 V2 - Auto Bed Leveling - BL Touch](https://www.youtube.com/watch?v=xevJLho3flc) — Chris Riley (2022)
