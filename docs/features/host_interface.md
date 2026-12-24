@@ -263,6 +263,17 @@ The display menu items are [`HOST_START_MENU_ITEM`](/docs/settings/host.html#HOS
 [`HOST_PAUSE_M76`](/docs/settings/host.html#HOST_PAUSE_M76) also sends `//action:pause` when
 [`M76`](/docs/gcode/M076.html) pauses the print timer.
 
+{: .warning }
+> Don't mix up `pause` and `paused`. `//action:pause` **asks** the host to pause, so the host runs its own pause
+> handling, which may include pause G-code scripts. `//action:paused` **reports** that Marlin has already paused, so
+> the host only stops sending the job. Sending `pause` where `paused` belongs can make the host's pause moves
+> interfere with Marlin's parking. Sending `paused` where `pause` belongs skips the host's pause handling. The same
+> applies to `resume` and `resumed`.
+
+Both are current. `//action:paused` is not deprecated in Marlin, and OctoPrint
+[documents](https://docs.octoprint.org/en/main/features/action_commands.html) and handles it alongside
+`//action:pause`. Other hosts may act on only some action commands, so check your host's documentation.
+
 The texts come from `ACTION_ON_PAUSE`, `ACTION_ON_PAUSED`, `ACTION_ON_RESUME`, `ACTION_ON_RESUMED`,
 `ACTION_ON_CANCEL`, `ACTION_ON_START`, `ACTION_ON_KILL`, `SHUTDOWN_ACTION`, `ACTION_ON_G29_RECOVER` and
 `ACTION_ON_G29_FAILURE`. They are not in the configuration files; Marlin sets the defaults shown above unless you
