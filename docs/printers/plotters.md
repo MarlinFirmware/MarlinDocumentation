@@ -63,20 +63,23 @@ earlier lines. Put [`M400`](/docs/gcode/M400.html) before every pen command:
 G1 X40 Y40 F3000
 M400          ; wait for the line to finish
 M280 P0 S90   ; pen up
-G4 P150       ; give the pen time to get there
+G4 P150       ; optional: more settle time than SERVO_DELAY
 G0 X80 Y10
 ```
 
-- `M380` and `M381` never wait for moves.
-- `M280` waits only in a `POLARGRAPH` build. On an XY or polar plotter it doesn't.
+- `M280` waits only in a `POLARGRAPH` build. On an XY or polar plotter it sets the servo angle, pauses for
+  [`SERVO_DELAY`](/docs/settings/servos.html#SERVO_DELAY) (300 ms by default), and goes on without waiting
+  for the moves ahead of it.
+- `M380` and `M381` never wait for moves and have no delay at all, so a solenoid pen can get even further
+  out of step.
 
-Without `M400`, the pen commands in a drawing can all run before the first line is drawn, and the plotter
-draws nothing at all.
+Without `M400`, the pen goes up or down at the wrong place in the drawing: lines start or stop early or
+late, or go missing.
 
-After the pen command, give the pen time to arrive before the next move: a short
-[`G4`](/docs/gcode/G004.html) pause, or [`SERVO_DELAY`](/docs/settings/servos.html#SERVO_DELAY), which makes
-each servo command wait that many milliseconds. Set your drawing program to emit `M400` and the pause around
-each pen command.
+After the pen command, give the pen time to arrive before the next move. For a servo,
+[`SERVO_DELAY`](/docs/settings/servos.html#SERVO_DELAY) makes each servo command wait that many
+milliseconds. A solenoid has no such delay, so add a short [`G4`](/docs/gcode/G004.html) pause. Set your
+drawing program to emit `M400` and any pause around each pen command.
 
 ## XY Plotter
 
