@@ -80,6 +80,8 @@ All three variants describe the docks with the same few numbers. Distances are i
 | [`SWITCHING_TOOLHEAD_Y_CLEAR`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_CLEAR) | How far from the dock the carriage must be before it may travel along X past the other tools |
 | [`SWITCHING_TOOLHEAD_Y_RELEASE`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Y_RELEASE) | Magnetic variant only: how far the carriage backs away to break the magnet's grip |
 | [`SWITCHING_TOOLHEAD_X_SECURITY`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_X_SECURITY) | Magnetic variant only: one X position per tool, where the tool is slid sideways to and from its dock |
+| [`SWITCHING_TOOLHEAD_Z_POS`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Z_POS) | Servo variant only, optional: the Z height of the docks, for machines where the toolhead moves in Z ([below](#dock-height-and-vertical-docking)) |
+| [`SWITCHING_TOOLHEAD_Z_CLEAR`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Z_CLEAR) | Servo variant only, optional: lower the tools into the docks from above; the height above the docks for free X travel |
 
 ### Docks at either end of Y
 
@@ -93,6 +95,8 @@ positive numbers whichever side the docks are on. With docks at the back and `Y_
 means Y 225; with docks at the front and `Y_POS` 5, the same 10 means Y 15.
 
 ## What happens during a change
+
+[![A simulated tool changer: four tools in docks at the rear and a vase printed in four color bands](/assets/images/printers/sim-toolchanger.jpg){: .framed }](/assets/images/printers/sim-toolchanger.jpg "A four-tool changer with rear docks, rendered in the Marlin Simulator. Each tool printed one color band of the vase."){: .zoom .float-right }
 
 Every `T` command that selects a different tool goes through the same outline, and the dock moves come in the
 middle. (The same-tool case does nothing; Marlin ignores it on the magnetic variant and otherwise skips the swap
@@ -131,6 +135,37 @@ the **lock** angle first and the **unlock** angle second. Marlin locks the servo
 9. Back off by `Y_CLEAR`.
 
 With [`TOOL_SENSOR`](/docs/settings/tool_change.html#TOOL_SENSOR), see [Tool sensors](#tool-sensors) below.
+
+#### Dock height and vertical docking
+
+The sequence above leaves Z where it is, which suits a machine whose bed moves in Z. If the **toolhead** moves in Z
+and the docks are at a fixed height (for example, a Cartesian machine with a fixed bed), set the dock height with
+[`SWITCHING_TOOLHEAD_Z_POS`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Z_POS). Leave it disabled if the bed
+moves in Z. These two options exist only for the servo variant; defining either one with the magnetic or
+electromagnetic variant stops the build.
+
+With `Z_POS`, after step 1 the carriage moves Y to `Y_POS` plus `Y_CLEAR` (clear of the docks), then moves Z to the
+dock height, and only then approaches the dock. The rest of the sequence runs at that height. When the change is done
+the carriage returns to the print in X and Y at the dock height, then moves Z back down.
+
+[`SWITCHING_TOOLHEAD_Z_CLEAR`](/docs/settings/extruder.html#SWITCHING_TOOLHEAD_Z_CLEAR) switches to **vertical
+docking**: the tools are lowered into the docks from above instead of slid in along Y. It requires `Z_POS`. The moves
+are then:
+
+1. Move X (fast) to the dock X of the tool being put away, then Y to `Y_POS` plus `Y_CLEAR`.
+2. Move Z to `Z_POS` plus `Z_CLEAR`, then Y to `Y_POS`: the tool is above its dock.
+3. Lower Z (slowly) to `Z_POS`: the tool drops into its dock.
+4. Unlock the servo, wait, then rise slowly by `Z_CLEAR`.
+5. Move X (fast) to the dock X of the new tool, over the docks at `Z_POS` plus `Z_CLEAR`.
+6. Lower Z (slowly) to `Z_POS`, wait 0.2 s, lock the servo and wait half a second.
+7. Rise by `Z_CLEAR`, lifting the new tool out of its dock, then back off by `Y_CLEAR`.
+
+`Y_SECURITY` is not used in vertical docking. `Z_CLEAR` must be enough for a held tool to pass over the parked tools.
+
+Like `X_POS` and `Y_POS`, `Z_POS` is a carriage position: Marlin adds the active tool's `HOTEND_OFFSET_Z` to it, so
+measure it with `T0`. The build checks the values: `Z_POS` must lie between `Z_MIN_POS` and `Z_MAX_POS`, `Z_CLEAR`
+must be greater than 0, and `Z_POS` plus `Z_CLEAR` must not exceed `Z_MAX_POS`. The dock moves themselves are not
+clamped to the soft endstops, so these build checks are the only protection.
 
 ### Magnetic: `MAGNETIC_SWITCHING_TOOLHEAD`
 
@@ -208,16 +243,25 @@ Calibrate the offsets as described in [Multiple Extruders and Tool Changing](/do
 
 ### Do offsets apply to the dock positions?
 
-They depend on the variant. The dock X and Y values are carriage coordinates, but Marlin applies them differently:
+Yes, on all three variants. Marlin adds the active tool's hotend offset to the dock positions:
 
 | Variant | Offsets and the dock positions |
 |---|---|
-| `ELECTROMAGNETIC_SWITCHING_TOOLHEAD` | The X and Y offset of the tool on the carriage is **added** to `X_POS` and `Y_POS` for the whole change |
-| `SWITCHING_TOOLHEAD` | **Not added.** `X_POS` and `Y_POS` are used as given, in the current coordinates. [Marlin PR #26956](https://github.com/MarlinFirmware/Marlin/pull/26956) is open and is meant to change this; until it is merged, treat this page as describing the current behavior |
-| `MAGNETIC_SWITCHING_TOOLHEAD` | **Not added.** `X_POS`, `X_SECURITY` and `Y_POS` are used as given |
+| `SWITCHING_TOOLHEAD` | **Added** to `X_POS`, `Y_POS` and, if set, `Z_POS` |
+| `MAGNETIC_SWITCHING_TOOLHEAD` | **Added** to `X_POS`, `X_SECURITY` and `Y_POS` |
+| `ELECTROMAGNETIC_SWITCHING_TOOLHEAD` | **Added** to `X_POS` and `Y_POS` for the whole change |
 
-If your docks sit at the right place only for `T0`, the other tools' offsets will move every dock position by that
-tool's offset. Check with the commissioning steps below, not just by reading the numbers.
+So all dock positions are **carriage** positions: measure them with `T0` selected, and they stay right whichever
+tool is on the carriage.
+
+{: .warning }
+> **Changed in `bugfix-2.1.x` on 2026-12-08** ([Marlin PR #26956](https://github.com/MarlinFirmware/Marlin/pull/26956)).
+> Before that, the servo and magnetic variants used the dock positions as given, without the active tool's offset.
+> If any tool other than `T0` has an X or Y hotend offset, re-check `SWITCHING_TOOLHEAD_X_POS`, `SWITCHING_TOOLHEAD_Y_POS`
+> (and `SWITCHING_TOOLHEAD_X_SECURITY` on the magnetic variant) after updating. Machines without X or Y offsets are
+> not affected. This change has been tested in the Marlin simulator only, not yet on a printer.
+
+Check with the commissioning steps below, not just by reading the numbers.
 
 ## Settings that apply to a change
 
@@ -270,3 +314,9 @@ The carriage drives fast into hardware that is fixed to the frame, so don't send
 | Z is wrong after a change | Z offset sign or value | A longer tool has a *negative* `HOTEND_OFFSET_Z`; check with `M218` |
 | Z creeps down or up over many changes with leveling on | Offsets with leveling active | Needs the fix in Marlin PR #28995, merged to `bugfix-2.1.x` on 2026-12-07; releases before that lack it |
 | Build error: "SWITCHING_TOOLHEAD_X_POS must be an array EXTRUDERS long." | Wrong number of dock X values | One value per tool |
+| Build error: "SWITCHING_TOOLHEAD_Z_POS and SWITCHING_TOOLHEAD_Z_CLEAR are only for SWITCHING_TOOLHEAD." | Dock Z options set with the magnetic or electromagnetic variant | Remove them; only the servo variant uses them |
+| Build error: "SWITCHING_TOOLHEAD_Z_CLEAR requires SWITCHING_TOOLHEAD_Z_POS." | Vertical docking without a dock height | Define `SWITCHING_TOOLHEAD_Z_POS` |
+| Build error: "SWITCHING_TOOLHEAD_Z_POS is out of bounds (Z_MIN_POS, Z_MAX_POS)." | Dock height outside the Z travel | `Z_POS` against `Z_MIN_POS` and `Z_MAX_POS` |
+| Build error: "SWITCHING_TOOLHEAD_Z_CLEAR must be greater than 0." | Zero or negative `Z_CLEAR` | A positive height that lets a held tool pass over the parked ones |
+| Build error: "SWITCHING_TOOLHEAD_Z_POS + SWITCHING_TOOLHEAD_Z_CLEAR must be less than or equal to Z_MAX_POS." | Vertical docking would rise above the Z travel | Lower `Z_POS` or `Z_CLEAR` |
+| Tool docks at the wrong place only for some tools | Dock positions now include the hotend offset (since 2026-12-08) | Re-measure the dock positions with `T0` ([above](#do-offsets-apply-to-the-dock-positions)) |

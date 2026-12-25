@@ -18,6 +18,8 @@ fast printers such as the Voron, the Tronxy X5SA, and many enclosed designs.
 
 ## What's Different About CoreXY?
 
+[![A simulated CoreXY printer in a cube frame, printing a yellow vase](/assets/images/printers/sim-corexy.jpg){: .framed }](/assets/images/printers/sim-corexy.jpg "A CoreXY printer, rendered in the Marlin Simulator. The head moves in X and Y; the bed moves only in Z."){: .zoom .float-right }
+
 Neither motor belongs to a single axis. The two motors are called A and B, and every X or Y move uses both:
 
 - When A and B turn the same way, the head moves in X.
@@ -76,6 +78,13 @@ After that, bed leveling works exactly as it does on a [Cartesian printer](carte
 - [Cartesian](cartesian.html) and [Delta](delta.html) printers
 - [Kinematics settings](/docs/settings/kinematics.html)
 - [Printer directory](/docs/appendix/printers/): look for "CoreXY" under Type
+
+## Videos and guides
+
+{% include video.html id="_ramiM3KHYE" title="CoreXY explained: Comparison + strengths & weaknesses" by="Teaching Tech" %}
+
+- [How 3D printers got FAST](https://www.youtube.com/watch?v=ntVDsBL7VDo) — Thomas Sanladerer (bedslingers vs CoreXY, input shaping)
+- [Marlin Firmware Config - Core XY](https://www.youtube.com/watch?v=tK_YqSbDpZ4) — Chris Riley (2020)
 
 <small>Photo: disinterpreter, [CC BY-SA 2.0](//creativecommons.org/licenses/by-sa/2.0), via
 [Wikimedia Commons](//commons.wikimedia.org/wiki/File:Voron_3D_printer.jpg).</small>

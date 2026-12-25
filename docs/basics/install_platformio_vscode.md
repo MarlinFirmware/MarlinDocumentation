@@ -109,3 +109,11 @@ but this doesn't always work. In that case copy it manually from `.pio/build/<en
 Most bootloaders require a specific filename (e.g., `firmware.bin`, `elegoo.bin`). Some Creality boards require the
 `.bin` file to have a different name from the previously installed one. After installing, the file may be renamed to
 `FIRMWARE.CUR` on the SD card. This file can be deleted.
+
+## Videos and guides
+
+{% include video.html id="eq_ygvHF29I" title="Updated Marlin firmware setup guide - VS Code and Auto Build Marlin" by="Teaching Tech" %}
+
+- [Beginner guide to editing Marlin firmware](https://www.youtube.com/watch?v=J9vxJT5Tgh4) — Teaching Tech
+- [VSCODE - Edit Marlin Firmware - How To](https://www.youtube.com/watch?v=W6zYvRgGr3Q) — Chris Riley (2019)
+- [Marlin 2.0 On 8-Bit Boards - Upgrade - CR10 - VSCode](https://www.youtube.com/watch?v=Ib188-ACa08) — Chris Riley (2020)

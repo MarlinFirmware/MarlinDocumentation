@@ -248,9 +248,9 @@ about events it should act on. Each is a line starting with `//action:`, sent to
 
 | Line | Sent when |
 |---|---|
-| `//action:pause` | An SD print pauses with [`M25`](/docs/gcode/M025.html); the display's Pause item is used on a printer with no media and no `PARK_HEAD_ON_PAUSE`; or a filament runout needs the host to pause its stream. |
-| `//action:paused` | Marlin parks for [`M600`](/docs/gcode/M600.html) or [`M125`](/docs/gcode/M125.html), including a change started by a runout sensor. |
-| `//action:resume` | An SD print resumes with [`M24`](/docs/gcode/M024.html), or the display's Resume item is used. |
+| `//action:pause` | An SD print pauses with [`M25`](/docs/gcode/M025.html), or the display's Pause item is used, on a build without `PARK_HEAD_ON_PAUSE`; or a filament runout needs the host to pause its stream. |
+| `//action:paused` | Marlin parks for [`M600`](/docs/gcode/M600.html) or [`M125`](/docs/gcode/M125.html), including `M25` or the display's Pause item with `PARK_HEAD_ON_PAUSE`; or a filament runout script is going to park or pause. |
+| `//action:resume` | An SD print starts or resumes with [`M24`](/docs/gcode/M024.html), or the display's Resume item is used. |
 | `//action:resumed` | Marlin returns from an `M600` or `M125` park. |
 | `//action:cancel` | The display's Stop/Abort item is used. |
 | `//action:start` | The `HOST_START_MENU_ITEM` display item is used. |
@@ -258,10 +258,25 @@ about events it should act on. Each is a line starting with `//action:`, sent to
 | `//action:poweroff` | Marlin halts (kill), right after `Error:Printer halted. kill() called!`. |
 | `//action:probe_rewipe` / `//action:probe_failed` | `G29_RETRY_AND_RECOVER` is retrying or has given up. |
 
+A filament runout adds the reason and sensor number to its line, as in `//action:paused filament_runout 0`, so hosts
+should match the word after `action:` and not the whole line. If the runout script then runs `M600`, a second
+`//action:paused` follows.
+
 The display menu items are [`HOST_START_MENU_ITEM`](/docs/settings/host.html#HOST_START_MENU_ITEM) and
 [`HOST_SHUTDOWN_MENU_ITEM`](/docs/settings/host.html#HOST_SHUTDOWN_MENU_ITEM).
 [`HOST_PAUSE_M76`](/docs/settings/host.html#HOST_PAUSE_M76) also sends `//action:pause` when
 [`M76`](/docs/gcode/M076.html) pauses the print timer.
+
+{: .warning }
+> Don't mix up `pause` and `paused`. `//action:pause` **asks** the host to pause, so the host runs its own pause
+> handling, which may include pause G-code scripts. `//action:paused` **reports** that Marlin has already paused, so
+> the host only stops sending the job. Sending `pause` where `paused` belongs can make the host's pause moves
+> interfere with Marlin's parking. Sending `paused` where `pause` belongs skips the host's pause handling. The same
+> applies to `resume` and `resumed`.
+
+Both are current. `//action:paused` is not deprecated in Marlin, and OctoPrint
+[documents](https://docs.octoprint.org/en/main/features/action_commands.html) and handles it alongside
+`//action:pause`. Other hosts may act on only some action commands, so check your host's documentation.
 
 The texts come from `ACTION_ON_PAUSE`, `ACTION_ON_PAUSED`, `ACTION_ON_RESUME`, `ACTION_ON_RESUMED`,
 `ACTION_ON_CANCEL`, `ACTION_ON_START`, `ACTION_ON_KILL`, `SHUTDOWN_ACTION`, `ACTION_ON_G29_RECOVER` and
@@ -439,3 +454,7 @@ control bytes, so ordinary lines still work.
 - **Turning off the capability report.** Hosts decide what to use from `M115`. With
   `EXTENDED_CAPABILITIES_REPORT` off, a host assumes the printer has none of the optional features, even if they
   are compiled in.
+
+## Videos and guides
+
+{% include video.html id="YDvFN51siMU" title="Host Action Commands - Marlin Firmware" by="Chris Riley (2022)" %}

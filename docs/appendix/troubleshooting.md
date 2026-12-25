@@ -146,3 +146,14 @@ If you encounter strange build errors it could indicate a problem with PlatformI
    - Windows: `%USERPROFILE%\\.platformio\\`
    - macOS / Linux: `~/.platformio/`
 3. [Reinstall PlatformIO](/docs/basics/install_platformio_vscode.html).
+
+## Videos and guides
+
+{% include video.html id="fiwbp2NKyTY" title="3D printer troubleshooting - Free step by step help website" by="Teaching Tech" %}
+
+- [3D Printer Troubleshooting](https://teachingtechyt.github.io/troubleshooting.html) — Teaching Tech
+- [3D Printing Basics: Common Issues and Solutions](https://toms3d.org/2020/07/07/3d-printing-basics-common-issues-and-solutions/) — Thomas Sanladerer
+- [Printing & Design Tips](/docs/basics/printing.html) — calibration, materials and part design
+- [Main Board Trouble Shooting - Marlin - Pin Debugging](https://www.youtube.com/watch?v=pN1mO0JZonA) — Chris Riley (2022)
+- [Under Extrusion - 3D Printer Troubleshooting](https://www.youtube.com/watch?v=37tNCaPT7Iw) — Chris Riley (2018)
+- [Heat Creep - 3D Printer Troubleshooting](https://www.youtube.com/watch?v=46kQrt23Gcg) — Chris Riley (2023)

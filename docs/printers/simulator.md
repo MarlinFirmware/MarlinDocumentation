@@ -2,7 +2,7 @@
 title: Marlin Simulator
 description: "MarlinSimUI runs Marlin as a desktop program with simulated steppers, heaters, endstops, displays and SD card, plus a 3D view of the printer. How to build it, run it, and use it to try out a configuration."
 parent: Printer Types
-nav_order: 6
+nav_order: 7
 layout: article
 toc: true
 back_to_top: true
@@ -134,6 +134,8 @@ The Viewport draws a whole printer that moves with the simulation, sized from yo
 
 ### The Toolchanger model
 
+[![The Toolchanger model: four tools in docks at the rear and a vase printed in four color bands](/assets/images/printers/sim-toolchanger.jpg){: .framed }](/assets/images/printers/sim-toolchanger.jpg "The Toolchanger model with four tools, each printing one color band of the vase"){: .zoom .float-right }
+
 On a switching toolhead build the Viewport draws a dock for each tool, placed from
 `SWITCHING_TOOLHEAD_X_POS` and `SWITCHING_TOOLHEAD_Y_POS`. The docks are at one end of the Y travel, and the
 side follows `SWITCHING_TOOLHEAD_Y_POS`, as it does in the firmware. Each tool sits in its dock until the carriage
@@ -148,6 +150,8 @@ tool overlapped a parked one, and the dock side and bed mount (`GET /view`), so 
 tool change on a configuration before it goes near a printer.
 
 ### The Belt model
+
+[![The Belt model: a tilted gantry over a belt carrying four blue domes in a row](/assets/images/printers/sim-belt.jpg){: .framed }](/assets/images/printers/sim-belt.jpg "The Belt model, printing four domes one after another along the belt"){: .zoom .float-right }
 
 A `BELTPRINTER` build shows a belt printer, with its gantry tilted from the belt. Set the angle with
 `--belt-angle <deg>`, from 1 to 89 degrees.

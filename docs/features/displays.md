@@ -130,7 +130,7 @@ where to get it and how to flash it.
 Some screens are complete computers: they boot on their own, hold their menus and pictures in their own flash,
 and talk to the main board over a plain serial link. In Marlin these go through the Extensible UI layer
 (`src/lcd/extui/`): the DGUS family (`DGUS_LCD_UI` with a variant such as `ORIGIN`, `RELOADED`, `FYSETC`,
-`MKS`, `IA_CREALITY`, `E3S1PRO`, `CR10SPROV2`, `SERMOON_D1`), Anycubic (`ANYCUBIC_LCD_I3MEGA`,
+`MKS`, `IA_CREALITY`, `E3S1PRO`, `CR10SPROV2`, `SERMOON_D1`, `SERMOON_V1`, `CREALITY_TOUCH`), Anycubic (`ANYCUBIC_LCD_I3MEGA`,
 `ANYCUBIC_LCD_CHIRON`, `ANYCUBIC_LCD_VYPER`, `ANYCUBIC_LCD_KOBRA`), `SOVOL_SV06_RTS`, `NEXTION_TFT`,
 `ELEGOO_NEPTUNE_3_TFT`, `MALYAN_LCD`, and the FTDI EVE touch panels (`TOUCH_UI_FTDI_EVE`). Vendors and
 developers can add their own with `EXTENSIBLE_UI` and the `example` implementation.
@@ -139,6 +139,35 @@ Two things follow from this design. The screen's own firmware must match what Ma
 in `Configuration.h` links the `DWIN_SET` or `SCREEN` folder to load on the panel's SD slot), and the menus and
 languages you see are decided by that screen firmware, not by `LCD_LANGUAGE`. Options that depend on MarlinUI
 menus (`PROBE_OFFSET_WIZARD`, `LCD_INFO_MENU`, `MMU_MENUS`, games) are not available.
+
+#### Creality CR-6 SE touch screen
+
+The stock CR-6 SE screen is enabled with `#define DGUS_LCD_UI CREALITY_TOUCH` (see
+[`DGUS_LCD_UI`](/docs/settings/lcd.html#DGUS_LCD_UI)). It needs the community screen firmware, not Creality's:
+
+- Load [CR-6 Community touch screen firmware](https://github.com/CR6Community/CR-6-touchscreen/releases) v61 or
+  newer by copying the release's `DWIN_SET` folder to the screen's SD card.
+- At boot Marlin asks the screen for its version. On a mismatch it shows **Please flash your TFT screen: version
+  mismatch - build N found but expected 61** (older screens: **Flash TFT please vN<>v61**), beeps, flashes the case
+  light, and prints the details on the serial console.
+- The screen uses the board's default serial LCD port. On the BigTreeTech SKR CR6 that is UART2 (the TFT header).
+  Set `LCD_SERIAL_PORT` only if yours is wired elsewhere.
+
+The examples in `config/examples/Creality/CR-6 SE/` (`CrealityV452` for the stock board, `BigTreeTech SKR CR6` for
+the SKR CR6 with the stock screen) turn on the features the screen uses:
+
+- [`EEPROM_AUTOSAVE_AFTER`](/docs/settings/eeprom.html#EEPROM_AUTOSAVE_AFTER): settings changed on the screen are
+  saved a few seconds later (see [Automatic saving](/docs/features/eeprom.html#automatic-saving)). Comment it out
+  to save only with `M500`.
+- `FWRETRACT` for the firmware retraction page. Automatic retraction stays off until you turn it on there or send
+  `M209 S1`.
+- `FILAMENT_LOAD_UNLOAD_GCODES`: **Load** and **Unload** run `M701`/`M702` (slow load, purge, unload tip shaping).
+  Without it they do a plain extrude or retract.
+- `SET_PROGRESS_MANUALLY`, so the print screen shows the remaining time your slicer sends with `M73`.
+
+Bed leveling preheats with `PREHEAT_BEFORE_LEVELING` (`LEVELING_NOZZLE_TEMP` / `LEVELING_BED_TEMP`). Mesh validation
+runs `G26` (needs `G26_MESH_VALIDATION`); **Cancel** only works while it is heating. The file list shows 5 files per
+page.
 
 A BigTreeTech TFT in its touch mode runs its own UI on the screen and sends G-code to Marlin over a serial
 port, so Marlin needs no display option for it; it only needs `LCD_SERIAL_PORT` set to the port the screen is
@@ -322,3 +351,9 @@ the display family.
 - [`M117`](/docs/gcode/M117.html), [`M300`](/docs/gcode/M300.html), [`M73`](/docs/gcode/M073.html),
   [`M250`](/docs/gcode/M250.html), [`M255`](/docs/gcode/M255.html), [`M256`](/docs/gcode/M256.html),
   [`M995`](/docs/gcode/M995.html).
+
+## Videos and guides
+
+{% include video.html id="l1Putn10_Ek" title="BTT TFT35 dual mode touch screen guide" by="Teaching Tech" %}
+
+- [Get more out of Marlin & Octoprint with these lesser known tips - Macros, auto-start, custom menus](https://www.youtube.com/watch?v=fpphvl5C2Cw) — Teaching Tech

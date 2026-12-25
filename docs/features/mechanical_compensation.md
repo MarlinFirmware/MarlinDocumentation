@@ -415,3 +415,7 @@ configured values.
 - [`G29`](/docs/gcode/G029.html): Bed Leveling; re-run after changing X-twist values
 - [`M500`](/docs/gcode/M500.html), [`M503`](/docs/gcode/M503.html), [`M502`](/docs/gcode/M502.html): Save, report
   and reset settings
+
+## Videos and guides
+
+{% include video.html id="YfAb5IaHDSo" title="Marlin 1.1.8 Bed Skew Compensation - How To" by="Chris Riley (2018)" %}

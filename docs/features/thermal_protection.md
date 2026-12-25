@@ -312,3 +312,9 @@ plain watchdog gives you trouble.
 - [`M302`](/docs/gcode/M302.html): cold extrusion threshold.
 - [`M112`](/docs/gcode/M112.html): emergency stop, which kills the printer the same way a thermal error does
   (and also disables all steppers).
+
+## Videos and guides
+
+{% include video.html id="eGUPBoDxmKk" title="How to make sure your 3D printer won't catch fire!" by="Thomas Sanladerer" %}
+
+- [Test your Printers for Thermal Runaway](https://toms3d.org/2021/08/20/test-your-printers-for-thermal-runaway/) — Thomas Sanladerer

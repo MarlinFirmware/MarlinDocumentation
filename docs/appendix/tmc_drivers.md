@@ -188,3 +188,5 @@ SlentStepStick-TMC2130_v11.pdf)
 
 - [Video guide by Thomas Sanladerer](//youtu.be/sPvTB3irCxQ)
 - [TMC2208 Torque testing by Alex Kenis](//youtu.be/GVs2d-TOims)
+- [TMC2209 and TMC 5160 guide](https://www.youtube.com/watch?v=dOJbSrWVu_Q) — Teaching Tech
+- [Stepper motor driver current](https://teachingtechyt.github.io/calibration.html#steppers) — Teaching Tech calibration guide

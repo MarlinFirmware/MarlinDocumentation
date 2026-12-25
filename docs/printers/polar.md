@@ -21,6 +21,8 @@ linear axis for Z.
 
 ![Polar printer seen from above, with a round bed that rotates and a nozzle that moves along a radius](/assets/images/printers/diagram-polar.svg){: .framed }
 
+[![A simulated polar printer: a round bed that turns under the nozzle, with a pink vase](/assets/images/printers/sim-polar.jpg){: .framed }](/assets/images/printers/sim-polar.jpg "A polar printer, rendered in the Marlin Simulator. The bed turns while the nozzle moves along a radius."){: .zoom .float-right }
+
 You still give Marlin X and Y positions, as with any printer. Marlin converts each one to a distance from
 the center of the bed, the radius, and an angle, in degrees.
 
@@ -69,19 +71,12 @@ The build stops with an error if you combine `POLAR` with a few things:
 
 ## Polargraph
 
-A Polargraph is a different kind of machine that shares this page's name, not its mechanics. A pen or tool hangs
-from two belts, one from each of two anchors on either side of the drawing area, and Marlin moves it by
-changing the length of each belt. Z is the pen, raised and lowered rather than moved in steps.
-
-Enable [`POLARGRAPH`](/docs/settings/polargraph.html#POLARGRAPH) and set `POLARGRAPH_MAX_BELT_LEN`, the belt
-length at full extension. You can change it later with [`M665`](/docs/gcode/M665.html) `H`.
-Move segmentation is by time, not by distance: `DEFAULT_SEGMENTS_PER_SECOND` is 5 by default.
-`PEN_UP_DOWN_MENU` adds "Pen Up" and "Pen Down" to the LCD menu. As with a polar machine, `CLASSIC_JERK` is
-required and Input Shaping isn't allowed.
+A Polargraph is a different kind of machine that shares this page's name, not its mechanics: a hanging pen
+plotter. See [Pen Plotters](plotters.html#hanging-plotter-polargraph). A polar machine can also carry a pen;
+see [Polar Plotter](plotters.html#polar-plotter).
 
 ## See Also
 
 - [Cartesian](cartesian.html), [CoreXY](corexy.html), [Delta](delta.html), and [SCARA](scara.html) printers
-- [Kinematics settings](/docs/settings/kinematics.html), [Polar settings](/docs/settings/polar.html),
-  [Polargraph settings](/docs/settings/polargraph.html)
-- [Printer directory](/docs/appendix/printers/): see the Polargraph example
+- [Pen Plotters](plotters.html)
+- [Kinematics settings](/docs/settings/kinematics.html), [Polar settings](/docs/settings/polar.html)

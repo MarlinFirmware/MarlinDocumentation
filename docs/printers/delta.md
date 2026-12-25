@@ -55,14 +55,17 @@ A slow board may need a lower value.
 
 ## Calibration
 
+[![A simulated delta printer: three towers with arms holding the effector over a round bed with a purple vase](/assets/images/printers/sim-delta.jpg){: .framed }](/assets/images/printers/sim-delta.jpg "A delta printer, rendered in the Marlin Simulator."){: .zoom .float-right }
+
 A delta needs a few more values to account for small build errors: a height trim for each tower's endstop
 ([`DELTA_ENDSTOP_ADJ`](/docs/settings/delta.html#DELTA_ENDSTOP_ADJ)) and a small angle correction for each
 tower ([`DELTA_TOWER_ANGLE_TRIM`](/docs/settings/delta.html#DELTA_TOWER_ANGLE_TRIM)). You don't have to
 measure these by hand. Marlin calculates them:
 
-1. Enable [`DELTA_AUTO_CALIBRATION`](/docs/settings/delta.html#DELTA_AUTO_CALIBRATION). Without a probe, also
-   enable [`DELTA_CALIBRATION_MENU`](/docs/settings/delta.html#DELTA_CALIBRATION_MENU) to use a paper test
-   from the LCD.
+1. Enable [`DELTA_AUTO_CALIBRATION`](/docs/settings/delta.html#DELTA_AUTO_CALIBRATION). Without a probe, Marlin
+   uses the LCD for a paper test at each point, so the printer needs an LCD controller. Add
+   [`DELTA_CALIBRATION_MENU`](/docs/settings/delta.html#DELTA_CALIBRATION_MENU) if you also want the calibration
+   items in the LCD menu.
 2. Heat the bed and nozzle to printing temperature, since both expand when hot.
 3. Run [`G33`](/docs/gcode/G033.html). It probes points around the bed and adjusts height, endstops, radius,
    and tower angles together. Repeat it until the results stop changing.
@@ -87,7 +90,12 @@ To check or fine-tune the values afterward, use [`M665`](/docs/gcode/M665.html) 
 
 - [Cartesian](cartesian.html) and [CoreXY](corexy.html) printers
 - [Delta settings](/docs/settings/delta.html), [`G33`](/docs/gcode/G033.html), [`M665`](/docs/gcode/M665.html)
+- [Delta Calibration](/docs/features/delta_calibration.html): how `G33` runs, with or without a probe, and how to read its results
 - [Printer directory](/docs/appendix/printers/): look for "Delta" under Type
+
+## Videos and guides
+
+{% include video.html id="5G8GdNywsUQ" title="Delta Auto Calibration - Marlin 1.1.9 - Chris's Basement" by="Chris Riley (2018)" %}
 
 <small>Photo: John Rood, [CC BY 2.0](//creativecommons.org/licenses/by/2.0), via
 [Wikimedia Commons](//commons.wikimedia.org/wiki/File:Finished_kossel.jpg).</small>

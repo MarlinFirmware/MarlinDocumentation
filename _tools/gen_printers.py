@@ -35,7 +35,7 @@ KINEMATICS = [
   ('DELTA',            'Delta',            'delta'),
   ('SCARA',            'SCARA',            'scara'),   # MORGAN_SCARA and MP_SCARA were merged into SCARA
   ('AXEL_TPARA',       'TPARA',            'scara'),
-  ('POLARGRAPH',       'Polargraph',       'polar'),
+  ('POLARGRAPH',       'Polargraph',       'plotters'),
   ('POLAR',            'Polar',            'polar'),
   ('COREXY',           'CoreXY',           'corexy'),
   ('COREYX',           'CoreXY',           'corexy'),

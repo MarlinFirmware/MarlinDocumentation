@@ -130,3 +130,11 @@ With the shaper set, you can usually print with more acceleration than before. R
 #### Slicer route (alternative)
 
 If you'd rather slice a model, download the [Ringing Tower STL](/assets/stl/ringing_tower.stl) and add a layer-change macro that raises the frequency each layer. The steps are on [`M493`](/docs/gcode/M493.html#slicer-route) for Fixed-Time Motion and [`M593`](/docs/gcode/M593.html#tuning-with-a-sliced-ringing-tower) for the ZV shaper. On a CoreXY printer, rotate the model 45 degrees.
+
+## Videos and guides
+
+{% include video.html id="7VLuz3hReYw" title="Marlin Input Shaping - Step by step guide to more speed and less ringing" by="Teaching Tech" %}
+
+- [How 3D printers got FAST](https://toms3d.org/2026/03/24/how-3d-printers-got-fast/) — Thomas Sanladerer (article and video)
+- [Wobbly 3D printer makes for better parts!](https://toms3d.org/2022/05/30/wobbly-3d-printer-makes-for-better-parts/) — Thomas Sanladerer (what causes ringing)
+- [Marlin - Input Shaper - Improve Your Prints](https://www.youtube.com/watch?v=6zMNwiJX2CQ) — Chris Riley (2023)

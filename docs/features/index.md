@@ -30,6 +30,7 @@ repeated here.
 ## Motion and homing
 
 - [Homing](/docs/features/homing.html): what G28 does step by step, Z-safe homing, sensorless homing, and what to do when it fails.
+- [Delta Calibration](/docs/features/delta_calibration.html): measure and correct a delta's height, endstops, radius and tower angles with G33, with or without a probe.
 - [Trinamic Drivers](/docs/features/trinamic_drivers.html): motor current, StealthChop and SpreadCycle, StallGuard, and M122 diagnostics for TMC drivers.
 - [Skew, Backlash and X-Twist Compensation](/docs/features/mechanical_compensation.html): correct an out-of-square frame, drive-train play and a twisted X gantry with M852, M425, G425 and M423.
 - [Linear Advance](/docs/features/lin_advance.html): control pressure in the nozzle for sharp corners and even lines.
@@ -38,6 +39,7 @@ repeated here.
 - [Junction Deviation](/docs/features/junction_deviation.html): how cornering speed is decided, and how to tune it.
 - [Motion Limits](/docs/features/motion_limits.html): acceleration, jerk, feedrate limits and minimum segment time, and where M201 to M205 set them.
 - [Step Generation](/docs/features/step_generation.html): multistepping, adaptive step smoothing and the XY frequency limit that slows zigzag infill, with M201 F and S.
+- [Stepper Motor Current](/docs/features/stepper_motor_current.html): firmware-set motor current on boards with a digipot, DAC or PWM circuit, with M907 and M908 and what is saved.
 - [Firmware Retract](/docs/features/fwretract.html): G10/G11 retraction with Z hop, swap retract for tool changes, and auto-retract, tunable without reslicing.
 
 ## Temperature and safety
@@ -47,6 +49,7 @@ repeated here.
 - [Model Predictive Temperature Control](/docs/features/model_predictive_control.html): a physics-based alternative to PID for steadier hotend temperatures.
 - [Fans](/docs/features/fans.html): part-cooling fans and their PWM options, hotend auto fans, the controller fan, chamber and cooler fans.
 - [Power Supply Control](/docs/features/psu_control.html): switch the supply with M80/M81, automatic power on and off, idle shutdown.
+- [Power Monitor](/docs/features/power_monitor.html): measure supply current, voltage and watts with analog sensors, read them with M430, and show them on the LCD.
 
 ## Printing and recovery
 

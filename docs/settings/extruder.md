@@ -360,6 +360,24 @@ settings:
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
   brief: Angles for Lock, Unlock.
   comment: (degrees) Angles for Lock, Unlock
+- name: SWITCHING_TOOLHEAD_Z_POS
+  file: Configuration.h
+  type: int
+  default: 100
+  units: mm
+  disabled: true
+  requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
+  brief: Z position of the docks, for printers where the toolhead moves in Z.
+  comment: (mm) Z position of the docks, for printers where the toolhead moves in Z. Leave disabled if the bed moves in Z.
+- name: SWITCHING_TOOLHEAD_Z_CLEAR
+  file: Configuration.h
+  type: int
+  default: 60
+  units: mm
+  disabled: true
+  requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
+  brief: Lower the tools into the docks from above.
+  comment: (mm) Lower the tools into the docks from above. Z distance above the docks for unobstructed X moves. Requires SWITCHING_TOOLHEAD_Z_POS.
 - name: SWITCHING_TOOLHEAD_Y_RELEASE
   file: Configuration.h
   type: int

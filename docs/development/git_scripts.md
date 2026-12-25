@@ -70,7 +70,7 @@ git push -f                     ;# Now the PR contains shiny new commits
 
 These powerful scripts come with some preliminary requirements:
 
- - A GNU BASH shell environment with GNU utilies `sed`, `awk`, `gawk`, `sort`, and a few others.
+ - A GNU BASH shell environment with GNU utilities `sed`, `awk`, `gawk`, `sort`, and a few others.
  - Basic understanding of Git branches, commits, some experience with `git merge` and `git rebase`.
  - Experience with making a Pull Request.
  - A Github account and a fork of Marlin in your Github account.

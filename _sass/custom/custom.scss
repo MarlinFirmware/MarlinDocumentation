@@ -639,8 +639,54 @@ img.framed { border: 4px solid #3a3a44; border-radius: 2px; }
   ul, ol, dl, blockquote, p.note, p.warning, p.important, p.more { display: flow-root; }
 }
 
+// Click-to-enlarge (assets/js/zoom.js): wrap the image in a link to the full-size file
+//   [![Alt](/assets/images/x.jpg){: .framed }](/assets/images/x.jpg "Caption"){: .zoom .float-right }
+// The link carries the float, so the focus ring and the click target match the picture.
+a.zoom { display: block; width: fit-content; max-width: 100%; margin: 1.5em auto; cursor: zoom-in; border-radius: 2px;
+  img { display: block; max-width: 100%; height: auto; margin: 0 !important; }
+  &.float-right { float: right; clear: right; max-width: min(35%, 14rem); margin: .25em 0 1em 1.5em; }
+  &.floater { float: left; clear: left; max-width: min(35%, 14rem); margin: .25em 1.5em 1em 0; }
+  &:hover img { filter: brightness(1.08); }
+  &:focus-visible { outline: 3px solid var(--link-color); outline-offset: 3px; }
+}
+.main-content a.zoom img.framed { clear: none; }
+
+dialog.zoom-dialog {
+  padding: 0; border: 0; max-width: 96vw; max-height: 96vh; overflow: visible;
+  background: transparent; color: #eee;
+  &::backdrop { background: rgba(10, 10, 14, .85); }
+  figure { margin: 0; cursor: zoom-out; }
+  img { display: block; max-width: 96vw; max-height: calc(96vh - 3em); width: auto; height: auto;
+        border: 4px solid #3a3a44; border-radius: 2px; background: #222; }
+  figcaption { margin-top: .5em; font-size: .9em; text-align: center; }
+  .zoom-close { position: absolute; top: -.6em; right: -.6em; width: 2em; height: 2em; border-radius: 50%;
+    border: 2px solid #3a3a44; background: #1e1e24; color: #eee; font-size: 1.2em; line-height: 1; cursor: pointer;
+    &:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; } }
+}
+[data-color-scheme="light"] dialog.zoom-dialog {
+  color: #222;
+  &::backdrop { background: rgba(245, 245, 248, .9); }
+  img { border-color: #d8d8de; background: #fff; }
+  .zoom-close { border-color: #d8d8de; background: #fff; color: #222; }
+}
+
 @media (max-width: 40rem) {
   img.floater, img.float-right, .floater { float: none !important; display: block; max-width: min(100%, 20rem); margin: 0 auto 1em; }
+  a.zoom.float-right, a.zoom.floater { float: none !important; max-width: min(100%, 20rem); margin: 0 auto 1em; }
+}
+
+// Embedded YouTube videos (_includes/video.html)
+.video-embed {
+  max-width: 40rem;
+  margin: 1.5em 0;
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    background: #0004;
+    border-radius: 4px;
+    overflow: hidden;
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  }
+  figcaption { margin-top: .4em; font-size: .85em; font-style: italic; opacity: .85; }
 }
 
 // ============================================================
