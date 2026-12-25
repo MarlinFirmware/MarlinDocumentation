@@ -120,6 +120,16 @@ mesh inset, a sequence of moves); use a photo where the reader needs to recogniz
 - **Alt text is required** and describes what the picture shows, not what it is called.
 - `{: .framed }` draws the standard border. `{: .float-right .framed }` floats a smaller image beside the text
   (it stops floating on narrow screens). Floated images are capped at 45% width.
+- **Click to enlarge.** Wrap the image in a link to its own file and give the link the `zoom` class (plus the float
+  class, on the link rather than the image). A click, tap or Enter shows it full size; a click anywhere or Esc closes
+  it. The link title becomes the caption. Without JavaScript the link just opens the image file.
+
+  ```markdown
+  [![A simulated delta printer](/assets/images/printers/sim-delta.jpg){: .framed }](/assets/images/printers/sim-delta.jpg "A delta printer"){: .zoom .float-right }
+  ```
+
+  A zoomed float is a smaller thumbnail (at most 14rem), so it leaves less of a gap before the next heading. Use it
+  for detailed photos and renders, and leave diagrams at full width.
 - Images live under `assets/images/<section>/`. Prefer SVG for diagrams, JPEG for photos, PNG for screenshots.
 - Every third-party image needs a line in `assets/images/CREDITS.md` (file, source, author, license) and a short
   credit on the page. Only use images with a clear license.

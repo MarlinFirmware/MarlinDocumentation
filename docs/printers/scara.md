@@ -22,6 +22,8 @@ A variant with a third joint to move the nozzle in Z is covered by [TPARA](#tpar
 
 ![SCARA arm seen from above, with the shoulder angle theta measured from the X axis and the elbow angle psi measured from the upper arm](/assets/images/printers/diagram-scara.svg){: .framed }
 
+[![A simulated SCARA printer: a two-part arm reaching over a square bed with a green vase](/assets/images/printers/sim-scara.jpg){: .framed }](/assets/images/printers/sim-scara.jpg "A SCARA printer, rendered in the Marlin Simulator."){: .zoom .float-right }
+
 Each arm is turned by its own motor, so the motors move in degrees, not in millimeters. Marlin describes the
 position of the arms with two angles. Positive angles turn counterclockwise, seen from above.
 

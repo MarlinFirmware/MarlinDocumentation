@@ -19,6 +19,8 @@ Feature-page diagrams added with the Tier 1 manual pages (`features/thermal-prot
 `features/power-monitor-chain.svg` is original Marlin project artwork, GPL-3.0 like the site.
 
 `tools/simulator-panels.jpg` and `video/simulator-visualizer.*` are screen captures of MarlinSimUI (Marlin project, GPL-3.0 like the site).
+
+`printers/sim-*.jpg` are renders of MarlinSimUI machines running real Marlin builds; the prints were made from G-code generated for these pictures, with no third-party models (Marlin project, GPL-3.0 like the site).
 Feature-page diagram `features/stepper-current-methods.svg` (Stepper Motor Current) is original Marlin project artwork, GPL-3.0 like the site.
 
 `printers/diagram-polargraph.svg` (Pen Plotters) is original Marlin project artwork, GPL-3.0 like the site.

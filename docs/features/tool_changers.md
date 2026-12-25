@@ -96,6 +96,8 @@ means Y 225; with docks at the front and `Y_POS` 5, the same 10 means Y 15.
 
 ## What happens during a change
 
+[![A simulated tool changer: four tools in docks at the rear and a vase printed in four color bands](/assets/images/printers/sim-toolchanger.jpg){: .framed }](/assets/images/printers/sim-toolchanger.jpg "A four-tool changer with rear docks, rendered in the Marlin Simulator. Each tool printed one color band of the vase."){: .zoom .float-right }
+
 Every `T` command that selects a different tool goes through the same outline, and the dock moves come in the
 middle. (The same-tool case does nothing; Marlin ignores it on the magnetic variant and otherwise skips the swap
 moves.)
