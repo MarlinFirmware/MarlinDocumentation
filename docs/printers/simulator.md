@@ -2,7 +2,7 @@
 title: Marlin Simulator
 description: "MarlinSimUI runs Marlin as a desktop program with simulated steppers, heaters, endstops, displays and SD card, plus a 3D view of the printer. How to build it, run it, and use it to try out a configuration."
 parent: Printer Types
-nav_order: 6
+nav_order: 7
 layout: article
 toc: true
 back_to_top: true

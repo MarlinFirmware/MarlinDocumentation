@@ -29,4 +29,4 @@ settings:
   comment: Add "Pen Up" and "Pen Down" to the MarlinUI menu
 ---
 
-Options in the `polargraph` section of the Marlin configuration files.
+Options for a hanging pen plotter (Polargraph). For how it moves, homes and is calibrated, see [Pen Plotters](/docs/printers/plotters.html#hanging-plotter-polargraph).

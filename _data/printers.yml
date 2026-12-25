@@ -4082,7 +4082,7 @@
       name: Polargraph
       config_url: https://github.com/MarlinFirmware/Configurations/tree/import-2.1.x/config/examples/Polargraph
       kinematics: Polargraph
-      type_page: polar
+      type_page: plotters
       board: RUMBA
       drivers:
       - A4988

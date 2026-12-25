@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" font-family="Helvetica, Arial, sans-serif">
+  <title>Hanging plotter (Polargraph) geometry</title>
+  <desc>Two motors sit at the top corners of the drawing area, at (L,T) and (R,T). Each belt runs from its motor to the pen. The X stepper position is the length of the left belt and the Y stepper position is the length of the right belt. Not to scale.</desc>
+  <style>
+    .lbl { fill: #8a8f98; font-size: 13px; }
+    .opt { fill: #8a8f98; font-size: 11px; font-family: Menlo, Consolas, monospace; }
+    .belt { stroke: #e0813f; stroke-width: 3; fill: none; }
+    .beltlbl { fill: #e0813f; font-size: 13px; }
+    .line { stroke: #8a8f98; stroke-width: 1.5; fill: none; }
+    .dash { stroke: #8a8f98; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+  </style>
+  <!-- legend -->
+  <line x1="20" y1="20" x2="44" y2="20" class="belt"/>
+  <text x="50" y="24" class="lbl">belt (X = left length, Y = right length)</text>
+  <rect x="320" y="12" width="20" height="14" fill="rgba(136,136,136,0.22)" stroke="#8a8f98"/>
+  <text x="346" y="24" class="lbl">drawing area</text>
+  <!-- drawing area -->
+  <rect x="90" y="70" width="380" height="270" fill="rgba(136,136,136,0.22)" stroke="#8a8f98" stroke-width="1.5"/>
+  <!-- motors -->
+  <rect x="78" y="58" width="24" height="24" rx="3" fill="#5a8fd6" stroke="#2b5f9e"/>
+  <rect x="458" y="58" width="24" height="24" rx="3" fill="#5a8fd6" stroke="#2b5f9e"/>
+  <text x="70" y="50" class="opt">(L,T)</text>
+  <text x="446" y="50" class="opt">(R,T)</text>
+  <text x="20" y="74" class="lbl">X motor</text>
+  <text x="490" y="74" class="lbl">Y motor</text>
+  <!-- belts -->
+  <line x1="90" y1="70" x2="300" y2="230" class="belt"/>
+  <line x1="470" y1="70" x2="300" y2="230" class="belt"/>
+  <text x="150" y="170" class="beltlbl">X</text>
+  <text x="400" y="170" class="beltlbl">Y</text>
+  <!-- pen -->
+  <circle cx="300" cy="230" r="7" fill="#2dd4bf" stroke="#0f766e"/>
+  <text x="312" y="254" class="lbl">pen</text>
+  <!-- origin marker -->
+  <line x1="275" y1="205" x2="285" y2="205" class="line"/>
+  <line x1="280" y1="200" x2="280" y2="210" class="line"/>
+  <text x="226" y="226" class="opt">X0 Y0</text>
+  <!-- edge labels -->
+  <text x="252" y="64" class="opt">T = Y_MAX_POS</text>
+  <text x="246" y="358" class="opt">B = Y_MIN_POS</text>
+  <text x="18" y="210" class="opt">L =</text>
+  <text x="18" y="224" class="opt">X_MIN_POS</text>
+  <text x="478" y="210" class="opt">R =</text>
+  <text x="478" y="224" class="opt">X_MAX_POS</text>
+  <text x="404" y="374" class="lbl">not to scale</text>
+</svg>
