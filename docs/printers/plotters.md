@@ -20,6 +20,9 @@ between lines. There is no extruder and no heater. Marlin can drive three kinds:
 
 All three lift the pen the same way, so that comes first.
 
+You can try all three in the [Marlin Simulator](simulator.html) before building one. The plotter models need
+the simulator from Marlin `bugfix-2.1.x`; they are not in a Marlin release yet.
+
 ## Lifting the Pen
 
 The pen goes up and down on a servo or a solenoid. Marlin has no "pen" axis for this: your drawing program
@@ -83,6 +86,8 @@ drawing program to emit `M400` and any pause around each pen command.
 
 ## XY Plotter
 
+[![A simulated XY plotter: a gantry over a sheet of paper, with a servo-lifted pen drawing a spirograph pattern](/assets/images/printers/sim-plotter-xy.jpg){: .framed }](/assets/images/printers/sim-plotter-xy.jpg "An XY plotter, rendered in the Marlin Simulator. A servo lifts the pen between lines."){: .zoom .float-right }
+
 An XY plotter is a [Cartesian](cartesian.html) machine with a pen in place of the hot end. Configure X and Y
 as for any Cartesian printer, then remove everything to do with printing:
 
@@ -115,6 +120,8 @@ reeling in each belt.
 ![Two motors at the top corners of the drawing area, with a belt from each one to the pen](/assets/images/printers/diagram-polargraph.svg){: .framed }
 
 ### How It Moves
+
+[![A simulated hanging plotter: two belts from the top corners of a board hold the pen over a spirograph drawing, with a D battery hanging from the other end of each belt](/assets/images/printers/sim-plotter-hanging.jpg){: .framed }](/assets/images/printers/sim-plotter-hanging.jpg "A hanging plotter, rendered in the Marlin Simulator. A D battery on the free end of each belt keeps it taut."){: .zoom .float-right }
 
 - The **X** motor sits at the top left corner of the drawing area and the **Y** motor at the top right. The
   X and Y stepper positions are the lengths of the left and right belts, from motor to pen.
@@ -187,6 +194,8 @@ farther apart than configured, a square comes out narrower and taller: with the 
 numbers are right, put the drawing area and `MANUAL_Y_HOME_POS` into the configuration and rebuild.
 
 ## Polar Plotter
+
+[![A simulated polar plotter: a pen on an arm over a round sheet of paper on a turning table, with a spirograph drawing](/assets/images/printers/sim-plotter-polar.jpg){: .framed }](/assets/images/printers/sim-plotter-polar.jpg "A polar plotter, rendered in the Marlin Simulator. The table turns while the pen moves along a radius."){: .zoom .float-right }
 
 A [polar](polar.html) machine with a pen draws on a round sheet on a turning table. Set it up as described on
 the Polar page, with a pen lift as above. A setup that was tested:
