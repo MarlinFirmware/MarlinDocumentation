@@ -275,7 +275,8 @@ With [`HOST_ACTION_COMMANDS`](/docs/settings/host.html#HOST_ACTION_COMMANDS) and
 understand them (OctoPrint with its Action Command Prompt support, for example) show a dialog with the button
 names: "Nozzle Parked" with Continue, "Heater Timeout" with Reheat, and "Paused" with PurgeMore and Continue. The
 host answers with [`M876 S<n>`](/docs/gcode/M876.html), which the emergency parser handles as well. Marlin also
-sends `//action:paused` and `//action:resumed` so the host pauses its own job stream.
+sends `//action:paused` and `//action:resumed` so the host pauses its own job stream. These report what Marlin has already
+done, and are [not the same as `//action:pause` and `//action:resume`](/docs/features/host_interface.html#host-action-commands).
 
 Without host prompts, the serial messages tell you what to send: `Insert filament and send M108`, `Send M108 to
 heat nozzle`, `Send M108 to resume`.
