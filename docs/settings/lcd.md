@@ -1391,6 +1391,37 @@ settings:
   disabled: true
   requires: HAS_BED_PROBE && ANY(HAS_MARLINUI_MENU, HAS_TFT_LVGL_UI) && PROBE_OFFSET_WIZARD
   comment: Set a convenient position to do the calibration (probing point and nozzle/bed-distance)
+- name: FIRST_TIME_SETUP
+  file: Configuration_adv.h
+  type: switch
+  since: 2.1.3.1
+  disabled: true
+  requires: HAS_MARLINUI_MENU
+  brief: Guide the user through calibration when the printer is first started.
+  long: |-
+    Requires a display with MarlinUI menus and `EEPROM_SETTINGS`. Not compatible with `SDCARD_EEPROM_EMULATION`.
+
+    The setup is offered once per startup, when the Status Screen is reached, with the choices **Continue**, **Later** and **Skip All**. **Later** offers it again at the next startup.
+
+    The steps, in order:
+
+    - **Auto Home**
+    - **Probe Offset Wizard**, only with `PROBE_OFFSET_WIZARD`
+
+    Any step can be skipped. Settings are saved to EEPROM as each step is passed or skipped, so the setup resumes after a power cycle. This is a full save, so any other unsaved settings are stored too.
+
+    Use **Configuration > First Time Setup** to clear the state, save, and run the setup again. Use [`M506`](/docs/gcode/M506.html) to report the state or set it from the host.
+
+    Enabling this option changes the EEPROM layout, so settings stored before are reset to defaults.
+  comment: |-
+    First Time Setup
+
+    Guide the user through calibration when the printer is first started. Included steps, in order, for the options that are enabled:
+
+    - Auto Home
+    - PROBE_OFFSET_WIZARD : Set the probe Z offset
+
+    Any step can be skipped. Progress is saved to EEPROM as each step is completed. Use 'Configuration > First Time Setup' or 'M506 S0' to run it again. Requires EEPROM_SETTINGS.
 - name: X_AXIS_TWIST_COMPENSATION
   file: Configuration_adv.h
   type: switch
