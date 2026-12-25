@@ -89,3 +89,4 @@ With this method you'll download the [Ringing Tower STL](/assets/stl/ringing_tow
 
 - [How 3D printers got FAST](https://toms3d.org/2026/03/24/how-3d-printers-got-fast/) — Thomas Sanladerer (article and video)
 - [Wobbly 3D printer makes for better parts!](https://toms3d.org/2022/05/30/wobbly-3d-printer-makes-for-better-parts/) — Thomas Sanladerer (what causes ringing)
+- [Marlin - Input Shaper - Improve Your Prints](https://www.youtube.com/watch?v=6zMNwiJX2CQ) — Chris Riley (2023)

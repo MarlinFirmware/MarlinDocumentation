@@ -295,3 +295,10 @@ saved record and `M413 O` for a simulated outage without cutting the power.
   also save the recovery state
 - [`M81`](/docs/gcode/M081.html): power off, which deletes the recovery file
 - [`M500`](/docs/gcode/M500.html): save the `M413` setting to EEPROM
+
+## Videos and guides
+
+{% include video.html id="piWOuzEPP8c" title="Power Off Resume - Marlin 1.1.9" by="Chris Riley (2018)" %}
+
+- [Power Loss Recovery - BTT UPS Module](https://www.youtube.com/watch?v=X4OrFAhbLss) — Chris Riley (2021)
+- [OctoPrint Power Loss Recovery](https://www.youtube.com/watch?v=fmRl0mqChpY) — Chris Riley (2023), for prints sent from OctoPrint

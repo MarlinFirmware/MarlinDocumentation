@@ -536,3 +536,4 @@ the configuration at every startup. [`M503`](/docs/gcode/M503.html) lists the sa
 - [Stepper motor driver current](https://teachingtechyt.github.io/calibration.html#steppers) — Teaching Tech calibration guide
 - [How to make your 3D printer smart and silent with the TMC2130!](https://www.youtube.com/watch?v=sPvTB3irCxQ) — Thomas Sanladerer (2017)
 - [Are you using your stepper drivers wrong?](https://www.youtube.com/watch?v=GjwPWPhLR8M) — Thomas Sanladerer (StealthChop vs SpreadCycle on an extruder)
+- [TMC2209 Stepper Drivers - Bigtreetech - SKR 1.3 - Install](https://www.youtube.com/watch?v=H5ea2iyOscg) — Chris Riley (2019)

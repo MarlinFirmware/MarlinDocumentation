@@ -84,6 +84,7 @@ After that, bed leveling works exactly as it does on a [Cartesian printer](carte
 {% include video.html id="_ramiM3KHYE" title="CoreXY explained: Comparison + strengths & weaknesses" by="Teaching Tech" %}
 
 - [How 3D printers got FAST](https://www.youtube.com/watch?v=ntVDsBL7VDo) — Thomas Sanladerer (bedslingers vs CoreXY, input shaping)
+- [Marlin Firmware Config - Core XY](https://www.youtube.com/watch?v=tK_YqSbDpZ4) — Chris Riley (2020)
 
 <small>Photo: disinterpreter, [CC BY-SA 2.0](//creativecommons.org/licenses/by-sa/2.0), via
 [Wikimedia Commons](//commons.wikimedia.org/wiki/File:Voron_3D_printer.jpg).</small>

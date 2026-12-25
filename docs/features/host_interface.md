@@ -439,3 +439,7 @@ control bytes, so ordinary lines still work.
 - **Turning off the capability report.** Hosts decide what to use from `M115`. With
   `EXTENDED_CAPABILITIES_REPORT` off, a host assumes the printer has none of the optional features, even if they
   are compiled in.
+
+## Videos and guides
+
+{% include video.html id="YDvFN51siMU" title="Host Action Commands - Marlin Firmware" by="Chris Riley (2022)" %}
