@@ -248,15 +248,19 @@ about events it should act on. Each is a line starting with `//action:`, sent to
 
 | Line | Sent when |
 |---|---|
-| `//action:pause` | An SD print pauses with [`M25`](/docs/gcode/M025.html); the display's Pause item is used on a printer with no media and no `PARK_HEAD_ON_PAUSE`; or a filament runout needs the host to pause its stream. |
-| `//action:paused` | Marlin parks for [`M600`](/docs/gcode/M600.html) or [`M125`](/docs/gcode/M125.html), including a change started by a runout sensor. |
-| `//action:resume` | An SD print resumes with [`M24`](/docs/gcode/M024.html), or the display's Resume item is used. |
+| `//action:pause` | An SD print pauses with [`M25`](/docs/gcode/M025.html), or the display's Pause item is used, on a build without `PARK_HEAD_ON_PAUSE`; or a filament runout needs the host to pause its stream. |
+| `//action:paused` | Marlin parks for [`M600`](/docs/gcode/M600.html) or [`M125`](/docs/gcode/M125.html), including `M25` or the display's Pause item with `PARK_HEAD_ON_PAUSE`; or a filament runout script is going to park or pause. |
+| `//action:resume` | An SD print starts or resumes with [`M24`](/docs/gcode/M024.html), or the display's Resume item is used. |
 | `//action:resumed` | Marlin returns from an `M600` or `M125` park. |
 | `//action:cancel` | The display's Stop/Abort item is used. |
 | `//action:start` | The `HOST_START_MENU_ITEM` display item is used. |
 | `//action:shutdown` | The `HOST_SHUTDOWN_MENU_ITEM` display item is used. |
 | `//action:poweroff` | Marlin halts (kill), right after `Error:Printer halted. kill() called!`. |
 | `//action:probe_rewipe` / `//action:probe_failed` | `G29_RETRY_AND_RECOVER` is retrying or has given up. |
+
+A filament runout adds the reason and sensor number to its line, as in `//action:paused filament_runout 0`, so hosts
+should match the word after `action:` and not the whole line. If the runout script then runs `M600`, a second
+`//action:paused` follows.
 
 The display menu items are [`HOST_START_MENU_ITEM`](/docs/settings/host.html#HOST_START_MENU_ITEM) and
 [`HOST_SHUTDOWN_MENU_ITEM`](/docs/settings/host.html#HOST_SHUTDOWN_MENU_ITEM).
