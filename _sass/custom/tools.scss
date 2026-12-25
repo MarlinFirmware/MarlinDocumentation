@@ -336,6 +336,12 @@ p#warning1, p#warning2, p#warning3 {
   }
 
   .rt-notes li { margin: 0.4rem 0; }
+  .rt-howto {
+    margin: 1rem 0;
+    > summary { cursor: pointer; font-weight: 500; }
+    &[open] > summary { margin-bottom: .5rem; }
+    li { margin: 0.4rem 0; }
+  }
   .rt-seealso { font-size: 90%; opacity: 0.85; }
 
   // Phones: the preview takes less height so the settings are still reachable

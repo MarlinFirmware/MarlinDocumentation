@@ -41,6 +41,17 @@ layout: tool
     <li><strong>Retraction and Z-hop are simple.</strong> Each layer is one path, and the tool retracts only on long travels.</li>
   </ul>
 
+  <details class="rt-howto">
+    <summary>Using the result</summary>
+    <ol>
+      <li>Print the tower at the speed and acceleration you want to print at. Below <strong>First step at</strong> it prints with no shaping, as a reference.</li>
+      <li>On the walls for each axis (marked by the indented letters), find the height where the ripples after the corners and notch are smallest.</li>
+      <li>Look up that height in the <strong>Frequency by height</strong> table above.</li>
+      <li>Apply it per axis with <code>M493 X A&lt;Hz&gt;</code> / <code>M493 Y A&lt;Hz&gt;</code> (Fixed-Time Motion) or <code>M593 X F&lt;Hz&gt;</code> / <code>M593 Y F&lt;Hz&gt;</code> (ZV shaper), then save with <code>M500</code>.</li>
+    </ol>
+    <p>The full procedure, including zeta and raising acceleration afterward, is on the <a href="/docs/features/input_shaping.html#with-a-ringing-tower">Input Shaping</a> page.</p>
+  </details>
+
   <p class="rt-seealso">See also: the <a href="/tools/input_shaping/freq-calibr.html">Input Shaping Calibration Pattern</a>, which finds resonance frequencies with a different pattern. That tool is by KimmoHop, based on work by @tombrazier (GPLv3). The Ringing Tower Generator is a new implementation.</p>
 </div>
 
