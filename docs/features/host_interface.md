@@ -126,7 +126,7 @@ build with `-1` ("SERIAL_PORT is set to -1, but the MOTHERBOARD has no native US
 [`SERIAL_PORT_2`](/docs/settings/serial.html#SERIAL_PORT_2) and
 [`SERIAL_PORT_3`](/docs/settings/serial.html#SERIAL_PORT_3) add more host ports, for example USB for a laptop
 and a UART for a Wi-Fi module or a touch screen. Every port gets the full G-code interface. The ports must all be
-different, and `SERIAL_PORT_3` needs `SERIAL_PORT_2`. On Teensy 4.1, `SERIAL_PORT_2 -2` is the Ethernet port.
+different, and `SERIAL_PORT_3` needs `SERIAL_PORT_2`. On Teensy 4.1, `SERIAL_PORT_2 -2` is the Ethernet port (see [Networking and Expansion Buses](/docs/features/networking_buses.html)).
 
 Displays that speak their own protocol (DGUS, Anycubic, Malyan and similar) use `LCD_SERIAL_PORT` instead; that
 port is not a host port and cannot be the same as `SERIAL_PORT` or `SERIAL_PORT_2`.
