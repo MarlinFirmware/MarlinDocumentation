@@ -251,8 +251,8 @@ for the fan instead of slowing the fan, see `PID_FAN_SCALING` in
 
 - [`PROBING_FANS_OFF`](/docs/settings/probes.html#PROBING_FANS_OFF) stops the part fans while probing, to reduce
   electrical noise and vibration, and restores them afterwards.
-- [`ADVANCED_PAUSE_FANS_PAUSE`](/docs/settings/advanced_pause.html#ADVANCED_PAUSE_FANS_PAUSE) stops them while a
-  print is paused.
+- [`ADVANCED_PAUSE_FANS_PAUSE`](/docs/settings/advanced_pause.html#ADVANCED_PAUSE_FANS_PAUSE) stops them while
+  Marlin has the nozzle parked, or while an SD print is paused.
 - [`TOOLCHANGE_FS_FAN`](/docs/settings/tool_change.html#TOOLCHANGE_FS_FAN) runs a fan after a tool change prime.
 - [`REPORT_FAN_CHANGE`](/docs/settings/reporting.html#REPORT_FAN_CHANGE) echoes `M106 P<n> S<speed>` to every
   serial port each time a fan speed is set, which lets a host keep its display in step.

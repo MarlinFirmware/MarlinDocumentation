@@ -306,6 +306,23 @@ and returns at once, leaving the print paused until `M24`.
 > resumes with the default purge length and extrudes `ADVANCED_PAUSE_PURGE_LENGTH` at the park position before
 > moving back.
 
+### Pausing without parking
+
+Without `PARK_HEAD_ON_PAUSE`, [`M25`](/docs/gcode/M025.html) and the display's **Pause Print** item leave the nozzle
+where it is. What happens to the heater and fan depends on who is running the print:
+
+- **SD print:** the `PAUSE_PARK_NOZZLE_TIMEOUT` idle timer starts (if `ADVANCED_PAUSE_FEATURE` or
+  `PROBING_HEATERS_OFF` is enabled), and `ADVANCED_PAUSE_FANS_PAUSE` stops the part fan.
+  [`M24`](/docs/gcode/M024.html) reheats and resumes. Sending [`M104`](/docs/gcode/M104.html) or
+  [`M109`](/docs/gcode/M109.html) with a temperature during the pause cancels the timeout.
+- **Host print:** there is no idle timeout and no fan pause. The nozzle stays hot and the fan keeps running until
+  the host resumes or turns them off.
+
+{: .warning }
+> Don't leave a paused host print unattended. The nozzle stays at printing temperature. In Marlin 2.1.3 and earlier
+> the timeout did apply to host prints, but resuming from the host didn't undo it, so the print could continue with a
+> cold nozzle.
+
 ### M0/M1 versus M600
 
 A slicer "pause at layer" that emits [`M0`](/docs/gcode/M000-M001.html) or `M1` is a different thing. `M0` stops
