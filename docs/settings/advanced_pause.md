@@ -159,6 +159,7 @@ settings:
   units: seconds
   requires: ADVANCED_PAUSE_FEATURE
   comment: (seconds) Time limit before the nozzle is turned off for safety.
+  long: This limit does not cover a host print paused without `PARK_HEAD_ON_PAUSE`; the nozzle stays hot. See [Pausing without parking](/docs/features/filament_change.html#pausing-without-parking).
 - name: FILAMENT_CHANGE_ALERT_BEEPS
   file: Configuration_adv.h
   type: int
