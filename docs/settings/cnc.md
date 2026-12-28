@@ -238,6 +238,55 @@ settings:
     Laser Safety Timeout
 
     The laser should be turned off when there is no movement for a period of time. Consider material flammability, cut rate, and G-code order when setting this value. Too low and it could turn off during a very slow move; too high and the material could ignite.
+- name: LASER_DOOR_INTERLOCK
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
+  block_clause: '!SPINDLE_FEATURE'
+  since: 2.1.3.1
+  brief: Turn the laser off when the door opens and stop the job.
+  long: |-
+    Turn off the laser enable and PWM outputs as soon as the door (cover, lid) opens, and keep the laser from firing until it closes. If the door opens while the laser is on or a job is running, the job is stopped and can't be resumed. Clear the stop with [`M999`](/docs/gcode/M999.html) or **Unlock Laser**.
+
+    This is a firmware check. It supplements, but does not replace, a hardware interlock that cuts power to the laser. See [Laser door interlock](/docs/features/laser_spindle.html#laser-door-interlock) for wiring and behavior.
+  comment: |-
+    Laser Door Interlock
+
+    Turn the laser off as soon as the door (cover, lid) opens, and keep it from firing until the door is closed. If the door opens while the laser is on or a job is running, the job is stopped. Close the door and send M999, or use "Unlock Laser" in the laser menu. Neither one turns the laser on.
+
+    NOTE: This is a firmware check. It supplements, but does not replace, a hardware interlock that cuts power to the laser.
+
+    Wiring: Connect the switch between `LASER_DOOR_PIN` and GND, using the contact that conducts only while the door is shut. The pin's pull-up is used, so an open door, a broken wire, or a loose plug all read as "open".
+
+    - Microswitch pressed by the shut door: use COM and N.O.
+    - Microswitch pressed only by the open door: use COM and N.C.
+    - Reed switch with the magnet near it when shut: use a N.O. reed switch.
+
+    "N.O." and "N.C." describe a switch at rest, not with the door shut, so check with a meter: there must be continuity only with the door shut.
+
+    Use a pin that has a pull-up (some don't), or add an external one.
+- name: LASER_DOOR_PIN
+  file: Configuration_adv.h
+  type: int
+  default: -1
+  disabled: true
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_DOOR_INTERLOCK
+  block_clause: '!SPINDLE_FEATURE'
+  since: 2.1.3.1
+  brief: The pin for the door switch.
+  long: The door switch goes between this pin and GND. The pin's internal pull-up is used, so choose a pin that has one or add an external pull-up resistor. Don't use the serial pins (D0 and D1 on a Mega 2560). See [Laser door interlock](/docs/features/laser_spindle.html#laser-door-interlock).
+  comment: Pin for the door switch
+- name: LASER_DOOR_CLOSED_STATE
+  file: Configuration_adv.h
+  type: state
+  default: LOW
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_DOOR_INTERLOCK
+  block_clause: '!SPINDLE_FEATURE'
+  since: 2.1.3.1
+  brief: The pin state when the door is closed.
+  long: Leave this at `LOW`, so an open door, a broken wire or a loose plug all read as an open door. `HIGH` is not fail-safe and gives a build warning. See [Laser door interlock](/docs/features/laser_spindle.html#laser-door-interlock).
+  comment: Pin state when the door is closed. HIGH is not fail-safe.
 - name: LASER_POWER_SYNC
   file: Configuration_adv.h
   type: switch
