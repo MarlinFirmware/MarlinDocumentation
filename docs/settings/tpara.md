@@ -86,11 +86,6 @@ settings:
   - id: Z
     name: TPARA_TCP_OFFSET_Z
     default: -65.0
-- name: FEEDRATE_SCALING
-  file: Configuration.h
-  type: switch
-  requires: AXEL_TPARA
-  comment: Convert XY feedrate from mm/s to degrees/s on the fly
 - name: MIDDLE_DEAD_ZONE_R
   file: Configuration.h
   type: int

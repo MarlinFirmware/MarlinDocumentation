@@ -7,7 +7,7 @@ settings:
 - name: CONFIGURATION_H_VERSION
   file: Configuration.h
   type: int
-  default: 2010300
+  default: 2010301
   since: 1.1.0
   brief: Configuration version.
   long: |-
@@ -35,7 +35,7 @@ settings:
 - name: CONFIGURATION_ADV_H_VERSION
   file: Configuration_adv.h
   type: int
-  default: 2010300
+  default: 2010301
   comment: |-
     Configuration_adv.h
 

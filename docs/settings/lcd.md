@@ -606,8 +606,8 @@ settings:
 - name: ZORTRAX_M200_OLED_PANEL
   file: Configuration.h
   type: switch
-  since: 2.1.3.1
   disabled: true
+  since: 2.1.3.1
   brief: Zortrax M200 / M300 built-in 3.12" 256×64 grayscale OLED (SSD1322) with encoder.
   comment: Zortrax M200 / M300 panel with SSD1322 OLED 3.12" 256×64 grayscale display and encoder
 - name: DGUS_LCD_UI
@@ -2161,7 +2161,7 @@ settings:
   disabled: true
   requires: HAS_MEDIA
   long: This allows hosts to request long names for files and folders with [`M33`](/docs/gcode/M033.html)
-  comment: Get the long filename of a file/folder with 'M33 &lt;dosname&gt;' and list long filenames with 'M20 L'
+  comment: Long filenames are limited to 26 characters (or 65 with `LONG_FILENAME_HOST_SUPPORT`, `LONG_FILENAME_WRITE_SUPPORT`, `SCROLL_LONG_FILENAMES`, or a DWIN or color TFT display).
 - name: LONG_FILENAME_WRITE_SUPPORT
   file: Configuration_adv.h
   type: switch
@@ -2312,6 +2312,15 @@ settings:
   disabled: true
   requires: HAS_MEDIA
   comment: Enable this option if you have more than ~3K of unused flash space. Marlin will embed all settings in the firmware binary as compressed data. Use 'M503 C' to write the settings out to the SD Card as 'mc.zip'. See docs/ConfigEmbedding.md for details on how to use 'mc-apply.py'.
+- name: EXPORT_ACTIVE_SETTINGS
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: HAS_MEDIA && HAS_MARLINUI_MENU && DISABLED(DISABLE_M503, SDCARD_READONLY)
+  brief: Add "Export Settings" to the Advanced Settings menu, to write the current settings to the SD card.
+  long: The file `M503.G` in the root of the SD card holds the [`M503`](/docs/gcode/M503.html) report. Print it to load the settings again, for example after a firmware update resets the EEPROM. Requires `M503` (no `DISABLE_M503`) and a writable SD card (no `SDCARD_READONLY`).
+  comment: Write settings to the SD card root as M503.g. Replay to restore settings.
 - name: BINARY_FILE_TRANSFER
   file: Configuration_adv.h
   type: switch

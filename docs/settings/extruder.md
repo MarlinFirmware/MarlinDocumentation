@@ -366,6 +366,7 @@ settings:
   default: 100
   units: mm
   disabled: true
+  since: 2.1.3.1
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
   brief: Z position of the docks, for printers where the toolhead moves in Z.
   comment: (mm) Z position of the docks, for printers where the toolhead moves in Z. Leave disabled if the bed moves in Z.
@@ -375,9 +376,10 @@ settings:
   default: 60
   units: mm
   disabled: true
+  since: 2.1.3.1
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
   brief: Lower the tools into the docks from above.
-  comment: (mm) Lower the tools into the docks from above. Z distance above the docks for unobstructed X moves. Requires SWITCHING_TOOLHEAD_Z_POS.
+  comment: (mm) Lower the tools into the docks from above. Z distance above the docks for unobstructed X moves. Requires `SWITCHING_TOOLHEAD_Z_POS`.
 - name: SWITCHING_TOOLHEAD_Y_RELEASE
   file: Configuration.h
   type: int
