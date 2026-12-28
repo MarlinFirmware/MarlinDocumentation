@@ -16,7 +16,7 @@ In every case the CAM program (LightBurn, LaserGRBL, a CNC post-processor) sends
 [`M4`](/docs/gcode/M004.html) and [`M5`](/docs/gcode/M005.html) to set the tool power, and moves to say where to cut.
 
 This page covers safety, what the firmware needs, how Marlin turns an `S` value into an output signal, the two ways
-power can be timed (standard and inline), how to configure each kind of machine, what Marlin does with each G-code a
+power can be timed (standard and inline), the door interlock, how to configure each kind of machine, what Marlin does with each G-code a
 CAM program sends, how to test-fire safely, and what to do when it misbehaves. It replaces the older
 version-specific guides for [Marlin 2.0.9](/docs/configuration/2.0.9/laser_spindle.html) and
 [Marlin 1.1](/docs/configuration/1.1/laser_spindle.html) for current 2.1.x firmware. Every option is listed on the
@@ -40,7 +40,7 @@ connect the tool.
 
 {: .warning }
 > **Software can fail.** Marlin's safeguards (the [safety timeout](#the-laser-safety-timeout), shutdown on a kill or
-> an aborted SD print, the coolant flow check) only work while the firmware runs normally. A crash, a reset, a
+> an aborted SD print, the coolant flow check, the [door interlock](#laser-door-interlock)) only work while the firmware runs normally. A crash, a reset, a
 > floating enable pin or a failed MOSFET can leave the tool on. Fit an emergency stop and an interlock that cut the
 > power to the laser supply or the spindle itself, not only the control signal.
 
@@ -204,6 +204,87 @@ This is a choice with a trade-off:
   off, which removes the protection entirely.
 
 Spindles have no such timeout. A spindle keeps running until `M5`, a kill, or an aborted SD print.
+
+## Laser door interlock
+
+[`LASER_DOOR_INTERLOCK`](/docs/settings/cnc.html#LASER_DOOR_INTERLOCK) watches a switch on the machine's door (cover, lid) and turns the
+laser off the moment the door opens. It is new in `bugfix-2.1.x` and is **not in the 2.1.3 release**. It is disabled
+in every example configuration.
+
+{: .warning }
+> **This is a firmware check, not a safety interlock.** It supplements a hardware interlock that cuts the power to the
+> laser, and does not replace one. If the firmware crashes, the board resets, or the enable or PWM output fails, only
+> the hardware interlock still protects you.
+
+### Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| [`LASER_DOOR_INTERLOCK`](/docs/settings/cnc.html#LASER_DOOR_INTERLOCK) | off | Enable the door check. Requires `LASER_FEATURE`. |
+| [`LASER_DOOR_PIN`](/docs/settings/cnc.html#LASER_DOOR_PIN) | none | The pin the door switch is wired to. |
+| [`LASER_DOOR_CLOSED_STATE`](/docs/settings/cnc.html#LASER_DOOR_CLOSED_STATE) | `LOW` | The pin state when the door is closed. `HIGH` is not fail-safe and gives a build warning. |
+
+```cpp
+#define LASER_FEATURE
+#define LASER_DOOR_INTERLOCK
+#define LASER_DOOR_PIN          <pin>
+#define LASER_DOOR_CLOSED_STATE LOW
+```
+
+### Wiring the door switch
+
+Connect the switch between `LASER_DOOR_PIN` and GND, using the contact that conducts **only while the door is shut**.
+Marlin turns on the pin's pull-up, so an open door, a broken wire and a loose plug all read as an open door.
+
+| Switch | Contacts to use |
+|---|---|
+| Microswitch pressed by the shut door | COM and N.O. |
+| Microswitch pressed only when the door is open | COM and N.C. |
+| Reed switch, with the magnet near it when the door is shut | A N.O. reed switch |
+
+"N.O." (normally open) and "N.C." (normally closed) describe the switch at rest, not with the door shut. Check with a
+meter before you rely on it: there must be continuity between the two wires only while the door is shut.
+
+- Some pins have no pull-up. Use a pin that has one, or add an external pull-up resistor.
+- Don't use the serial pins. On a Mega 2560, D0 and D1 are the USB serial port.
+- Leave `LASER_DOOR_CLOSED_STATE` at `LOW`. With `HIGH`, a broken or unplugged wire reads as a closed door.
+
+### What happens when the door opens
+
+- Marlin turns off the laser enable and PWM outputs at once, and holds them off while the door is open. With a
+  simulated door signal on a Mega 2560 this took 0.05 to 1.03 ms.
+- If the laser is on, moves are queued, a job is running, or something asks for laser power while the door is open,
+  the job is **stopped**. Queued moves are dropped, an SD or host job is aborted, and Marlin reports
+  `Laser door open. Job stopped`. The job is lost: there is no pause and resume.
+- If the laser is idle, opening and closing the door needs no further action.
+- Closing the door never turns the laser back on. All laser power settings are cleared.
+
+### Clearing the stop
+
+After a stop, Marlin ignores moves until you close the door and send [`M999`](/docs/gcode/M999.html), or choose
+**Unlock Laser** in the MarlinUI laser menu. That item only appears after the door has stopped a job. Neither one fires
+the laser: a new laser command is needed.
+
+While the laser is locked:
+
+- **Toggle Laser** and **Fire Pulse** in the laser menu are refused with an error sound, and the status screen shows
+  the reason.
+- [`M3`](/docs/gcode/M003.html) and [`M4`](/docs/gcode/M004.html) don't turn the laser on. With the door open they
+  report `Laser door open`. With the door closed after a stop they report `Laser locked. Send M999`.
+
+### Limits
+
+- Lasers on the cutter pins only. It isn't for spindles, a laser on a fan header (`LASER_SYNCHRONOUS_M106_M107`) or a
+  servo output (`SPINDLE_SERVO`). The build stops with an error for those. `Marlin/src/inc/SanityCheck.h` has the
+  exact list.
+- [`M42`](/docs/gcode/M042.html) refuses to change the door pin, unless pin protection is overridden with `M42 I`.
+- With `ENDSTOPS_ALWAYS_ON_DEFAULT`, opening the door during [`G28`](/docs/gcode/G028.html) halts the machine.
+
+### Testing status
+
+The interlock has been tested in the simulator, and on a Mega 2560 with RAMPS and a real switch but no laser. It has
+**not** been tested with a real laser, during an `M600` or `M125` pause, with `FT_MOTION`, or on kinematic machines
+(Delta, SCARA, and so on). Test it on your machine, with the laser at low power, before you rely on it.
 
 ## Configure
 
@@ -422,6 +503,8 @@ check the direction and the speed, and `M5`.
 | Every command is refused with `Coolant flow fault. Flowmeter safety is active. Attention required.` | The measured flow is below `FLOWMETER_MIN_LITERS_PER_MINUTE`, or the sensor isn't on `FLOWMETER_PIN` | Start the pump; check the sensor and `FLOWMETER_PPL`. Then `M5 I`. **Flow Safety** in the Temperature menu turns the check off for diagnosis. |
 | The spindle starts cutting before it is at speed, or reverses while spinning | `M3` doesn't wait for spin-up, and direction changes don't stop the spindle | Add `G4` after `M3`; send `M5` and `G4` before switching between `M3` and `M4`. |
 | Spindle speed doesn't match `S` | `SPEED_POWER_MIN`/`MAX` don't match the controller, or `CUTTER_POWER_RELATIVE` is set wrongly | Measure the speed at two `S` values and adjust the range or the relative setting. |
+| The job stopped with `Laser door open. Job stopped`, and moves are now ignored | The [door interlock](#laser-door-interlock) saw the door open | Close the door, then send `M999` or choose **Unlock Laser**. The job can't be resumed. |
+| `M3` reports `Laser door open` with the door shut | The switch is wired to the wrong contact, the wire is broken, or the pin has no pull-up | Check the switch with a meter: continuity only with the door shut. See [Wiring the door switch](#wiring-the-door-switch). |
 | Build error: **Enable only one of SPINDLE_FEATURE or LASER_FEATURE.** | Both are enabled | Keep one. |
 | Build error: **SPINDLE_LASER_PWM_PIN not assigned to a PWM pin.** or **…conflicts with …** | The pin can't do hardware PWM, or another function uses it | Choose another hardware PWM pin, or disable the conflicting function. [`M43`](/docs/gcode/M043.html) with [`PINS_DEBUGGING`](/docs/settings/develop.html#PINS_DEBUGGING) lists pins. |
 | Build error: **(SPINDLE\|LASER)_FEATURE requires SPINDLE_LASER_ENA_PIN, SPINDLE_LASER_USE_PWM, or SPINDLE_SERVO to control the power.** | The board defines no cutter pins | Define `SPINDLE_LASER_ENA_PIN` and/or `SPINDLE_LASER_PWM_PIN`. |
@@ -438,7 +521,7 @@ check the direction and the speed, and `M5`.
 - Standard mode is meant for spindles and simple on/off tools. For a laser, use inline mode, where `G0` travel is
   never powered.
 - `M10`/`M11` act immediately, while `M7`/`M8`/`M9` and `M3`/`M5` wait for queued moves.
-- The firmware's safeguards are not an interlock. Keep the hardware emergency stop and never leave the machine
+- The firmware's safeguards, including the [door interlock](#laser-door-interlock), are not a hardware interlock. Keep the hardware emergency stop and never leave the machine
   running alone.
 
 ## Related G-codes
