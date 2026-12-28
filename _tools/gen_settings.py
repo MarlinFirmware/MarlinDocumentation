@@ -240,6 +240,15 @@ def collect(schema, section, protected=()):
       if '*' in key:
         # Nested groups (e.g. X -> MIN/MAX) are flattened into one member list
         members = sorted((scraped(m, fk) for m in leaves(node)), key=lambda m: m['_sid'])
+        # Options with curated text keep their own entry, even inside a schema group.
+        # A group left with one member is just that option.
+        singles = [ md for md in members if md['name'] in protected ]
+        members = [ md for md in members if md['name'] not in protected ]
+        if singles and len(members) == 1 and key not in entries: singles, members = singles + members, []
+        for md in singles:
+          md['_sid'] += base
+          entries[md['name']] = md
+        if not members: continue
         for md in members: md['id'] = md['name']
         ids = key.split('*')
         for md in members:
