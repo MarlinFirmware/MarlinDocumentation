@@ -242,9 +242,9 @@ settings:
   file: Configuration_adv.h
   type: switch
   disabled: true
+  since: 2.1.3.1
   requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
   block_clause: '!SPINDLE_FEATURE'
-  since: 2.1.3.1
   brief: Turn the laser off when the door opens and stop the job.
   long: |-
     Turn off the laser enable and PWM outputs as soon as the door (cover, lid) opens, and keep the laser from firing until it closes. If the door opens while the laser is on or a job is running, the job is stopped and can't be resumed. Clear the stop with [`M999`](/docs/gcode/M999.html) or **Unlock Laser**.
@@ -271,9 +271,9 @@ settings:
   type: int
   default: -1
   disabled: true
+  since: 2.1.3.1
   requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_DOOR_INTERLOCK
   block_clause: '!SPINDLE_FEATURE'
-  since: 2.1.3.1
   brief: The pin for the door switch.
   long: The door switch goes between this pin and GND. The pin's internal pull-up is used, so choose a pin that has one or add an external pull-up resistor. Don't use the serial pins (D0 and D1 on a Mega 2560). See [Laser door interlock](/docs/features/laser_spindle.html#laser-door-interlock).
   comment: Pin for the door switch
@@ -281,9 +281,9 @@ settings:
   file: Configuration_adv.h
   type: state
   default: LOW
+  since: 2.1.3.1
   requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_DOOR_INTERLOCK
   block_clause: '!SPINDLE_FEATURE'
-  since: 2.1.3.1
   brief: The pin state when the door is closed.
   long: Leave this at `LOW`, so an open door, a broken wire or a loose plug all read as an open door. `HIGH` is not fail-safe and gives a build warning. See [Laser door interlock](/docs/features/laser_spindle.html#laser-door-interlock).
   comment: Pin state when the door is closed. HIGH is not fail-safe.
@@ -293,7 +293,7 @@ settings:
   disabled: true
   requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
   block_clause: '!SPINDLE_FEATURE'
-  comment: Enable M3 commands for laser mode inline power planner syncing. This feature enables any M3 S-value to be injected into the block buffers while in CUTTER_MODE_CONTINUOUS. The option allows M3 laser power to be committed without waiting for a planner synchronization
+  comment: In continuous inline mode, set the 'M3 S' power for the moves that follow without waiting for queued moves to finish. Queued moves keep the power they were given.
 - name: LASER_POWER_TRAP
   file: Configuration_adv.h
   type: switch
@@ -306,6 +306,101 @@ settings:
     - Sets the entry power proportional to the entry speed over the nominal speed.
     - Ramps the power up every N steps to approximate the speed trapezoid.
     - Due to the limited power resolution this is only approximate.
+- name: LASER_INLINE_ALWAYS
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
+  block_clause: '!SPINDLE_FEATURE'
+  brief: Fire the laser on every `G1` / `G2` / `G3` / `G5` move without `M3 I`, as the Buildlog / K40 laser forks of Marlin 1.0 did.
+  long: |-
+    With this option the machine starts in continuous inline mode and returns to it after [`M5`](/docs/gcode/M005.html):
+
+    - `G1` / `G2` / `G3` / `G5` fire at the last `S` power. Only these moves get power.
+    - `G0` moves with the laser off, and keeps the `S` power for the next `G1`.
+    - [`M3`](/docs/gcode/M003.html) without `I` turns the laser on at once, until `M5`, the laser safety timeout, or the next move. `M3 S` also sets the power for later moves.
+
+    G-code from those forks' exporters cuts without edits. It usually gives power in percent, so also set `CUTTER_POWER_UNIT PERCENT`.
+  comment: |-
+    Fire on every G1 / G2 / G3 / G5 move, with no 'M3 I' needed.
+
+    - The machine starts in continuous inline mode and returns to it after M5.
+    - Moves use the last 'S' power. Only these moves can fire the laser.
+    - G0 moves with the laser off, and keeps the 'S' power for the next G1.
+    - 'M3' without 'I' turns the laser on at once, until M5 or the next move.
+
+    For G-code written for older laser firmware, such as the Buildlog / K40 laser forks.
+- name: LASER_RASTER
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
+  block_clause: '!SPINDLE_FEATURE'
+  brief: Engrave raster images with `G7` lines of base64 pixel data, as the Buildlog / K40 laser forks of Marlin 1.0 did.
+  long: |-
+    `G7 [$<dir>] L<length> D<base64>` queues one move over up to `LASER_RASTER_MAX_PIXELS` pixels, one byte each. `$1` / `$0` starts a new row in +X / -X and steps one pixel in Y. The laser power changes as the move reaches each pixel, so a row runs at the feedrate with no extra moves.
+
+    Pixel 0 is off. Pixels 1 to 255 scale from `LASER_RASTER_MIN_POWER` to the power set with `M649 S`. `M649` also sets the feedrate (`F`) and the pixel size (`R`).
+
+    Requires `SPINDLE_LASER_USE_PWM`. Not available with `LASER_POWER_TRAP` or on kinematic machines.
+  comment: |-
+    Raster lines with 'G7 [$&lt;dir&gt;] L&lt;length&gt; D&lt;base64&gt;', one byte per pixel. Pixels are played back in step with the move. Set them up with M649:
+
+    - `M649` S&lt;power&gt; R&lt;mm-per-pixel&gt; [F&lt;feedrate&gt;]
+- name: LASER_RASTER_MM_PER_PIXEL
+  file: Configuration_adv.h
+  type: float
+  default: 0.2
+  units: mm
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_RASTER
+  block_clause: '!SPINDLE_FEATURE'
+  comment: (mm) Default pixel size. Set with 'M649 R'.
+- name: LASER_RASTER_MIN_POWER
+  file: Configuration_adv.h
+  type: int
+  default: 7
+  units: '%'
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_RASTER
+  block_clause: '!SPINDLE_FEATURE'
+  comment: (%) Power of the lightest non-zero pixel. Zero pixels are off.
+- name: LASER_RASTER_MAX_PIXELS
+  file: Configuration_adv.h
+  type: int
+  default: 51
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_RASTER
+  block_clause: '!SPINDLE_FEATURE'
+  comment: Pixels in the longest G7 line (68 base64 characters = 51)
+- name: LASER_RASTER_ROWS
+  file: Configuration_adv.h
+  type: int
+  default: 4
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE) && LASER_RASTER
+  block_clause: '!SPINDLE_FEATURE'
+  brief: Number of `G7` lines held for queued moves. Uses `LASER_RASTER_ROWS` × `LASER_RASTER_MAX_PIXELS` bytes of SRAM.
+  long: '`G7` waits until fewer than `LASER_RASTER_ROWS - 1` moves are queued, so a line is never overwritten while a queued move still uses it. The value must be from 2 to `BLOCK_BUFFER_SIZE`.'
+  comment: '- `G7` lines held for queued moves. Uses ROWS x MAX_PIXELS bytes of SRAM.'
+- name: LASER_PULSED
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(SPINDLE_FEATURE, LASER_FEATURE)
+  block_clause: '!SPINDLE_FEATURE'
+  brief: Cut with laser pulses spaced along the move instead of a continuous beam.
+  long: |-
+    With `B1` a powered move fires `P` pulses per mm, each lasting `L` microseconds. `B0` returns to continuous firing. Give `B`, `P` and `L` with `G1` / `G2` / `G3` or with `M649`.
+
+    - The spacing carries from one pulsed move to the next, so a cut gets the same pulses however it is split into moves or arc segments.
+    - A pulse ends on the first stepper interrupt after its duration, so its length is rounded up to the interrupt period.
+
+    Requires `SPINDLE_LASER_USE_PWM`. Not available with `LASER_POWER_TRAP`, on kinematic machines, or with `ARC_P_CIRCLES` (both use `P` on `G2` / `G3`).
+  comment: Pulsed cutting. With 'B1' the laser fires 'P' pulses per mm, each lasting 'L' microseconds. 'B0' returns to continuous firing. Give P, L, and B with G1 / G2 / G3 or with M649.
 - name: I2C_AMMETER
   file: Configuration_adv.h
   type: switch

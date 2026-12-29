@@ -237,6 +237,31 @@ settings:
     This option reverses the encoder direction for Select Screen.
 
     If CLOCKWISE normally moves LEFT this makes it go RIGHT. If CLOCKWISE normally moves RIGHT this makes it go LEFT.
+- name: ENCODER_DEBOUNCE
+  file: Configuration.h
+  type: enum
+  default: SIMPLE
+  since: 2.1.3.1
+  long: |-
+    `ADAPTIVE` accepts a closed contact at once, but only counts it open after it has had no closed moment for 1 to 10 ms, following the speed of the knob. A click the other way counts at once after a short stop, otherwise it takes 4 in a row, so the menu never jumps back. It works with `ENCODER_PULSES_PER_STEP` 4 or 2.
+
+    On STM32 F1, F2, F4, F7, G4 and H7 boards it also uses the pins' EXTI edge flags to catch dropouts too short to see, unless another feature already uses the same EXTI interrupt.
+  comment: |-
+    Encoder Debounce
+
+    How to filter the bouncing contacts of the encoder.
+
+    | Value | Description |
+    |------:|-------------|
+    | `SIMPLE` | Ignore changes shorter than 2 ms. (Default) |
+    | `ADAPTIVE` | Follow the speed of the knob, and ignore contacts that drop out while it turns. |
+    | `ADAPTIVE_INVERTED` | The same, for encoders with inverted signals. |
+
+    If the encoder skips steps or jumps back, try both ADAPTIVE modes and keep the one that works best.
+  options:
+  - value: SIMPLE
+  - value: ADAPTIVE
+  - value: ADAPTIVE_INVERTED
 - name: ENCODER_NOISE_FILTER
   file: Configuration.h
   type: switch

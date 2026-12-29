@@ -778,6 +778,12 @@
   replaced_by: []
   note: FAN_PIN is now FAN0_PIN.
   source: changes
+- name: FEEDRATE_SCALING
+  until: 2.1.3
+  replaced_by:
+  - POLAR_FEEDRATE_SCALING
+  note: FEEDRATE_SCALING is now POLAR_FEEDRATE_SCALING for POLAR. It is no longer needed for SCARA or AXEL_TPARA and should be removed.
+  source: changes
 - name: FILAMENTCHANGEENABLE
   replaced_by:
   - ADVANCED_PAUSE_FEATURE
@@ -2002,9 +2008,8 @@
   source: changes
 - name: SCARA_FEEDRATE_SCALING
   until: 2.1.2.10
-  replaced_by:
-  - FEEDRATE_SCALING
-  note: SCARA_FEEDRATE_SCALING is now FEEDRATE_SCALING.
+  replaced_by: []
+  note: SCARA_FEEDRATE_SCALING is no longer needed and should be removed.
   source: changes
 - name: SCARA_OFFSET_THETA1
   until: 2.1.2.10

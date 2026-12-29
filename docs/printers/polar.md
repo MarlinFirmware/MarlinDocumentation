@@ -55,7 +55,7 @@ Enable [`POLAR`](/docs/settings/polar.html#POLAR) and set:
 | [`DEFAULT_SEGMENTS_PER_SECOND`](/docs/settings/polar.html#DEFAULT_SEGMENTS_PER_SECOND) | How many segments to cut each second of a move into. Lower it if movement is choppy |
 | [`POLAR_FAST_RADIUS`](/docs/settings/polar.html#POLAR_FAST_RADIUS) | Moves inside this radius run at the highest possible feedrate |
 | [`POLAR_CENTER_OFFSET`](/docs/settings/polar.html#POLAR_CENTER_OFFSET) | A radius the tool can't reach, if it isn't aligned with the center |
-| [`FEEDRATE_SCALING`](/docs/settings/polar.html#FEEDRATE_SCALING) | Converts the XY feedrate from mm/s to degrees/s on the fly |
+| [`POLAR_FEEDRATE_SCALING`](/docs/settings/polar.html#POLAR_FEEDRATE_SCALING) | Speeds up moves that turn the table near its center, where it has to turn far for a short distance. Called `FEEDRATE_SCALING` before 2.1.3.1 |
 
 Motor limits apply to the motors. For the rotation axis, the units are degrees, not millimeters. See
 [Motion Limits on Non-Cartesian Machines](/docs/settings/kinematics.html#motion-limits-on-non-cartesian-machines).
