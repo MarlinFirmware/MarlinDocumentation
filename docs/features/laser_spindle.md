@@ -205,6 +205,24 @@ This is a choice with a trade-off:
 
 Spindles have no such timeout. A spindle keeps running until `M5`, a kill, or an aborted SD print.
 
+### Raster engraving and pulsed cuts
+
+Two options add the raster and pulsed G-code of the Buildlog / K40 laser forks of Marlin 1.0, so files from their
+exporters run unchanged. Neither is in the 2.1.3 release.
+
+- [`LASER_RASTER`](/docs/settings/cnc.html#LASER_RASTER) adds [`G7`](/docs/gcode/G007.html), which engraves one line
+  of base64 pixel data as a single move along X. The power changes as the move reaches each pixel, so a row runs at
+  the full feedrate.
+- [`LASER_PULSED`](/docs/settings/cnc.html#LASER_PULSED) fires a cut as pulses spaced along the move instead of a
+  continuous beam. `B1` turns it on, `P` sets the pulses per mm and `L` the pulse length in microseconds, given on
+  `G1`, `G2`/`G3` or `G5` in inline mode (on `G5`, `P` is a control point offset instead).
+
+[`M649`](/docs/gcode/M649.html) sets the power, feedrate, raster pixel size and pulse options for both. Both options
+need `SPINDLE_LASER_USE_PWM`, can't be combined with `LASER_POWER_TRAP` and aren't available on kinematic machines.
+`LASER_PULSED` also can't be combined with `ARC_P_CIRCLES`, an axis named `B`, or `DIRECT_MIXING_IN_G1`. Exporters for those forks usually give power in percent,
+so also set `CUTTER_POWER_UNIT PERCENT`, and enable [`LASER_INLINE_ALWAYS`](/docs/settings/cnc.html#LASER_INLINE_ALWAYS)
+so that their `G1` moves fire without `M3 I`.
+
 ## Laser door interlock
 
 [`LASER_DOOR_INTERLOCK`](/docs/settings/cnc.html#LASER_DOOR_INTERLOCK) watches a switch on the machine's door (cover, lid) and turns the
@@ -425,6 +443,8 @@ set to 0, or the laser would fire at full power on every kickstart, or never tur
 | [`G0`](/docs/gcode/G000-G001.html) | Inline mode: an unpowered move; the stored power becomes 0. |
 | [`G1`](/docs/gcode/G000-G001.html) `S` | Inline mode: a move at power `S`; later moves keep that power. An `I` on the move also enables inline output (kept for LightBurn compatibility). |
 | [`G2`/`G3`](/docs/gcode/G002-G003.html), [`G5`](/docs/gcode/G005.html) `S` | As `G1`, for arcs and Bézier curves when those are enabled. |
+| [`G7`](/docs/gcode/G007.html) | With `LASER_RASTER`: one raster line of base64 pixels, in continuous inline mode. |
+| [`M649`](/docs/gcode/M649.html) | With `LASER_RASTER` or `LASER_PULSED`: power, feedrate, pixel size and pulse options. |
 | [`G4`](/docs/gcode/G004.html) | Dwell. In standard mode the tool stays on, until the laser safety timeout. |
 | [`M7`/`M8`/`M9`](/docs/gcode/M007-M009.html) | Coolant mist / flood or air assist on, all off (after queued moves). |
 | [`M10`/`M11`](/docs/gcode/M010-M011.html) | Fume extraction on / off (at once). |
@@ -531,6 +551,7 @@ check the direction and the speed, and `M5`.
 - [`G0`/`G1`](/docs/gcode/G000-G001.html), [`G2`/`G3`](/docs/gcode/G002-G003.html), [`G5`](/docs/gcode/G005.html):
   moves, with inline `S` power
 - [`G4`](/docs/gcode/G004.html): dwell, for spindle spin-up
+- [`G7`](/docs/gcode/G007.html), [`M649`](/docs/gcode/M649.html): raster lines and pulsed cuts
 - [`M7`–`M9`](/docs/gcode/M007-M009.html): coolant and air assist
 - [`M10`/`M11`](/docs/gcode/M010-M011.html): fume extraction
 - [`M106`](/docs/gcode/M106.html), [`M107`](/docs/gcode/M107.html): fan-driven lasers with
