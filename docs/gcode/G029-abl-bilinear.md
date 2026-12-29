@@ -15,7 +15,7 @@ related: [ M420, M421 ]
 
 notes: |
   - Any arguments left out of `G29` will use the default values set in `Configuration.h`.
-  - On a SCARA the default probing area is the bed less `PROBING_MARGIN`, and every point of the grid must be reachable by the probe. `G29` reports `(L,R,F,B) out of bounds` if the dead zone around the shoulder cuts into the grid. Give `L`, `R`, `F`, and `B` for an area that doesn't.
+  - On a SCARA the default probing area is not the bed. It is a square centered on the bed center that reaches the arms' full length (`SCARA_LINKAGE_1` + `SCARA_LINKAGE_2`), less `PROBING_MARGIN` or the probe offset, in each direction, and the limits are checked the way a Delta's are. A plain `G29` usually stops with `(L,R,F,B) out of bounds`, so give `L`, `R`, `F`, and `B` for an area the probe can reach. Grid points the probe can't reach are skipped.
   - By default `G28` disables bed leveling. Follow `G28` with `M420 S` to turn leveling on.
       - With `ENABLE_LEVELING_AFTER_G28` leveling will always be enabled after `G28`.
       - With `RESTORE_LEVELING_AFTER_G28` leveling is restored to whatever state it was in before `G28`.

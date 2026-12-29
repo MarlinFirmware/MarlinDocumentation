@@ -11,8 +11,8 @@ requires: SCARA|AXEL_TPARA
 eeprom: true
 
 notes: |
-  - The elbow side set with `D` is not saved to EEPROM. `G28` sets it from the sign of `SCARA_HOME_PSI`.
-  - `D` is for SCARA. TPARA shares this command but has no elbow side.
+  - `P`, `T`, and `Z` are not available with `NO_HOME_OFFSETS`.
+  - TPARA uses this command too.
 
 codes: [ M665 ]
 
@@ -24,15 +24,6 @@ parameters:
   values:
   - type: float
     tag: segments-per-second
-
-- tag: D
-  optional: true
-  description: |
-    Direction the elbow bends. When the arm is homed it moves out to full extension along the line from the shoulder through the nozzle, bends the other way there, and comes back to the same X Y. The change is refused (with an error) if the tool is at the shoulder, or if `SCARA_THETA_MIN`/`MAX` and `SCARA_PSI_MIN`/`MAX` don't allow the straight arm or the other side at that position.
-  values:
-  - type: int
-    tag: direction
-    description: "1 for counterclockwise (right-handed), -1 for clockwise (left-handed)"
 
 - tag: P
   optional: true
@@ -47,6 +38,13 @@ parameters:
   values:
   - type: float
     tag: theta-offset
+
+- tag: Z
+  optional: true
+  description: Z home offset, added to Z
+  values:
+  - type: float
+    tag: z-offset
 
 - tag: A
   optional: true
@@ -78,4 +76,4 @@ parameters:
 
 ---
 
-Configure SCARA geometry values, or report them (including the elbow direction) when no parameters are given. The report line looks like `M665 S200.00 D1 P0.00 T0.00 Z0.00`.
+Configure SCARA geometry values, or report them when no parameters are given. The report line looks like `M665 S200.00 P0.00 T0.00 Z0.00`. Only one of `A`, `P`, `X` and one of `B`, `T`, `Y` may be given at a time.

@@ -32,7 +32,8 @@ position of the arms with two angles. Positive angles turn counterclockwise, see
 
 To move the nozzle in a straight line, Marlin cuts the line into short segments and works out the two angles
 for each one. The reach is a ring around the shoulder, as wide as the two arms together and with a hole
-in the middle where the nozzle can't go. The bed has to fit inside that ring.
+in the middle where the nozzle can't go. The bed has to fit inside that ring. Marlin skips a move
+whose end point is outside the ring, so keep the work area inside it.
 
 Because the motors don't line up with the axes, the speed and acceleration limits apply to the motors, not
 to the nozzle. See [Motion Limits on Non-Cartesian Machines](/docs/settings/kinematics.html#motion-limits-on-non-cartesian-machines).
@@ -47,7 +48,6 @@ where the bed sits in the arm's own space, so take care with them.
 | `SCARA_LINKAGE_1`, `SCARA_LINKAGE_2` | Length of the upper arm (shoulder axis to elbow axis) and of the forearm (elbow axis to nozzle) |
 | `SCARA_OFFSET_X`, `SCARA_OFFSET_Y` | Where the shoulder axis is, measured from the bed's zero position |
 | `MIDDLE_DEAD_ZONE_R` | Radius of the area around the shoulder that the nozzle is kept out of |
-| `SCARA_ELBOW_DIR` | The side the elbow bends to: 1 is counterclockwise (right-handed), -1 is clockwise (left-handed) |
 | `SCARA_CROSSTALK_FACTOR` | How much the shoulder's rotation also turns the forearm |
 | `SCARA_HOME_THETA`, `SCARA_HOME_PSI` | The two angles at the home position |
 
@@ -56,20 +56,15 @@ arm, so the forearm keeps its angle to the upper arm. Use 1 if the forearm keeps
 shoulder turns, as on the Morgan and Mostly Printed SCARA. The exact settings, with examples, are on the
 [SCARA settings page](/docs/settings/scara.html).
 
-The software endstops are a box, as on any printer, but the nozzle can only reach a ring. A target outside
-the ring is moved to the nearest point that is reachable and inside the box. The minimum and maximum positions
-must contain both the bed and the home position, or the build stops with an error. The home position is often
-outside the bed, so a negative minimum is common.
+The bed starts at 0,0 unless you enable `BED_CENTER_AT_0_0`, and `SCARA_OFFSET_X` and `SCARA_OFFSET_Y` place
+the shoulder in that space. The software endstops are a box, as on any printer: X and Y are each held to
+their minimum and maximum. The nozzle can only reach a ring, though, and the box isn't checked against it, so
+set the limits to an area the arms can actually reach.
 
 ## Homing
 
 The arms home at `SCARA_HOME_THETA` and `SCARA_HOME_PSI`, so those two numbers must match where your endstops
 are. If you don't set them, Marlin works them out from the home position of X and Y.
-
-One thing to watch: without a limit on the shoulder, the shoulder takes the short way around to any target. If
-the work area reaches past the shoulder's home angle, the arm will cross its own home switch. You can avoid
-it by homing at the far end of the shoulder's travel, or by setting `SCARA_THETA_MIN` and `SCARA_THETA_MAX`
-so the arm can't cross it.
 
 ## Bed Leveling and Limits
 
@@ -78,9 +73,11 @@ A SCARA can use [`AUTO_BED_LEVELING_BILINEAR`](/docs/settings/calibrate.html#AUT
 leveling types. Some features aren't available either: Junction Deviation (you must keep `CLASSIC_JERK`
 enabled), [Input Shaping](/docs/features/input_shaping.html), and babystepping all stop the build with an error.
 
-The probe and any extra hotends are mounted on the forearm, so their offsets turn with it. The offsets are in the
-forearm's frame, with X across the arm and Y along it. See [`M851`](/docs/gcode/M851.html) and
-[`M218`](/docs/gcode/M218.html).
+The probe and any extra hotends are mounted on the forearm, so their real offsets turn with it, but Marlin
+applies [`M851`](/docs/gcode/M851.html) and [`M218`](/docs/gcode/M218.html) offsets as fixed X and Y distances.
+A probe with an X/Y offset of 0,0 doesn't have this problem. The default `G29` area on a SCARA usually
+doesn't fit the bed, so give `G29` its `L`, `R`, `F`, and `B` limits. See
+[SCARA settings](/docs/settings/scara.html#tool-and-probe-offsets).
 
 ## Calibration
 
@@ -93,7 +90,7 @@ are made with [`M665`](/docs/gcode/M665-scara.html), and saved with [`M500`](/do
 
 TPARA is the same idea with a third joint. Enable `AXEL_TPARA` instead of `SCARA`. Its three joints are the
 base rotation, the shoulder, and the elbow, and the same rules apply: motor limits are per joint, and
-`CLASSIC_JERK` is required. Its settings are on the [TPARA settings page](/docs/settings/tpara.html).
+`CLASSIC_JERK` is required. A move to a point the two linkages can't span is refused. Its settings are on the [TPARA settings page](/docs/settings/tpara.html).
 
 ## See Also
 
