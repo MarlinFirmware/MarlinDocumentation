@@ -14,6 +14,7 @@ notes: |
   - `D` is new in Marlin 2.1.3.1 and is not in 2.1.3. It is for SCARA only: TPARA shares this command but has no elbow side.
   - The elbow side set with `D` is not saved to EEPROM. `G28` sets it from the sign of `SCARA_HOME_PSI` (it is left alone if that is 0).
   - `P`, `T`, and `Z` are not available with `NO_HOME_OFFSETS`.
+  - SCARA has no [`M206`](/docs/gcode/M206.html). Use `P`, `T` and `Z` here instead. Old `M206` commands used the letters the other way round (`T` for the shoulder, `P` for the elbow), so swap them when you convert old settings.
 
 codes: [ M665 ]
 
