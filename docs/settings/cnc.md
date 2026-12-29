@@ -399,7 +399,7 @@ settings:
     - The spacing carries from one pulsed move to the next, so a cut gets the same pulses however it is split into moves or arc segments.
     - A pulse ends on the first stepper interrupt after its duration, so its length is rounded up to the interrupt period.
 
-    Requires `SPINDLE_LASER_USE_PWM`. Not available with `LASER_POWER_TRAP`, on kinematic machines, or with `ARC_P_CIRCLES` (both use `P` on `G2` / `G3`).
+    Requires `SPINDLE_LASER_USE_PWM`. Not available with `LASER_POWER_TRAP`, on kinematic machines, with `ARC_P_CIRCLES` (both use `P` on `G2` / `G3`), with an axis named `B`, or with `DIRECT_MIXING_IN_G1` (both use `B` on `G1`). On `G5`, `P` is a control point offset, not pulses per mm.
   comment: Pulsed cutting. With 'B1' the laser fires 'P' pulses per mm, each lasting 'L' microseconds. 'B0' returns to continuous firing. Give P, L, and B with G1 / G2 / G3 or with M649.
 - name: I2C_AMMETER
   file: Configuration_adv.h

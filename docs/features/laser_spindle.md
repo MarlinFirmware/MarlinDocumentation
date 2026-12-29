@@ -215,11 +215,11 @@ exporters run unchanged. Neither is in the 2.1.3 release.
   the full feedrate.
 - [`LASER_PULSED`](/docs/settings/cnc.html#LASER_PULSED) fires a cut as pulses spaced along the move instead of a
   continuous beam. `B1` turns it on, `P` sets the pulses per mm and `L` the pulse length in microseconds, given on
-  `G1`, `G2`/`G3` or `G5` in inline mode.
+  `G1`, `G2`/`G3` or `G5` in inline mode (on `G5`, `P` is a control point offset instead).
 
 [`M649`](/docs/gcode/M649.html) sets the power, feedrate, raster pixel size and pulse options for both. Both options
 need `SPINDLE_LASER_USE_PWM`, can't be combined with `LASER_POWER_TRAP` and aren't available on kinematic machines.
-`LASER_PULSED` also can't be combined with `ARC_P_CIRCLES`. Exporters for those forks usually give power in percent,
+`LASER_PULSED` also can't be combined with `ARC_P_CIRCLES`, an axis named `B`, or `DIRECT_MIXING_IN_G1`. Exporters for those forks usually give power in percent,
 so also set `CUTTER_POWER_UNIT PERCENT`, and enable [`LASER_INLINE_ALWAYS`](/docs/settings/cnc.html#LASER_INLINE_ALWAYS)
 so that their `G1` moves fire without `M3 I`.
 
