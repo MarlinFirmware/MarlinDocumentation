@@ -340,9 +340,9 @@ settings:
   block_clause: '!SPINDLE_FEATURE'
   brief: Engrave raster images with `G7` lines of base64 pixel data, as the Buildlog / K40 laser forks of Marlin 1.0 did.
   long: |-
-    `G7 [$<dir>] L<length> D<base64>` queues one move over up to `LASER_RASTER_MAX_PIXELS` pixels, one byte each. `$1` / `$0` starts a new row in +X / -X and steps one pixel in Y. The laser power changes as the move reaches each pixel, so a row runs at the feedrate with no extra moves.
+    [`G7`](/docs/gcode/G007.html) `[$<dir>] L<length> D<base64>` queues one move over up to `LASER_RASTER_MAX_PIXELS` pixels, one byte each. `$1` / `$0` starts a new row in +X / -X and steps one pixel in Y. The laser power changes as the move reaches each pixel, so a row runs at the feedrate with no extra moves.
 
-    Pixel 0 is off. Pixels 1 to 255 scale from `LASER_RASTER_MIN_POWER` to the power set with `M649 S`. `M649` also sets the feedrate (`F`) and the pixel size (`R`).
+    Pixel 0 is off. Pixels 1 to 255 scale from `LASER_RASTER_MIN_POWER` to the power set with [`M649`](/docs/gcode/M649.html) `S`. `M649` also sets the feedrate (`F`) and the pixel size (`R`).
 
     Requires `SPINDLE_LASER_USE_PWM`. Not available with `LASER_POWER_TRAP` or on kinematic machines.
   comment: |-
@@ -394,7 +394,7 @@ settings:
   block_clause: '!SPINDLE_FEATURE'
   brief: Cut with laser pulses spaced along the move instead of a continuous beam.
   long: |-
-    With `B1` a powered move fires `P` pulses per mm, each lasting `L` microseconds. `B0` returns to continuous firing. Give `B`, `P` and `L` with `G1` / `G2` / `G3` or with `M649`.
+    With `B1` a powered move fires `P` pulses per mm, each lasting `L` microseconds. `B0` returns to continuous firing. Give `B`, `P` and `L` with [`G1`](/docs/gcode/G000-G001.html) / [`G2` / `G3`](/docs/gcode/G002-G003.html) / [`G5`](/docs/gcode/G005.html) in inline mode, or with [`M649`](/docs/gcode/M649.html).
 
     - The spacing carries from one pulsed move to the next, so a cut gets the same pulses however it is split into moves or arc segments.
     - A pulse ends on the first stepper interrupt after its duration, so its length is rounded up to the interrupt period.

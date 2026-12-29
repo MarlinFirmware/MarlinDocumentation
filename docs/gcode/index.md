@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (265 pages).
+Every G-code page, organized by category (267 pages).
 
 ### Motion
 
@@ -67,6 +67,7 @@ Commands that control movement of the printer axes.
 | [G4](/docs/gcode/G004.html) | Dwell | 1.0.0-beta |
 | [G5](/docs/gcode/G005.html) | Bézier Cubic Spline Move | 1.1.0 |
 | [G6](/docs/gcode/G006.html) | Direct Stepper Move | - |
+| [G7](/docs/gcode/G007.html) | Laser Raster Line | 2.1.3.1 |
 | [G10](/docs/gcode/G010.html) | Retract | 1.0.0-beta |
 | [G11](/docs/gcode/G011.html) | Recover | 1.0.0-beta |
 | [G60](/docs/gcode/G060.html) | Stored Positions | - |
@@ -348,6 +349,7 @@ Power, steppers, tools, macros, and other machine control.
 | [M412](/docs/gcode/M412.html) | Filament Runout | 2.0.0 |
 | [M413](/docs/gcode/M413.html) | Power-loss Recovery | 2.0.0 |
 | [M605](/docs/gcode/M605.html) | Multi Nozzle Mode | - |
+| [M649](/docs/gcode/M649.html) | Laser Raster and Pulse Options | 2.1.3.1 |
 | [M672](/docs/gcode/M672.html) | Duet Smart Effector sensitivity | 2.0.2 |
 | [M701](/docs/gcode/M701.html) | Load filament | - |
 | [M702](/docs/gcode/M702.html) | Unload filament | - |
