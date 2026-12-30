@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (267 pages).
+Every G-code page, organized by category (268 pages).
 
 ### Motion
 
@@ -303,6 +303,7 @@ Display, messages, sounds, and the LCD.
 | [M250](/docs/gcode/M250.html) | LCD Contrast | - |
 | [M255](/docs/gcode/M255.html) | LCD Sleep/Backlight Timeout | 2.0.9.4 |
 | [M256](/docs/gcode/M256.html) | LCD Brightness | 2.0.9.2 |
+| [M257](/docs/gcode/M257.html) | Switch Display Source | 2.1.3.1 |
 | [M300](/docs/gcode/M300.html) | Play Tone | - |
 | [M414](/docs/gcode/M414.html) | LCD language | 2.0.8 |
 
