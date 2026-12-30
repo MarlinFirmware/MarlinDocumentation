@@ -147,7 +147,7 @@ thermistor table actually goes that high.
 
 ### Optional checks
 
-Two further checks are off by default.
+Three further checks are off by default.
 
 A **redundant sensor** cross-checks a heater's main sensor. With
 [`TEMP_SENSOR_REDUNDANT`](/docs/settings/temperature_sensors.html#TEMP_SENSOR_REDUNDANT) set, you name a spare
@@ -163,6 +163,22 @@ so a frozen value means the sensor, the amplifier or the ADC has stopped updatin
 powered. The firmware halts with **TEMP MALFUNCTION**. Set
 [`THERMAL_PROTECTION_VARIANCE_MONITOR_PERIOD`](/docs/settings/temperature.html#THERMAL_PROTECTION_VARIANCE_MONITOR_PERIOD)
 to use one window for all heaters instead of each heater's own period.
+
+The **stuck heater monitor**,
+[`THERMAL_PROTECTION_STUCK_HEATER`](/docs/settings/temperature.html#THERMAL_PROTECTION_STUCK_HEATER)
+(experimental, new in 2.1.3.1), catches a heater MOSFET or heater wire that has failed "on". Without it, a heater
+that keeps heating with no target set is only caught by MAXTEMP, at the top of the range. While a protected hotend
+or the bed has no target, or its idle timeout has expired, the firmware tracks the lowest temperature it sees above
+[`STUCK_HOTEND_MIN_TEMP`](/docs/settings/temperature.html#STUCK_HOTEND_MIN_TEMP) (120 °C) or
+[`STUCK_BED_MIN_TEMP`](/docs/settings/temperature.html#STUCK_BED_MIN_TEMP) (50 °C). If the temperature stays at
+least [`STUCK_HOTEND_RISE`](/docs/settings/temperature.html#STUCK_HOTEND_RISE) (20 °C) or
+[`STUCK_BED_RISE`](/docs/settings/temperature.html#STUCK_BED_RISE) (10 °C) above that low point for
+[`STUCK_HEATER_PERIOD`](/docs/settings/temperature.html#STUCK_HEATER_PERIOD) (10 seconds), the firmware halts with
+**HEATER STUCK ON**. A heater that was just turned off only cools, so it never trips, and tracking starts over
+after PID or MPC autotuning. The chamber and cooler are not watched. The minimum temperatures keep a nozzle that is
+warmed by a hot bed from tripping it; raise them if you get false alarms. The option needs
+`THERMAL_PROTECTION_HOTENDS` or `THERMAL_PROTECTION_BED`. To also cut power to the heaters when it trips, use
+`PSU_CONTROL` or a `SUICIDE_PIN`.
 
 ## What a trip does
 
@@ -203,6 +219,7 @@ The table lists the common causes for each message, most likely first.
 | **Err: MAXTEMP** | Range check: the sensor reads above `HEATER_n_MAXTEMP` or `BED_MAXTEMP`, at any time. | Thermistor leads shorted together (a short reads very hot). Wrong sensor type selected, for example a thermistor table for a PT100 or thermocouple amplifier. A heater MOSFET stuck on, so the block really is overheating. A target set too close to the maximum, with overshoot. | **Switch the printer off first** if the block is actually hot with no target set; that is a stuck MOSFET and a real fire risk. Otherwise check the leads for a short and the `TEMP_SENSOR_n` setting against the sensor you have. |
 | **Err: REDUNDANT TEMP** | Redundant sensor: the two readings differ by more than `TEMP_SENSOR_REDUNDANT_MAX_DIFF`. | One of the two sensors loose or placed where it sees a different temperature. One sensor with the wrong table selected. A failing sensor. | Compare both readings with `M105` while cold and while heating; the odd one out is the problem. |
 | **TEMP MALFUNCTION** | Variance monitor: the reading did not change at all for a whole period. | Sensor, amplifier or ADC not updating (a thermocouple amplifier with a wiring fault, for example). Rarely, a heater so stable that the reading really did not move. | Check the sensor wiring and, for SPI amplifiers, the data lines. If the heater is genuinely that stable, raise the period. |
+| **HEATER STUCK ON** | Stuck heater monitor: with no target set, the reading stayed `STUCK_HOTEND_RISE` or `STUCK_BED_RISE` above the lowest temperature seen for `STUCK_HEATER_PERIOD`. | A heater MOSFET failed short, or the heater wire shorted to the supply, so the heater is powered while off. A nozzle heated by something else, such as parking it on a hot bed above `STUCK_HOTEND_MIN_TEMP`. | **Switch the printer off**; a stuck MOSFET is a real fire risk and the firmware can only cut power with `PSU_CONTROL` or a `SUICIDE_PIN`. Check the MOSFET and heater wiring. If something else really is warming the heater, raise the minimum temperature. |
 
 In every case, after fixing the cause, heat the printer with nothing else running and watch the temperature
 graph. A sound hotend climbs steadily, overshoots by a few degrees at most, and then sits within a degree or two

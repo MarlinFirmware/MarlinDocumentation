@@ -1011,11 +1011,11 @@ settings:
   since: 2.1.3.1
   requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER)
   long: |-
-    While a protected hotend or bed has no target, Marlin tracks the lowest temperature it sees above `STUCK_HOTEND_MIN_TEMP` / `STUCK_BED_MIN_TEMP`. If the temperature then stays `STUCK_HOTEND_RISE` / `STUCK_BED_RISE` above that low point for `STUCK_HEATER_PERIOD`, it halts with "Heater stuck on", like a thermal runaway.
+    While a protected hotend or bed has no target, Marlin tracks the lowest temperature it sees above `STUCK_HOTEND_MIN_TEMP` / `STUCK_BED_MIN_TEMP`. If the temperature then stays `STUCK_HOTEND_RISE` / `STUCK_BED_RISE` above that low point for `STUCK_HEATER_PERIOD`, it halts like a thermal runaway, with `Error:Heater stuck on, system stopped!` on serial and **HEATER STUCK ON** on the display. EXPERIMENTAL. See [Thermal Protection](/docs/features/thermal_protection.html#optional-checks).
 
     - Only hotends and the bed are watched, since a chamber or cooler can warm up with its own heater off.
     - Tracking restarts whenever the heater is given a target, so a heater turned off while hot just cools.
-    - PID and MPC autotune are not affected.
+    - Tracking also starts over after PID or MPC autotune (`M303` / `M306`), so a heater cooling down after tuning doesn't trip it.
   comment: |-
     Thermal Protection Stuck Heater Monitor - EXPERIMENTAL
 
