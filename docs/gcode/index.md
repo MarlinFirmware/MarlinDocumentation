@@ -148,7 +148,7 @@ Probing, bed leveling, and machine calibration.
 | [G42](/docs/gcode/G042.html) | Move to mesh coordinate | 1.1.2 |
 | [G76](/docs/gcode/G076.html) | Probe temperature calibration | - |
 | [G425](/docs/gcode/G425.html) | Backlash and Toolhead Offset Calibration | - |
-| [M48](/docs/gcode/M048.html) | Probe Repeatability Test | - |
+| [M48](/docs/gcode/M048.html) | Repeatability Test | - |
 | [M102](/docs/gcode/M102.html) | Configure Bed Distance Sensor | 2.1.1 |
 | [M192](/docs/gcode/M192.html) | Wait for Probe temperature | 2.0.6.2 |
 | [M210](/docs/gcode/M210.html) | Homing Feedrate | 2.1.3 |
