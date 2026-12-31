@@ -1290,6 +1290,14 @@ settings:
   disabled: true
   brief: EasyThreeD ET-4000+ with button input and status LED.
   comment: EasyThreeD ET-4000+ with button input and status LED
+- name: TFT_HDMI_SWITCH
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  brief: Switch the BIQU BX TFT70 between Marlin and its HDMI input.
+  long: Adds `Main Menu > HDMI Screen` and `M257`. Requires an LTDC display with a MarlinUI menu and a board that defines `TFT_HDMI_ENABLE_PIN`, as the BIQU BX mainboard (SKR SE BX) does. See [HDMI input on the BIQU BX](/docs/features/displays.html#hdmi-input-on-the-biqu-bx).
+  comment: 'BIQU BX TFT70: Switch the screen between Marlin and the HDMI input. Switch with ''Main Menu &gt; HDMI Screen'', ''M257 S1'', or a double-click on the Status Screen (when not used for babystepping or moving Z). Return with a click of the knob or ''M257 S0''.'
 - name: DISABLE_REDUCED_ACCURACY_WARNING
   file: Configuration_adv.h
   type: switch

@@ -107,6 +107,26 @@ calibration screen in its menus and [`M995`](/docs/gcode/M995.html) starts it fr
 `TOUCH_CALIBRATION_X`/`Y` and `TOUCH_OFFSET_X`/`Y` yourself, or the build fails. `TFT_ROTATION` turns or mirrors
 the image when the preset's default orientation does not match how the panel is mounted.
 
+#### HDMI input on the BIQU BX
+
+The BIQU BX TFT70 has an HDMI board, so the screen can show a host interface such as OctoDash on a Raspberry Pi.
+Enable [`TFT_HDMI_SWITCH`](/docs/settings/lcd.html#TFT_HDMI_SWITCH) (since 2.1.3.1, off by default) in
+`Configuration_adv.h`. It works with the BIQU BX mainboard (SKR SE BX) and a MarlinUI menu.
+
+Switch to the HDMI input in any of these ways:
+
+- Select **Main Menu > HDMI Screen**.
+- Double-click on the Status Screen, when the double-click isn't used for babystepping or Move Z at that moment.
+- Send [`M257 S1`](/docs/gcode/M257.html).
+
+Click the knob or send `M257 S0` to return to Marlin. Marlin also returns by itself to show a pause or filament
+change prompt, or a halt error. While the HDMI input is shown, touches go to the HDMI host, and turning the knob
+does nothing in Marlin.
+
+{: .note }
+> The Raspberry Pi may not detect the 1024x600 panel while Marlin has the screen. If you get no picture, force the
+> resolution on the Pi, for example with `xrandr --output HDMI-1 --mode 1024x600`.
+
 ### Creality DWIN screens (Ender-3 V2 family)
 
 The 4.3" DWIN T5UIC1 panel that Creality ships on the Ender-3 V2, Ender-3 S1 and similar machines is a serial
