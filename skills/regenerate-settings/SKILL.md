@@ -50,6 +50,8 @@ fields (`brief`, `long`, `since`, `example`, `see`) and the markdown body of eac
    versions; `until` always comes from the tag scan. The "until" version of
    each name is the last upstream release tag whose config files still had it (tags are read from the `upstream`
    remote, so a stale local tag cannot leak in). Known versions are cached; only new names scan the tags.
+   A name that was gone before 1.1.0 has no `until` key at all: never write `until: null` (the generator omits it,
+   templates treat a missing `until` as "Before 1.1.0", and a name's presence in the file is what marks it cached).
    Rendered by `docs/appendix/obsolete_options.md`, the "Formerly" line in `_layouts/setting.html`, the
    `setting_links` fallback (an obsolete name in backticks links to the appendix with a strikethrough) and the
    search index. A strikethrough link on a feature or settings page means the prose uses a retired name: fix the prose.

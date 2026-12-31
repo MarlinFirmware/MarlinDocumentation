@@ -58,6 +58,19 @@ settings:
   disabled: true
   requires: EEPROM_SETTINGS
   comment: Init EEPROM on first boot after a new build.
+- name: EEPROM_AUTOSAVE_AFTER
+  file: Configuration.h
+  type: int
+  default: 5000
+  units: ms
+  disabled: true
+  requires: EEPROM_SETTINGS
+  brief: Save settings automatically a set time after they are changed on a supporting display.
+  long: |-
+    When a supporting display changes a stored setting, Marlin saves all settings this many milliseconds later, so you don't need `M500`. Each new change restarts the wait, so a series of edits gives one save. The save waits until no print job is running and no moves are queued. Must be greater than 0.
+
+    Only the Creality CR-6 SE touch screen (`DGUS_LCD_UI CREALITY_TOUCH`) asks for autosaves. MarlinUI menus still need **Store Settings** or `M500`.
+  comment: (ms) Save settings this long after they're edited on a supporting LCD, once not printing.
 ---
 
 Options in the `eeprom` section of the Marlin configuration files.

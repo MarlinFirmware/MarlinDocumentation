@@ -320,6 +320,11 @@ settings:
     MaKr3d Makr-Panel with graphic controller and SD support.
 
     - <https://reprap.org/wiki/MaKrPanel>
+- name: PANCAKEBOT_PANEL
+  file: Configuration.h
+  type: switch
+  disabled: true
+  comment: PancakeBot Panel with a 128x32 ST7565 graphic display and 4 push buttons. Up / Down / Select / Back. Use with the PancakeBot board and PANCAKEBOT.
 - name: ELB_FULL_GRAPHIC_CONTROLLER
   file: Configuration.h
   type: switch
@@ -598,6 +603,13 @@ settings:
   disabled: true
   brief: K.3D SSD1309 OLED 2.42" 128×64 Full Graphics Controller.
   comment: K.3D SSD1309 OLED 2.42" 128×64 Full Graphics Controller
+- name: ZORTRAX_M200_OLED_PANEL
+  file: Configuration.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  brief: Zortrax M200 / M300 built-in 3.12" 256×64 grayscale OLED (SSD1322) with encoder.
+  comment: Zortrax M200 / M300 panel with SSD1322 OLED 3.12" 256×64 grayscale display and encoder
 - name: DGUS_LCD_UI
   file: Configuration.h
   type: enum
@@ -653,6 +665,17 @@ settings:
 
     - Download https://www.crealitycloud.com/downloads/firmware/sermoon-series/sermoon-d1
     - Copy the DWIN_SET folder from the firmware package to the SD card.
+
+    SERMOON_V1 (T5L)
+
+    - Download https://www.crealitycloud.com/downloads/firmware/sermoon-series/sermoon-v1
+    - Copy the DWIN_SET folder from the firmware package to the SD card.
+
+    CREALITY_TOUCH
+
+    - Creality CR-6 SE touch screen. Requires CR-6 Community touch screen firmware v61 or newer.
+    - Download https://github.com/CR6Community/CR-6-touchscreen/releases
+    - Copy the DWIN_SET folder from the release to the SD card.
 
     Flash display with DGUS Displays for Marlin:
 
@@ -735,6 +758,26 @@ settings:
   disabled: true
   brief: Sovol SV-06 Resistive Touch Screen.
   comment: Sovol SV-06 Resistive Touch Screen
+- name: CREALITY_RTS
+  file: Configuration.h
+  type: switch
+  disabled: true
+  comment: |-
+    Creality Resistive Touch Screen
+
+    As found in the Creality Ender-5 S1
+- name: CREALITY_WIFI
+  file: Configuration.h
+  type: switch
+  disabled: true
+  requires: CREALITY_RTS
+  comment: Creality WiFi module
+- name: MENU_RESET_WIFI
+  file: Configuration.h
+  type: switch
+  disabled: true
+  requires: CREALITY_RTS
+  comment: The controller has a menu to reset WiFi with RESET_WIFI_PIN
 - name: NEXTION_TFT
   file: Configuration.h
   type: switch
@@ -749,6 +792,16 @@ settings:
     Elegoo Neptune 3 Pro / Plus / Max TJC Touch Screen
 
     Requires a 6x6 (Pro), 7x7 (Plus), or 7x9 (Max) bilinear leveling grid.
+- name: PANELDUE
+  file: Configuration.h
+  type: switch
+  disabled: true
+  comment: |-
+    PanelDue touch controller by Duet3D (PanelDueFirmware 3.2 or newer)
+
+    - <https://docs.duet3d.com/User_manual/Connecting_hardware/Display_PanelDue>
+
+    Connect the PanelDue to a free UART and define LCD_SERIAL_PORT with its index. The PanelDue baud rate must be set to 57600, or define `LCD_BAUDRATE` to match.
 - name: EXTENSIBLE_UI
   file: Configuration.h
   type: switch
@@ -1009,10 +1062,7 @@ settings:
     TFT Theme for Color UI. Choose one of the following or add a new one to 'Marlin/src/lcd/tft/themes' directory
 
     BLUE_MARLIN  - Default theme with 'midnight blue' background BLACK_MARLIN - Theme with 'black' background ANET_BLACK   - Theme used for Anet ET4/5
-  options:
-  - value: BLUE_MARLIN
-  - value: BLACK_MARLIN
-  - value: ANET_BLACK
+  options: tft_theme
 - name: TFT_SHARED_IO
   file: Configuration.h
   type: switch
@@ -1020,19 +1070,38 @@ settings:
   requires: TFT_COLOR_UI
   brief: I/O is shared between TFT display and other devices. Disable async data transfer.
   comment: I/O is shared between TFT display and other devices. Disable async data transfer.
+  options: tft_theme
 - name: COMPACT_MARLIN_BOOT_LOGO
   file: Configuration.h
   type: switch
   requires: TFT_COLOR_UI
   brief: Use compressed data to save Flash space.
   comment: Use compressed data to save Flash space
-- name: MKS_WIFI_MODULE
+  options: tft_theme
+- name: NOVIN3DP_GALAXY_UI
   file: Configuration.h
   type: switch
   disabled: true
-  requires: TFT_LVGL_UI
-  brief: Use the onboard MKS WiFi module.
-  comment: MKS WiFi module
+  requires: TFT_COLOR_UI
+  comment: 'Galaxy UI (by NOVIN3DP) for 480x320 touch screens (e.g., MKS TS35) Replaces the Color UI screens with a dark-blue touch UI: home tiles, print status with QOI G-code thumbnails, USB/SD storage selector and file grid, round XY jog pad, heater/fan sliders. Marlin list menus are drawn in the same style. Slicer: export G-code thumbnails as 48x48/QOI and 150x150/QOI.'
+- name: GALAXY_TOUCH_BEEP
+  file: Configuration.h
+  type: switch
+  disabled: true
+  requires: TFT_COLOR_UI && NOVIN3DP_GALAXY_UI
+  comment: Short beep on every touch
+- name: GALAXY_HOME_ICONS_FLAT
+  file: Configuration.h
+  type: switch
+  disabled: true
+  requires: TFT_COLOR_UI && NOVIN3DP_GALAXY_UI
+  comment: 'Home screen icons: flat instead of 3D'
+- name: GALAXY_FAST_SPI
+  file: Configuration.h
+  type: switch
+  disabled: true
+  requires: TFT_COLOR_UI && NOVIN3DP_GALAXY_UI
+  comment: 'Double the TFT SPI clock (STM32F4 on SPI1: 21 to 42MHz) to halve redraw time. Exceeds most panel specs. Disable if the screen shows noise or glitches.'
 - name: TFT_ROTATION
   file: Configuration.h
   type: enum
@@ -1221,6 +1290,14 @@ settings:
   disabled: true
   brief: EasyThreeD ET-4000+ with button input and status LED.
   comment: EasyThreeD ET-4000+ with button input and status LED
+- name: TFT_HDMI_SWITCH
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  brief: Switch the BIQU BX TFT70 between Marlin and its HDMI input.
+  long: Adds `Main Menu > HDMI Screen` and `M257`. Requires an LTDC display with a MarlinUI menu and a board that defines `TFT_HDMI_ENABLE_PIN`, as the BIQU BX mainboard (SKR SE BX) does. See [HDMI input on the BIQU BX](/docs/features/displays.html#hdmi-input-on-the-biqu-bx).
+  comment: 'BIQU BX TFT70: Switch the screen between Marlin and the HDMI input. Switch with ''Main Menu &gt; HDMI Screen'', ''M257 S1'', or a double-click on the Status Screen (when not used for babystepping or moving Z). Return with a click of the knob or ''M257 S0''.'
 - name: DISABLE_REDUCED_ACCURACY_WARNING
   file: Configuration_adv.h
   type: switch
@@ -2092,7 +2169,7 @@ settings:
   disabled: true
   requires: HAS_MEDIA
   long: This allows hosts to request long names for files and folders with [`M33`](/docs/gcode/M033.html)
-  comment: Get the long filename of a file/folder with 'M33 &lt;dosname&gt;' and list long filenames with 'M20 L'
+  comment: Long filenames are limited to 26 characters (or 65 with `LONG_FILENAME_HOST_SUPPORT`, `LONG_FILENAME_WRITE_SUPPORT`, `SCROLL_LONG_FILENAMES`, or a DWIN or color TFT display).
 - name: LONG_FILENAME_WRITE_SUPPORT
   file: Configuration_adv.h
   type: switch
@@ -2243,6 +2320,15 @@ settings:
   disabled: true
   requires: HAS_MEDIA
   comment: Enable this option if you have more than ~3K of unused flash space. Marlin will embed all settings in the firmware binary as compressed data. Use 'M503 C' to write the settings out to the SD Card as 'mc.zip'. See docs/ConfigEmbedding.md for details on how to use 'mc-apply.py'.
+- name: EXPORT_ACTIVE_SETTINGS
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: HAS_MEDIA && HAS_MARLINUI_MENU && DISABLED(DISABLE_M503, SDCARD_READONLY)
+  brief: Add "Export Settings" to the Advanced Settings menu, to write the current settings to the SD card.
+  long: The file `M503.G` in the root of the SD card holds the [`M503`](/docs/gcode/M503.html) report. Print it to load the settings again, for example after a firmware update resets the EEPROM. Requires `M503` (no `DISABLE_M503`) and a writable SD card (no `SDCARD_READONLY`).
+  comment: Write settings to the SD card root as M503.g. Replay to restore settings.
 - name: BINARY_FILE_TRANSFER
   file: Configuration_adv.h
   type: switch
@@ -2950,6 +3036,27 @@ settings:
   disabled: true
   requires: TFT_SCALED_DOGLCD
   comment: 00010 100010 11111 Cyan
+- name: GCODE_PREVIEW_JPEG
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  requires: ALL(TFT_COLOR_UI, HAS_MEDIA)
+  comment: |-
+    G-code Preview for TFT Color UI
+
+    Show the thumbnail your slicer embeds in the G-code before printing a file. Set your slicer to write JPG or QOI thumbnails, or MKS TFT preview images.
+- name: GCODE_PREVIEW_QOI
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  requires: ALL(TFT_COLOR_UI, HAS_MEDIA)
+  comment: Enable QOI thumbnail decoding
+- name: GCODE_PREVIEW_MKS
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  requires: ALL(TFT_COLOR_UI, HAS_MEDIA)
+  comment: Enable MKS TFT preview images (";simage:" / ";;gimage:")
 - name: DISPLAY_SLEEP_MINUTES
   file: Configuration_adv.h
   type: int
@@ -2998,10 +3105,16 @@ lists:
   - value: E3S1PRO
   - value: CR10SPROV2
   - value: SERMOON_D1
+  - value: SERMOON_V1
+  - value: CREALITY_TOUCH
   tft_font:
   - value: NOTOSANS
   - value: UNIFONT
   - value: HELVETICA
+  tft_theme:
+  - value: BLUE_MARLIN
+  - value: BLACK_MARLIN
+  - value: ANET_BLACK
   default_volume:
   - value: SD_ONBOARD
   - value: USB_FLASH_DRIVE

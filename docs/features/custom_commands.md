@@ -335,3 +335,9 @@ by the host, which sends its own cancel G-code.
 > runtime, such as the runout script with `%c` filled in. Both are drained one line per pass of the command loop,
 > before the ring buffer of serial and media commands. Inline scripts go through `process_subcommands_now()`, which
 > parses and runs each line directly and then restores the parser state of the command that called it.
+
+## Videos and guides
+
+{% include video.html id="JWUcnkjeNU8" title="Marlin Custom Menus - Make Tool Swapping Easier" by="Chris Riley (2021)" %}
+
+- [Add Buttons To Your 3D Printer - Marlin](https://www.youtube.com/watch?v=ch54cTqY3uA) — Chris Riley (2022)

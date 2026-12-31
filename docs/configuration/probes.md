@@ -48,7 +48,7 @@ In general, on deltabots the probe should be connected to the unused Z-Min endst
 
 - If the probe is connected to the Z-Min pin, enable `Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN`.
 - For Marlin 2.0.5.2 and earlier, if the probe is connected to any other pin, enable `Z_MIN_PROBE_ENDSTOP`.
-- The probe-specific pin is defined with `Z_MIN_PROBE_PIN`. Most boards have a default, but it can be overriden in the configuration.
+- The probe-specific pin is defined with `Z_MIN_PROBE_PIN`. Most boards have a default, but it can be overridden in the configuration.
 
 ### 2. Probe Type
 
@@ -71,7 +71,7 @@ Select this option for a switch mounted on a solenoid.
 
 #### BLTOUCH
 ![BLTouch](/assets/images/config/BLTouch.png){: .floater.framed}
-The BLTouch by ANTCLABS is a compact probe specifically designed for use on inexpensive 3D printers. It uses a Hall effect sensor to detect the movement of a metal pin that can be magnetically extended and retracted. The BLTouch connects to the servo pins which function to send commands to the probe.
+The BLTouch by ANTCLABS is a compact probe specifically designed for use on inexpensive 3D printers. It uses a Hall effect sensor to detect the movement of a metal pin that can be magnetically extended and retracted. The BLTouch connects to the servo pins which function to send commands to the probe. For the deploy and stow sequence, voltage modes and troubleshooting, see the [BLTouch Probe](/docs/features/bltouch.html) feature article.
 
 #### Z_PROBE_SLED
 ![Z-Probe Sled](/assets/images/config/zprobe_sled.png){: .floater.framed}

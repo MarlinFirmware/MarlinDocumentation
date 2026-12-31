@@ -21,7 +21,7 @@ Use [Marlin converter tool](/tools/u8glib/converter.html) to generate custom boo
 #define CUSTOM_BOOTSCREEN_ANIMATED_FRAME_TIME // Each frame also has a duration
 #define CUSTOM_BOOTSCREEN_FRAME_TIME 500      // (ms) Same time for all frames
 ```
-- `CUSTOM_BOOTSCREEN_ANIMATED_FRAME_TIME` - [See example for details](https://github.com/MarlinFirmware/Configurations/blob/import-2.1.x/config/examples/AnimationExample/_Bootscreen.h)
+- `CUSTOM_BOOTSCREEN_ANIMATED_FRAME_TIME` - [See example for details](//github.com/MarlinFirmware/Configurations/blob/import-2.1.x/config/examples/AnimationExample/_Bootscreen.h)
 - `CUSTOM_BOOTSCREEN_FRAME_TIME` - Value specifies constant time between frames in ms.
 
 ## Bootscreen Options
@@ -31,7 +31,7 @@ Use [Marlin converter tool](/tools/u8glib/converter.html) to generate custom boo
 #define CUSTOM_BOOTSCREEN_Y 5
 ```
 - `CUSTOM_BOOTSCREEN_TIMEOUT` - Value specifies the time the boot screen is displayed in ms. Default is 2500 if not specified.
-- `CUSTOM_BOOTSCREEN_[X|Y]` - Absolute pixel or character offet. If omitted is set to centre the image.
+- `CUSTOM_BOOTSCREEN_[X|Y]` - Absolute pixel or character offset. If omitted is set to centre the image.
 
 ## Bitmap Options
 ```cpp
@@ -181,3 +181,9 @@ Use [Marlin converter tool](/tools/u8glib/converter.html) to generate custom sta
 - `STATUS_HEATERS_X` - Position of first hotend icon
 - `STATUS_LOGO_WIDTH` - Width of status logo in bits
 - `STATUS_LOGO_[X|Y]` - Start X|Y position of status logo
+
+## Videos and guides
+
+{% include video.html id="YcDO8Bawy1Y" title="Animated Boot Screen - Marlin Firmware - How To" by="Chris Riley (2021)" %}
+
+- [Custom Bootscreen On Your 3D Printer - Marlin](https://www.youtube.com/watch?v=WMxXvIHYupU) — Chris Riley (2018)

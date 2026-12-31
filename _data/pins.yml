@@ -1,0 +1,437 @@
+# Pin families for docs/appendix/pins.md. Human-owned prose; _tools/check_pins.py checks it against the firmware.
+#
+# groups[].pins[]:
+#   names  - pin names. {a,b,c} expands to alternatives; "E0..E7" and "0..3" expand to a range.
+#   what   - what the pin is for, one sentence.
+#   auto   - how pins_postprocess.h (or the pin's own header) assigns it when the board does not.
+#   needs  - the feature or option that requires it, and what happens without it (from SanityCheck.h).
+#   see    - a page that explains the feature: [label, url]
+#   config - true if Configuration.h / Configuration_adv.h lists the pin as an option you can set.
+#
+# ignore: names that exist in the firmware pin lists but are never read by the firmware proper (board-file
+# helper names, debug-only entries, legacy aliases) so they do not belong in the reference.
+
+groups:
+
+- id: steppers
+  title: Stepper drivers
+  intro: |
+    Every axis and every extruder has a set of driver pins. The board's pins file assigns the first few; pins for
+    extra steppers (a second Z, a fourth extruder) are usually taken from unused extruder driver sockets. See
+    [auto-assigned pins](#auto-assigned-pins).
+  pins:
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_STEP_PIN"
+    what: Step pulses to the driver. One pulse is one microstep.
+    auto: "The extruder pins are set to -1 when the board does not provide them. X2, Y2, Z2, Z3, Z4 and the extra axes take the next free extruder socket."
+    needs: "Each stepper that your configuration uses needs its STEP, DIR and ENABLE pins. The build stops with an error when X2, Y2, Z2, Z3, Z4 or an extruder lacks them."
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_DIR_PIN"
+    what: Direction signal to the driver.
+    auto: "Same rules as the matching STEP pin."
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_ENABLE_PIN"
+    what: Turns the driver on and off. Marlin disables idle steppers by releasing this pin.
+    auto: "Same rules as the matching STEP pin."
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_MS{1,2,3}_PIN"
+    what: Microstepping mode select pins on drivers such as the A4988 and DRV8825. Used with `M350` and `M351`.
+    auto: "Set to -1 for the main axes and extruders when the board has none; extra steppers copy the pins of the extruder socket they use."
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_CS_PIN"
+    what: Chip-select for a driver controlled over SPI (TMC2130, TMC2160, TMC5160, TMC5161 and others).
+    auto: "Removed for any axis whose driver is not an SPI driver; set to -1 on the main axes when missing."
+    needs: "An SPI driver on an axis requires that axis's CS pin."
+    see: [Trinamic Drivers, /docs/features/trinamic_drivers.html]
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_SERIAL_{TX,RX}_PIN"
+    what: Software serial lines to a TMC2208, TMC2209 or similar driver that is configured over UART.
+    auto: "If only TX is defined, RX uses the same pin. A pin set to -1 is removed."
+    needs: "A UART driver requires either a hardware serial port for that axis or both SERIAL pins."
+    see: [Trinamic Drivers, /docs/features/trinamic_drivers.html]
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_DIAG_PIN"
+    what: The driver's DIAG output, the signal for StallGuard sensorless homing.
+    auto: "When an axis uses sensorless homing, the matching STOP pin is assigned from the DIAG pin of the socket in use."
+    see: [Homing, /docs/features/homing.html]
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4,E0..E7}_STDBY_PIN"
+    what: Driver standby pin. Marlin sets it as an input with a pulldown at startup.
+  - names: "MOTOR_CURRENT_PWM_{X,Y,Z,I,J,K,U,V,W,XY,E,E0,E1}_PIN"
+    what: PWM output that sets the motor current on boards that use a filtered PWM signal instead of a digital potentiometer or UART.
+    auto: "Removed for axes that do not exist."
+  - names: "DIGIPOTSS_PIN"
+    what: Chip select for an SPI digital potentiometer chip that sets motor current.
+  - names: "DIGIPOTS_I2C_{SCL,SDA_X,SDA_Y,SDA_Z,SDA_E0,SDA_E1}"
+    what: I2C pins for MCP4018 and MCP4451 digital potentiometers.
+    needs: "DIGIPOT_MCP4018 and DIGIPOT_MCP4451 require the DIGIPOTS_I2C_SDA pins."
+  - names: "DAC{0,1}_SYNC_PIN"
+    what: Sync lines for the DAC that sets motor current on some boards.
+  - names: "DAC_DISABLE_PIN"
+    what: Held low at startup to enable the DAC that sets motor current.
+  - names: "STEPPER_RESET_PIN"
+    what: Holds all driver chips in reset. Marlin drives it low when drivers are disabled and releases it to enable them.
+  - names: "L6470_CHAIN_{SS,SCK,MOSI,MISO}_PIN"
+    what: Daisy-chain SPI pins for L6470 drivers.
+  - names: "{SR_CLK,SR_DATA,SR_STROBE,SHIFT_CLK,SHIFT_EN,SHIFT_LD,SHIFT_OUT}_PIN"
+    what: Shift-register lines. On some boards a shift register drives the stepper drivers' enable signals or the LCD.
+  - names: "TMC_SPI_{MISO,MOSI,SCK}"
+    what: Software SPI lines shared by all SPI-controlled TMC drivers. Used only with TMC_USE_SW_SPI. The board file provides defaults.
+    config: true
+  - names: "{CLOSED_LOOP_ENABLE,CLOSED_LOOP_MOVE_COMPLETE}_PIN"
+    what: Handshake lines with an external closed-loop stepper controller. Marlin waits while enable is high and move-complete is low.
+    needs: "Both pins must exist for the closed-loop feature."
+
+- id: endstops
+  title: Endstops
+  intro: |
+    Endstop pins give Marlin the position of each end of an axis. See [Endstops](/docs/appendix/endstops.html) and
+    [Homing](/docs/features/homing.html).
+  pins:
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4}_{MIN,MAX}_PIN"
+    what: The endstop at the minimum or maximum end of an axis.
+    auto: "If the board only provides a single STOP pin for an axis, Marlin assigns it to MIN or MAX depending on the homing direction."
+    needs: "An axis that homes needs a MIN or MAX pin on the homing side, a STOP pin, or sensorless homing. DUAL_X_CARRIAGE needs both X_MIN_PIN and X_MAX_PIN."
+    see: [Homing, /docs/features/homing.html]
+  - names: "{X,Y,Z,I,J,K,U,V,W,X2,Y2,Z2,Z3,Z4}_STOP_PIN"
+    what: A single endstop connector for an axis, used for whichever end the axis homes to. Boards with only three endstop sockets use these.
+    auto: "Derived from MIN or MAX according to the homing direction, and the reverse."
+  - names: "Z_MIN_PROBE_PIN"
+    what: The probe signal for a Z probe that has its own connector.
+    config: true
+    needs: "A probe needs this pin unless Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN is enabled, in which case it needs Z_MIN_PIN."
+    see: [Auto Bed Leveling, /docs/features/auto_bed_leveling.html]
+  - names: "Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN"
+    what: "An option rather than a pin. Enable it to share the Z-min endstop connector with the probe."
+    config: true
+  - names: "PROBE_ENABLE_PIN"
+    what: Output that powers or enables a probe such as the BIQU MicroProbe.
+    config: true
+    needs: "BIQU MicroProbe requires this pin."
+  - names: "PROBE_ACTIVATION_SWITCH_PIN"
+    what: Input from a switch that must be active before the probe may be used.
+    config: true
+    needs: "PROBE_ACTIVATION_SWITCH requires this pin."
+  - names: "PROBE_TARE_PIN"
+    what: Output used to tare a load-cell style probe before each use.
+    config: true
+  - names: "MAGLEV_TRIGGER_PIN"
+    what: Digital output that triggers the MagLev probe to deploy and stow.
+    config: true
+    needs: "MAGLEV4 requires this pin."
+  - names: "SMART_EFFECTOR_MOD_PIN"
+    what: Output to the Smart Effector's MOD pin. Marlin puts it in normal mode at startup.
+    config: true
+  - names: "CALIBRATION_PIN"
+    what: Input that the calibration routine reads. The default comes from the board; Configuration_adv.h can override it.
+  - names: "SOL{0..7}_PIN"
+    what: Solenoid output. SOL0 and SOL1 drive parking-extruder and magnetic toolhead solenoids; SOL1 also operates a solenoid probe.
+    needs: "PARKING_EXTRUDER requires SOL0_PIN and SOL1_PIN. ELECTROMAGNETIC_SWITCHING_TOOLHEAD requires SOL0_PIN. SOLENOID_PROBE requires SOL1_PIN."
+    see: [Multi-Extruder, /docs/features/multi_extruder.html]
+  - names: "SERVO{0..5}_PIN"
+    what: Servo signal. Used by Z probes such as BLTouch, by switching nozzles and extruders, and by chamber vent servos.
+    needs: "A servo probe, BLTouch, SWITCHING_NOZZLE, SWITCHING_EXTRUDER, or a heated chamber vent servo requires the SERVO pin for the index they use."
+    see: [BLTouch, /docs/features/bltouch.html]
+  - names: "TOOL_SENSOR{1..8}_PIN"
+    what: Inputs that report which tool is mounted on a tool-changer with sensors.
+
+- id: heaters
+  title: Heaters and temperature sensors
+  intro: |
+    Heater pins switch a heater on and off (or modulate it); temperature pins read a thermistor or amplifier. Boards
+    that expose fewer heaters than your configuration asks for stop the build.
+  pins:
+  - names: "HEATER_{0..7}_PIN"
+    what: Output that switches a hotend heater.
+    needs: "Each enabled hotend requires its HEATER pin."
+  - names: "HEATER_BED_PIN"
+    what: Output that switches the heated bed.
+    needs: "A heated bed requires this pin."
+  - names: "HEATER_CHAMBER_PIN"
+    what: Output that switches the chamber heater.
+    config: true
+    needs: "A heated chamber requires this pin."
+  - names: "COOLER_PIN"
+    what: Output that switches a laser cooler or other cooling element.
+    config: true
+  - names: "PELTIER_DIR_PIN"
+    what: Relay output that sets the direction of a Peltier cooler.
+    config: true
+  - names: "TEMP_{0..7}_PIN"
+    what: Analog input for a hotend thermistor or RTD amplifier.
+    needs: "Each enabled hotend requires a TEMP pin, or a CS pin if it uses a MAX thermocouple."
+  - names: "TEMP_{BED,CHAMBER,COOLER,PROBE,BOARD,SOC}_PIN"
+    what: Analog input for the bed, chamber, cooler, probe, board or SoC temperature sensor.
+    auto: "TEMP_SOC_PIN is taken from the platform when it provides an internal temperature channel."
+    config: true
+    needs: "Each of these sensors requires its own TEMP pin. A redundant sensor targeting one of them requires that pin."
+  - names: "TEMP_{0..3}_{CS,MISO,MOSI,SCK}_PIN"
+    what: SPI pins for a MAX6675, MAX31855 or MAX31865 thermocouple amplifier. The CS pin selects the chip.
+    needs: "A MAX thermocouple on hotend n requires TEMP_n_CS_PIN."
+  - names: "TEMP_{0,1}_TR_ENABLE_PIN"
+    what: Enable for the thermocouple amplifier.
+  - names: "{POWER_MONITOR_CURRENT,POWER_MONITOR_VOLTAGE}_PIN"
+    what: Analog inputs for the power monitor's current and voltage sensors.
+    needs: "POWER_MONITOR_CURRENT and POWER_MONITOR_VOLTAGE each require their own pin, and the two must differ."
+  - names: "{FILWIDTH,FILWIDTH2}_PIN"
+    what: Analog input from a filament width sensor.
+    needs: "FILAMENT_WIDTH_SENSOR requires FILWIDTH_PIN."
+
+- id: fans
+  title: Fans
+  pins:
+  - names: "FAN{0..11}_PIN"
+    what: Part-cooling fan outputs. A board names the sockets, and Marlin assigns them to fans by index.
+    auto: "Set to -1 when the board has no such fan."
+    config: true
+    see: [Fans, /docs/features/fans.html]
+  - names: "PART_COOLING_FAN{0..11}_PIN"
+    what: Which physical pin Marlin uses for part-cooling fan n. By default fan n uses FANn_PIN.
+    auto: "Defaults to FANn_PIN."
+    config: true
+  - names: "E{0..7}_AUTO_FAN_PIN"
+    what: Output for the fan that cools hotend n when it gets hot.
+    config: true
+    needs: "An auto fan pin may not equal a part-cooling fan pin or the controller fan pin."
+  - names: "{CHAMBER,COOLER}_AUTO_FAN_PIN"
+    what: Output for the chamber or cooler fan that turns on with its heater or cooler.
+    config: true
+  - names: "CONTROLLER_FAN{,2..9}_PIN"
+    what: Output for the controller (stepper-cooling) fan.
+    config: true
+    needs: "USE_CONTROLLER_FAN requires CONTROLLER_FAN_PIN."
+  - names: "E{0..7}_FAN_TACHO_PIN"
+    what: Tachometer input from a hotend fan.
+    config: true
+    needs: "AUTO_REPORT_FANS requires at least one fan with a tach pin."
+  - names: "FANMUX{0..2}_PIN"
+    what: Select lines for a fan multiplexer so several fans can share FAN0_PIN.
+    config: true
+    needs: "FAN0_PIN must be defined. FANMUX1 needs FANMUX0 and FANMUX2 needs both."
+
+- id: power
+  title: Power, safety and indicators
+  pins:
+  - names: "PS_ON_PIN"
+    what: Output that switches the ATX or other power supply.
+    auto: "Set by the board's pins file on most boards; can be set in Configuration.h."
+    config: true
+    needs: "PSU_CONTROL requires PS_ON_PIN."
+    see: [PSU Control, /docs/features/psu_control.html]
+  - names: "PS_ON1_PIN"
+    what: Second output for a redundant power-supply switch.
+    config: true
+    needs: "PSU_OFF_REDUNDANT requires PS_ON1_PIN."
+  - names: "PS_ON{,1}_EDM_PIN"
+    what: Feedback inputs for external power-relay monitoring. A mismatch with the commanded state raises a fault.
+    config: true
+  - names: "SUICIDE_PIN"
+    what: Output that Marlin sets to SUICIDE_PIN_STATE at startup, for boards whose power circuit is held on through this pin.
+  - names: "POWER_LOSS_PIN"
+    what: Input from a power-loss detector.
+    needs: "BACKUP_POWER_SUPPLY requires POWER_LOSS_PIN."
+    see: [Power-Loss Recovery, /docs/features/power_loss_recovery.html]
+  - names: "OUTAGECON_PIN"
+    what: Output that Marlin drives high when it sets up power-loss recovery.
+  - names: "SAFE_POWER_PIN"
+    what: Output for the stepper-driver safe-power protection. Marlin sets it low at startup and high when the drivers may be powered. Turn this off with DISABLE_DRIVER_SAFE_POWER_PROTECT.
+  - names: "FET_SAFETY_PIN"
+    what: Pulsed regularly by Marlin to keep the heater FET safety circuit alive.
+  - names: "KILL_PIN"
+    what: Input for the Kill button, which halts the machine. Marlin sets it up early to avoid an accidental kill.
+  - names: "FREEZE_PIN"
+    what: Input that freezes the machine while it is active.
+    config: true
+    needs: "FREEZE_FEATURE requires FREEZE_PIN and FREEZE_STATE."
+  - names: "HOME_PIN"
+    what: Input for a standalone Home button. It reads low when pressed and does nothing while a card print is in progress.
+  - names: "BEEPER_PIN"
+    what: Output to the buzzer.
+    needs: "ANYCUBIC_LCD_CHIRON, ANYCUBIC_LCD_KOBRA and STARTUP_TUNE require BEEPER_PIN."
+  - names: "STAT_LED_{RED,BLUE}_PIN"
+    what: Outputs for the red and blue status LEDs that show temperature state.
+    needs: "TEMP_STAT_LEDS requires at least one of them, preferably both."
+    see: [Lights, /docs/features/lights.html]
+  - names: "{LED,LED2,LED3,LED4}_PIN"
+    what: Board indicator LEDs. On the RP2040, `LED_PIN` is the heartbeat indicator.
+  - names: "PANCAKEBOT_{WORKING,SD_ERROR}_LED_PIN"
+    what: Indicator LEDs on the Pancakebot board.
+    needs: "PANCAKEBOT requires both."
+  - names: "EASYTHREED_LED_PIN"
+    what: Indicator LED on the Easythreed boards.
+
+- id: filament
+  title: Filament sensing and multi-material
+  pins:
+  - names: "FIL_RUNOUT{,1..8}_PIN"
+    what: Filament runout sensor input for each sensor. FIL_RUNOUT_PIN is the first and an alias of FIL_RUNOUT1_PIN.
+    auto: "FIL_RUNOUT1_PIN is defined as FIL_RUNOUT_PIN. Pins above NUM_RUNOUT_SENSORS are removed."
+    config: true
+    needs: "FILAMENT_RUNOUT_SENSOR requires FIL_RUNOUT_PIN, plus one pin per additional sensor up to NUM_RUNOUT_SENSORS."
+    see: [Runout Sensor, /docs/features/runout_sensor.html]
+  - names: "FIL_MOTION{1..8}_PIN"
+    what: Input from a filament motion (jam) sensor.
+    config: true
+  - names: "MMU_RST_PIN"
+    what: Output that resets an MMU2 or MMU3 unit.
+    see: [Multi-Material, /docs/features/multi_material.html]
+  - names: "E_MUX{0..2}_PIN"
+    what: Select outputs for the extruder multiplexer used with a mixing or multiplexed extruder setup.
+
+- id: lighting
+  title: Lighting
+  pins:
+  - names: "CASE_LIGHT_PIN"
+    what: Output for the case light.
+    config: true
+    needs: "CASE_LIGHT_ENABLE requires CASE_LIGHT_PIN, a NeoPixel, or an RGB LED to drive the light. It may not equal a part-cooling fan pin."
+    see: [Lights, /docs/features/lights.html]
+  - names: "RGB_LED_{R,G,B,W}_PIN"
+    what: PWM outputs for an RGB or RGBW LED strip.
+    config: true
+    needs: "RGB_LED requires R, G and B. RGBW_LED also requires W."
+  - names: "NEOPIXEL{,2}_PIN"
+    what: Data line for the first and second NeoPixel strip.
+    auto: "NEOPIXEL_PIN is taken from the LCD's NeoPixel pin or the board's NeoPixel pin, if the board provides one."
+    config: true
+    needs: "NEOPIXEL_LED requires NEOPIXEL_PIN. A second strip or serial chain requires NEOPIXEL2_PIN."
+  - names: "BOARD_NEOPIXEL_PIN"
+    what: A NeoPixel connector provided by the board.
+  - names: "LCD_BACKLIGHT_PIN"
+    what: Output that switches the LCD backlight.
+    needs: "LCD_BACKLIGHT_TIMEOUT_MINS requires a backlight pin, NeoPixel backlight, or an Ender-3 V2 DWIN display."
+
+- id: tools
+  title: Spindle, laser and camera
+  pins:
+  - names: "SPINDLE_LASER_ENA_PIN"
+    what: Enable output for a spindle or laser.
+    needs: "A spindle or laser requires an enable pin, PWM, or a servo to control power."
+    see: [Laser and Spindle, /docs/features/laser_spindle.html]
+  - names: "SPINDLE_LASER_PWM_PIN"
+    what: PWM output that sets spindle speed or laser power.
+    needs: "SPINDLE_LASER_USE_PWM requires this pin on a PWM-capable output that does not collide with other pins."
+  - names: "SPINDLE_DIR_PIN"
+    what: Direction output for a spindle.
+    needs: "SPINDLE_CHANGE_DIR requires this pin."
+  - names: "COOLANT_{FLOOD,MIST}_PIN"
+    what: Outputs that switch flood and mist coolant.
+    needs: "COOLANT_FLOOD and COOLANT_MIST require their own pin."
+  - names: "AIR_{ASSIST,EVACUATION}_PIN"
+    what: Outputs for laser air assist and fume extraction.
+    config: true
+  - names: "FLOWMETER_PIN"
+    what: Input from a laser coolant flow meter.
+    config: true
+    needs: "LASER_COOLANT_FLOW_METER requires this pin."
+  - names: "{CHDK,PHOTOGRAPH}_PIN"
+    what: Output that triggers a camera shutter.
+    needs: "Define only one of CHDK_PIN, PHOTOGRAPH_PIN or PHOTO_SWITCH_POSITION."
+
+- id: controllers
+  title: Displays and controllers
+  intro: |
+    LCD and controller pins come from the board's pins file together with the
+    [expansion headers](/docs/features/displays.html#wiring-exp1-and-exp2) the controller plugs into. They rarely
+    need changes unless you wire a display by hand.
+  pins:
+  - names: "BTN_{EN1,EN2,ENC,ENC_EN,BACK,CENTER,DOWN,HOME,LEFT,RIGHT,UP}"
+    what: Encoder and button inputs of the display controller.
+  - names: "BUTTON{1..25}_PIN"
+    what: Custom user buttons.
+  - names: "LCD_PINS_{D4,D5,D6,D7,EN,RS}"
+    what: Data and control lines of a character LCD.
+    auto: "LCD_PINS_D4 is -1 if undefined; D5 to D7 are -1 for HD44780 panels."
+  - names: "DOGLCD_{A0,CS,MOSI,SCK,SCL,SDA}{,_PIN}"
+    what: Lines for graphical LCDs and OLEDs.
+  - names: "LCD_{PWR,RESET,SDSS,HW_SPI_MISO,HW_SPI_MOSI,HW_SPI_SCK}_PIN"
+    what: Power, reset, SD-card select and hardware SPI lines of the LCD.
+  - names: "TFT{_A0,_BACKLIGHT,_CS,_DC,_MISO,_MOSI,_POWER,_RESET,_RS,_SCK}_PIN"
+    what: Pins of a color TFT display.
+  - names: "TFTGLCD_{CS,MISO,MOSI,SCK}"
+    what: SPI pins of a TFT GLCD panel.
+  - names: "FSMC_{CS,RS}_PIN"
+    what: Parallel-bus pins for TFT displays.
+  - names: "TOUCH_{CS,INT,MISO,MOSI,SCK}_PIN"
+    what: Pins of a TFT touch screen controller.
+  - names: "GT911_{INT,RST}_PIN"
+    what: Interrupt and reset for a GT911 touch controller.
+  - names: "GT911_SW_I2C_{SCL,SDA}_PIN"
+    what: Software I2C lines of a GT911 touch controller.
+  - names: "MAX7219_{CLK,DIN,LOAD}_PIN"
+    what: Pins for the MAX7219 LED matrix display.
+  - names: "{ADC_KEYPAD}_PIN"
+    what: Analog input for an ADC resistor-ladder keypad.
+  - names: "JOY_{X,Y,Z,EN}_PIN"
+    what: Analog joystick axes and enable.
+
+- id: storage
+  title: Storage and communication
+  pins:
+  - names: "SD_DETECT_PIN"
+    what: Input that detects whether a card is inserted.
+    auto: "Set to -1 when the board does not provide it."
+    see: [Media Printing, /docs/features/media_printing.html]
+  - names: "SD_{SS,MISO,MOSI,SCK}_PIN"
+    what: SPI lines of the SD card.
+  - names: "SDPOWER_PIN"
+    what: Output that powers the SD card.
+  - names: "ONBOARD_SD_CS_PIN"
+    what: Chip select for the board's onboard SD card on boards that have two.
+  - names: "SDIO_{CK,CMD,D0,D1,D2,D3}_PIN"
+    what: SDIO lines for an SD card on boards that use the SDIO peripheral.
+  - names: "SPI_FLASH_{CS,MISO,MOSI,SCK}_PIN"
+    what: SPI lines of an external SPI flash chip.
+  - names: "SPI_EEPROM{1,2}_CS_PIN"
+    what: Chip select for an SPI EEPROM.
+  - names: "{I2C_SCL,I2C_SDA,SCL,SDA}_PIN"
+    what: I2C bus lines.
+  - names: "I2C_BD_{SCL,SDA}_PIN"
+    what: I2C lines for a bed-distance sensor.
+  - names: "SERIAL{0,1}_{RX,TX}_PIN"
+    what: Serial port lines used by a host port or display.
+  - names: "RS485_{RX,TX}_ENABLE_PIN"
+    what: Direction control for an RS485 transceiver.
+  - names: "CAN_{RX,TX}_PIN"
+    what: CAN bus lines.
+    config: true
+    needs: "CAN_BUS requires both. Define them in Configuration.h if the board's pins file does not."
+  - names: "USB_{CS,INTR,CONNECT}_PIN"
+    what: USB host shield chip select and interrupt (for USB flash drive support), and USB connect control.
+    needs: "USB_FLASH_DRIVE_SUPPORT requires USB_CS_PIN and USB_INTR_PIN, unless the board uses its OTG USB host."
+  - names: "WIFI_{IO0,IO1,RESET}_PIN"
+    what: Control lines for the MKS WiFi module.
+    needs: "MKS_WIFI_MODULE requires WIFI_RESET_PIN and WIFI_IO1_PIN."
+  - names: "RESET_WIFI_PIN"
+    what: Input that resets the WiFi module settings.
+  - names: "ESP_WIFI_MODULE_{ENABLE,GPIO0,GPIO2,GPIO4,RESET,RXD,TXD}_PIN"
+    what: Control and serial lines for an ESP-based WiFi module.
+
+- id: other
+  title: Board-specific and miscellaneous
+  pins:
+  - names: "{MKS_TEST_PS_ON,MKS_TEST_POWER_LOSS}_PIN"
+    what: Test pins on MKS boards.
+  - names: "AUTO_LEVEL_TX_PIN"
+    what: Output used with the Anycubic Vyper display's auto-leveling.
+
+ignore:
+  # Listed in the firmware's pin report list, but never read by the firmware proper.
+  - E_STOP
+  - FAN_MUX0
+  - FAN_MUX1
+  - FAN_MUX2
+  - SLED
+  - MS1
+  - MS2
+  - CUTOFF_RESET
+  - CUTOFF_TEST
+  - EXP_VOLTAGE_LEVEL
+  - LED_GREEN
+  - LED_RED
+  - MAIN_VOLTAGE_MEASURE
+  - RX_ENABLE
+  - TX_ENABLE
+  - SPINDLE_ENABLE
+  - TLC_BLANK
+  - TLC_CLOCK
+  - TLC_DATA
+  - TLC_XLAT
+  - TOOL_PWM
+  - MOTOR_FAULT
+  - SAFETY_TRIGGERED
+  - SLEEP_WAKE
+  - ALARM
+  - DEBUG

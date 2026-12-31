@@ -56,6 +56,14 @@ The result is also not perfect. Resuming is a best effort based on what the firm
 - The card must stay in the printer. The recovery file is `/PLR` in the root of the card, and the saved state
   refers to the print file by its path on that card.
 
+## Required Pins
+
+Power-Loss Recovery itself needs no pin. These are optional:
+
+- [`POWER_LOSS_PIN`](/docs/appendix/pins.html#POWER_LOSS_PIN) is an input from a detector that signals that power has failed. It is required for `BACKUP_POWER_SUPPLY` (the build stops with "BACKUP_POWER_SUPPLY requires a POWER_LOSS_PIN.") and is how Marlin sees an outage coming. See [Outage detection with a pin](#outage-detection-with-a-pin).
+- [`OUTAGECON_PIN`](/docs/appendix/pins.html#OUTAGECON_PIN) is an output that Marlin drives high when it sets up recovery, for boards that have an outage-control circuit.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How the state is saved
 
 Marlin keeps one record, `job_recovery_info`, and writes it to `/PLR` on the card. The record holds:
@@ -287,3 +295,10 @@ saved record and `M413 O` for a simulated outage without cutting the power.
   also save the recovery state
 - [`M81`](/docs/gcode/M081.html): power off, which deletes the recovery file
 - [`M500`](/docs/gcode/M500.html): save the `M413` setting to EEPROM
+
+## Videos and guides
+
+{% include video.html id="piWOuzEPP8c" title="Power Off Resume - Marlin 1.1.9" by="Chris Riley (2018)" %}
+
+- [Power Loss Recovery - BTT UPS Module](https://www.youtube.com/watch?v=X4OrFAhbLss) — Chris Riley (2021)
+- [OctoPrint Power Loss Recovery](https://www.youtube.com/watch?v=fmRl0mqChpY) — Chris Riley (2023), for prints sent from OctoPrint

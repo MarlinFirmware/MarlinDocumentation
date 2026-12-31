@@ -106,3 +106,7 @@ These values were calibrated using a genuine MK52 and P.I.N.D.A V2 probe. The va
 |°C|60°C|65°C|70°C|75°C|80°C|85°C|90°C|95°C|100°C|105°C|110°C|
 |-|-|-|-|-|-|-|-|-|-|-|-|
 |µm|0|3|11|27|30|35|37|37|39|50|55|
+
+## Videos and guides
+
+{% include video.html id="AjB0ZucPf9s" title="Prusa Pinda 2 - Probe Thermistor Setup - Marlin" by="Chris Riley (2020)" %}

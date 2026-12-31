@@ -80,4 +80,4 @@ settings:
   comment: Unshifted slave address for second DIGIPOT
 ---
 
-Options in the `stepper motor current` section of the Marlin configuration files.
+Options in the `stepper motor current` section of the Marlin configuration files. See [Stepper Motor Current](/docs/features/stepper_motor_current.html) for how the four kinds work and what is saved.

@@ -53,4 +53,4 @@ settings:
   comment: Offset (in volts) applied to the calculated voltage
 ---
 
-Options in the `power` section of the Marlin configuration files.
+Options in the `power` section of the Marlin configuration files. See [Power Monitor](/docs/features/power_monitor.html) for wiring, scaling and calibration.

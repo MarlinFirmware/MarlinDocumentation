@@ -299,3 +299,9 @@ have to match.
 - **Toggling auto-retract or loading settings while retracted.** `M209`, the display's **Auto-Retract** item and
   `M501` clear the retracted flags but not the retraction offset itself, so the next `G11` is ignored. Do these
   between prints, or after a `G11`.
+
+## Videos and guides
+
+{% include video.html id="T4N59u4wm-Y" title="Firmware retraction: Why you should try it out" by="Teaching Tech" %}
+
+- [Retraction tuning](https://teachingtechyt.github.io/calibration.html#retraction) — Teaching Tech calibration guide

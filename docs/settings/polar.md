@@ -61,11 +61,13 @@ settings:
   units: mm
   requires: POLAR
   comment: Radius which is unreachable by the tool. Needed if the tool is not perfectly aligned to the center of the polar axis.
-- name: FEEDRATE_SCALING
+- name: POLAR_FEEDRATE_SCALING
   file: Configuration.h
   type: switch
+  since: 2.1.3.1
   requires: POLAR
-  comment: Convert XY feedrate from mm/s to degrees/s on the fly
+  long: Replaces `FEEDRATE_SCALING`, which also converted SCARA and TPARA feedrates. That conversion is gone and those machines no longer need an option.
+  comment: Speed up moves that turn the table near its center, where it has to turn far for a short distance
 ---
 
 Options in the `polar` section of the Marlin configuration files.

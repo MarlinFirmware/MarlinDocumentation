@@ -25,6 +25,8 @@ move the whole gantry instead. Marlin treats both the same way, because either w
 
 ![Diagram of a Cartesian printer showing one motor for each of X, Y, and Z](/assets/images/printers/diagram-cartesian.svg){: .framed }
 
+[![A simulated bed-slinger printing an orange vase on its heated bed](/assets/images/printers/sim-bedslinger.jpg){: .framed }](/assets/images/printers/sim-bedslinger.jpg "A bed-slinger, rendered in the Marlin Simulator. The bed carries the print back and forth in Y."){: .zoom .float-right }
+
 Because each motor maps directly to one axis, the settings for a Cartesian printer are easy to read.
 The number of motor steps per millimeter, the speed limit, and the acceleration limit are all set per
 axis, and they mean exactly what they say.
@@ -33,6 +35,8 @@ The one thing to keep in mind is mass. On a bed-slinger the Y motor carries the 
 so Y usually needs lower acceleration than X. A tall print on a fast-moving bed can also wobble.
 
 ## Setting Up Marlin
+
+[![A simulated cube-frame Cartesian printer with the print head on top and the bed below](/assets/images/printers/sim-cube-cartesian.jpg){: .framed }](/assets/images/printers/sim-cube-cartesian.jpg "A cube-frame Cartesian printer, rendered in the Marlin Simulator. The bed moves only in Z."){: .zoom .float-right }
 
 Start from the [example configuration](/docs/appendix/printers/) for your printer if one exists. If not,
 these are the settings to check first, roughly in order:
@@ -84,5 +88,5 @@ each Z motor separately.
 - [Printer directory](/docs/appendix/printers/): example configurations by manufacturer
 - [Motion settings](/docs/settings/motion.html) and [Geometry settings](/docs/settings/geometry.html)
 
-<small>Photo: John Abella, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Prusa_i3_3D_Printer_-_Reprap_-_Completed.jpg).</small>
+<small>Photo: John Abella, [CC BY 2.0](//creativecommons.org/licenses/by/2.0), via
+[Wikimedia Commons](//commons.wikimedia.org/wiki/File:Prusa_i3_3D_Printer_-_Reprap_-_Completed.jpg).</small>

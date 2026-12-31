@@ -413,3 +413,8 @@ nozzle for the current session; see [Z Offset and Babystepping](/docs/features/z
 - [`G26`](/docs/gcode/G026.html): Mesh validation pattern
 - [`M500`](/docs/gcode/M500.html), [`M501`](/docs/gcode/M501.html), [`M503`](/docs/gcode/M503.html): Save, load
   and list settings
+
+## Videos and guides
+
+{% include video.html id="vcxM7-VK44k" title="Manual Mesh Bed Levelling - Free warped bed solution" by="Teaching Tech" %}
+

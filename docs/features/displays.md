@@ -107,6 +107,26 @@ calibration screen in its menus and [`M995`](/docs/gcode/M995.html) starts it fr
 `TOUCH_CALIBRATION_X`/`Y` and `TOUCH_OFFSET_X`/`Y` yourself, or the build fails. `TFT_ROTATION` turns or mirrors
 the image when the preset's default orientation does not match how the panel is mounted.
 
+#### HDMI input on the BIQU BX
+
+The BIQU BX TFT70 has an HDMI board, so the screen can show a host interface such as OctoDash on a Raspberry Pi.
+Enable [`TFT_HDMI_SWITCH`](/docs/settings/lcd.html#TFT_HDMI_SWITCH) (since 2.1.3.1, off by default) in
+`Configuration_adv.h`. It works with the BIQU BX mainboard (SKR SE BX) and a MarlinUI menu.
+
+Switch to the HDMI input in any of these ways:
+
+- Select **Main Menu > HDMI Screen**.
+- Double-click on the Status Screen, when the double-click isn't used for babystepping or Move Z at that moment.
+- Send [`M257 S1`](/docs/gcode/M257.html).
+
+Click the knob or send `M257 S0` to return to Marlin. Marlin also returns by itself to show a pause or filament
+change prompt, or a halt error. While the HDMI input is shown, touches go to the HDMI host, and turning the knob
+does nothing in Marlin.
+
+{: .note }
+> The Raspberry Pi may not detect the 1024x600 panel while Marlin has the screen. If you get no picture, force the
+> resolution on the Pi, for example with `xrandr --output HDMI-1 --mode 1024x600`.
+
 ### Creality DWIN screens (Ender-3 V2 family)
 
 The 4.3" DWIN T5UIC1 panel that Creality ships on the Ender-3 V2, Ender-3 S1 and similar machines is a serial
@@ -122,14 +142,15 @@ enable exactly one:
 | `DWIN_CREALITY_LCD_JYERSUI` | Jyers UI by Jacob Myers, an alternative layout with its own leveling and tuning screens. |
 | `DWIN_MARLINUI_PORTRAIT` / `DWIN_MARLINUI_LANDSCAPE` | Standard MarlinUI menus, drawn on the DWIN panel. Behaves like a graphical LCD, including games and `LCD_LANGUAGE_2`. |
 
-All of them need the matching `DWIN_SET` installed on the screen itself; see the first-boot table below.
+All five use the same unified `DWIN_SET`; see [Ender-3 V2 DWIN Display](/docs/features/dwin_display.html) for
+where to get it and how to flash it.
 
 ### Serial "smart" displays (ExtUI)
 
 Some screens are complete computers: they boot on their own, hold their menus and pictures in their own flash,
 and talk to the main board over a plain serial link. In Marlin these go through the Extensible UI layer
 (`src/lcd/extui/`): the DGUS family (`DGUS_LCD_UI` with a variant such as `ORIGIN`, `RELOADED`, `FYSETC`,
-`MKS`, `IA_CREALITY`, `E3S1PRO`, `CR10SPROV2`, `SERMOON_D1`), Anycubic (`ANYCUBIC_LCD_I3MEGA`,
+`MKS`, `IA_CREALITY`, `E3S1PRO`, `CR10SPROV2`, `SERMOON_D1`, `SERMOON_V1`, `CREALITY_TOUCH`), Anycubic (`ANYCUBIC_LCD_I3MEGA`,
 `ANYCUBIC_LCD_CHIRON`, `ANYCUBIC_LCD_VYPER`, `ANYCUBIC_LCD_KOBRA`), `SOVOL_SV06_RTS`, `NEXTION_TFT`,
 `ELEGOO_NEPTUNE_3_TFT`, `MALYAN_LCD`, and the FTDI EVE touch panels (`TOUCH_UI_FTDI_EVE`). Vendors and
 developers can add their own with `EXTENSIBLE_UI` and the `example` implementation.
@@ -138,6 +159,35 @@ Two things follow from this design. The screen's own firmware must match what Ma
 in `Configuration.h` links the `DWIN_SET` or `SCREEN` folder to load on the panel's SD slot), and the menus and
 languages you see are decided by that screen firmware, not by `LCD_LANGUAGE`. Options that depend on MarlinUI
 menus (`PROBE_OFFSET_WIZARD`, `LCD_INFO_MENU`, `MMU_MENUS`, games) are not available.
+
+#### Creality CR-6 SE touch screen
+
+The stock CR-6 SE screen is enabled with `#define DGUS_LCD_UI CREALITY_TOUCH` (see
+[`DGUS_LCD_UI`](/docs/settings/lcd.html#DGUS_LCD_UI)). It needs the community screen firmware, not Creality's:
+
+- Load [CR-6 Community touch screen firmware](https://github.com/CR6Community/CR-6-touchscreen/releases) v61 or
+  newer by copying the release's `DWIN_SET` folder to the screen's SD card.
+- At boot Marlin asks the screen for its version. On a mismatch it shows **Please flash your TFT screen: version
+  mismatch - build N found but expected 61** (older screens: **Flash TFT please vN<>v61**), beeps, flashes the case
+  light, and prints the details on the serial console.
+- The screen uses the board's default serial LCD port. On the BigTreeTech SKR CR6 that is UART2 (the TFT header).
+  Set `LCD_SERIAL_PORT` only if yours is wired elsewhere.
+
+The examples in `config/examples/Creality/CR-6 SE/` (`CrealityV452` for the stock board, `BigTreeTech SKR CR6` for
+the SKR CR6 with the stock screen) turn on the features the screen uses:
+
+- [`EEPROM_AUTOSAVE_AFTER`](/docs/settings/eeprom.html#EEPROM_AUTOSAVE_AFTER): settings changed on the screen are
+  saved a few seconds later (see [Automatic saving](/docs/features/eeprom.html#automatic-saving)). Comment it out
+  to save only with `M500`.
+- `FWRETRACT` for the firmware retraction page. Automatic retraction stays off until you turn it on there or send
+  `M209 S1`.
+- `FILAMENT_LOAD_UNLOAD_GCODES`: **Load** and **Unload** run `M701`/`M702` (slow load, purge, unload tip shaping).
+  Without it they do a plain extrude or retract.
+- `SET_PROGRESS_MANUALLY`, so the print screen shows the remaining time your slicer sends with `M73`.
+
+Bed leveling preheats with `PREHEAT_BEFORE_LEVELING` (`LEVELING_NOZZLE_TEMP` / `LEVELING_BED_TEMP`). Mesh validation
+runs `G26` (needs `G26_MESH_VALIDATION`); **Cancel** only works while it is heating. The file list shows 5 files per
+page.
 
 A BigTreeTech TFT in its touch mode runs its own UI on the screen and sends G-code to Marlin over a serial
 port, so Marlin needs no display option for it; it only needs `LCD_SERIAL_PORT` set to the port the screen is
@@ -249,6 +299,19 @@ A few more wiring facts from the pins files:
 - Some panels set `FORCE_SOFT_SPI` because their data lines are not on a hardware SPI port. Soft SPI is slower
   and can disturb TMC UART drivers; `LCD_FORCE_SOFT_SPI` limits it to the panel when the SD card has its own bus.
 
+## Required Pins
+
+You normally set no pins for a display. The board's pins file wires the EXP1 and EXP2 headers to the pin names the display needs, and the `pins_lcd.h` file in the firmware assigns them for the display type you enable. If you wire a panel by hand, or your board has no header for it, these are the names that matter:
+
+- [`BTN_EN1`](/docs/appendix/pins.html#BTN_EN1), [`BTN_EN2`](/docs/appendix/pins.html#BTN_EN2) and [`BTN_ENC`](/docs/appendix/pins.html#BTN_ENC) are the encoder's two phases and its button. Marlin sets up the encoder pins with pull-ups at startup.
+- [`LCD_PINS_RS`](/docs/appendix/pins.html#LCD_PINS_RS), [`LCD_PINS_EN`](/docs/appendix/pins.html#LCD_PINS_EN) and [`LCD_PINS_D4`](/docs/appendix/pins.html#LCD_PINS_D4) to [`LCD_PINS_D7`](/docs/appendix/pins.html#LCD_PINS_D7) are the data and control lines of a character LCD.
+- [`DOGLCD_CS`](/docs/appendix/pins.html#DOGLCD_CS), [`DOGLCD_A0`](/docs/appendix/pins.html#DOGLCD_A0), [`DOGLCD_MOSI`](/docs/appendix/pins.html#DOGLCD_MOSI) and [`DOGLCD_SCK`](/docs/appendix/pins.html#DOGLCD_SCK) are the lines of a graphical LCD or OLED. `PANCAKEBOT_PANEL` stops the build if any is missing.
+- [`BEEPER_PIN`](/docs/appendix/pins.html#BEEPER_PIN) drives the buzzer. `STARTUP_TUNE` and the Anycubic Chiron and Kobra displays require it.
+- [`SD_DETECT_PIN`](/docs/appendix/pins.html#SD_DETECT_PIN) is the card-detect switch of a display that has an SD slot.
+- [`LCD_BACKLIGHT_PIN`](/docs/appendix/pins.html#LCD_BACKLIGHT_PIN) switches the backlight where the display supports it.
+
+TFT and touch displays use their own set of lines ([`TFT_CS_PIN`](/docs/appendix/pins.html#TFT_CS_PIN), [`TOUCH_CS_PIN`](/docs/appendix/pins.html#TOUCH_CS_PIN) and others), which the board's pins file defines for the boards that support them. The [Pins](/docs/appendix/pins.html#controllers) appendix lists all of them.
+
 ## First boot: what to check
 
 Flash the firmware with the display enabled and watch the first ten seconds.
@@ -278,7 +341,8 @@ the display family.
 | Touch lands beside the button you pressed | Uncalibrated or wrongly oriented resistive touch | Run [`M995`](/docs/gcode/M995.html) (needs `TOUCH_SCREEN_CALIBRATION`), check `TOUCH_ORIENTATION`, then save with [`M500`](/docs/gcode/M500.html) or enable `TOUCH_CALIBRATION_AUTO_SAVE` |
 | TFT image upside down, sideways or mirrored | Panel mounted differently from the preset's default | Set `TFT_ROTATION` to one of `TFT_ROTATE_90/180/270`, their `_MIRROR_X`/`_MIRROR_Y` variants, or `TFT_MIRROR_X`/`TFT_MIRROR_Y`; on the DGUS IA_CREALITY UI use `LCD_SCREEN_ROTATE` (0, 90, 180 or 270) |
 | TFT shows nothing or only noise | No UI selected, wrong interface, or wrong driver | Enable one of `TFT_COLOR_UI` / `TFT_CLASSIC_UI` / `TFT_LVGL_UI` (the build stops otherwise); with `TFT_GENERIC` set exactly one of `TFT_INTERFACE_FSMC` / `TFT_INTERFACE_SPI` and the right `TFT_RES_*`; try `TFT_DRIVER AUTO` |
-| DWIN screen stays blue, or shows Creality's boot image and nothing else | The screen firmware does not match the UI, or the serial link is wrong | Copy the `DWIN_SET` folder for your UI onto a microSD card, insert it into the slot on the back of the screen, power up and wait for the screen to turn from blue to orange, then power off and remove the card. Check `LCD_SERIAL_PORT` for your board and that `LCD_BAUDRATE` is 115200 |
+| DWIN screen stays blue, or shows Creality's boot image and nothing else | The screen firmware does not match the UI, or the serial link is wrong | Copy the unified `DWIN_SET` folder onto a microSD card, insert it into the slot on the back of the screen, power up and wait for the screen to turn from blue to orange, then power off and remove the card. See [Ender-3 V2 DWIN Display](/docs/features/dwin_display.html) for the full flashing guide. Check `LCD_SERIAL_PORT` for your board and that `LCD_BAUDRATE` is 115200 |
+| ProUI shows the Creality boot image with status, temperatures and XYZ drawn over it, no menu tiles, "SD Card Init Fail", and the knob does not respond | A firmware bug, not the DWIN_SET; reflashing the screen does not help | Update to firmware that includes Marlin #28669 (issue #27141). This happened with the 2.1.x builds that had ProUI under ExtUI before #28669 |
 | Serial smart display (DGUS, Anycubic, Sovol) ignores Marlin | Screen firmware mismatch or wrong serial port | Load the screen firmware named in the `Configuration.h` comment for your `DGUS_LCD_UI` variant; verify `LCD_SERIAL_PORT` is not the same as `SERIAL_PORT` and that the TX/RX lines are crossed correctly |
 | Menu items you expect are missing | `SLIM_LCD_MENUS`, `NO_LCD_MENUS`, or a feature that only MarlinUI panels support | Check those two options; on DWIN Creality UI and ExtUI screens, items such as PID tuning, the info menu and the probe offset wizard are not available |
 | Screen goes dark during long prints | A sleep or backlight timeout is set | `DISPLAY_SLEEP_MINUTES` or `LCD_BACKLIGHT_TIMEOUT_MINS`, adjustable at runtime with [`M255`](/docs/gcode/M255.html) when `EDITABLE_DISPLAY_TIMEOUT` is on; DWIN panels also take [`M256`](/docs/gcode/M256.html) for brightness |
@@ -301,8 +365,15 @@ the display family.
   [color graphical displays](/docs/appendix/controllers.html#color-graphical-displays),
   [smart displays](/docs/appendix/controllers.html#smart-displays) and
   [G-code hosts](/docs/appendix/controllers.html#g-code-hosts).
+- [Ender-3 V2 DWIN Display](/docs/features/dwin_display.html): the DWIN-family screen on the Ender-3 V2 — get the DWIN_SET, flash it, and fix blank or wrong-icon screens.
 - [LCD settings](/docs/settings/lcd.html) and [Interface settings](/docs/settings/interface.html): every option.
 - [Boot and Status Screens](/docs/configuration/boot_status_screen.html): custom boot and status images.
 - [`M117`](/docs/gcode/M117.html), [`M300`](/docs/gcode/M300.html), [`M73`](/docs/gcode/M073.html),
   [`M250`](/docs/gcode/M250.html), [`M255`](/docs/gcode/M255.html), [`M256`](/docs/gcode/M256.html),
   [`M995`](/docs/gcode/M995.html).
+
+## Videos and guides
+
+{% include video.html id="l1Putn10_Ek" title="BTT TFT35 dual mode touch screen guide" by="Teaching Tech" %}
+
+- [Get more out of Marlin & Octoprint with these lesser known tips - Macros, auto-start, custom menus](https://www.youtube.com/watch?v=fpphvl5C2Cw) — Teaching Tech

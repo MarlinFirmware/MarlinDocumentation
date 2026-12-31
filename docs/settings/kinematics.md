@@ -104,7 +104,7 @@ Marlin always runs one kinematic type. Cartesian is the default, and every other
 | SCARA | `SCARA` | Two joints swing an upper arm and a forearm in the XY plane. See [SCARA printers](/docs/printers/scara.html) and [SCARA settings](/docs/settings/scara.html). |
 | TPARA | `AXEL_TPARA` | A three-joint arm (base rotation, shoulder, elbow) that moves the nozzle in all three axes. See [SCARA printers](/docs/printers/scara.html#tpara) and [TPARA settings](/docs/settings/tpara.html). |
 | Polar | `POLAR` | One axis moves the nozzle along a radius and another rotates it around the center. See [Polar printers](/docs/printers/polar.html) and [Polar settings](/docs/settings/polar.html). |
-| Polargraph | `POLARGRAPH` | Two belts or cords hold the tool, hanging from two anchors. See [Polargraph](/docs/settings/polargraph.html). |
+| Polargraph | `POLARGRAPH` | Two belts or cords hold the tool, hanging from two anchors. See [Pen Plotters](/docs/printers/plotters.html#hanging-plotter-polargraph) and [Polargraph settings](/docs/settings/polargraph.html). |
 | Belt printer | `BELTPRINTER` | An endless belt serves as the bed, giving unlimited "Z" length. |
 | Articulated arm | `ARTICULATED_ROBOT_ARM` | The joints map directly to axes. Marlin does no kinematic conversion. |
 | Foam cutter | `FOAMCUTTER_XYUV` | A hot wire whose two ends move on parallel axes: X and I horizontally, Y and J for the heights of the ends. Joints are mapped directly to axes. |

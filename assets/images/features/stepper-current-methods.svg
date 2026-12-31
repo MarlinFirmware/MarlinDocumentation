@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+  <title>Four ways a board sets stepper motor current</title>
+  <desc>Four rows. Each starts with the option that holds the power-on current and its unit, goes through the control hardware (PWM pin, SPI digipot, DAC chip or I2C digipot) to the driver reference voltage, then lists the G-codes that change it while running and how the setting is kept: saved with M500, saved in the DAC chip with M910, or not saved.</desc>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10z" fill="#5a8fd6"/>
+    </marker>
+    <style>
+      .t    { fill: #8a8f98; }
+      .tm   { fill: #8a8f98; text-anchor: middle; }
+      .mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+      .hd   { fill: #e0813f; font-weight: 600; }
+      .box  { fill: rgba(136, 136, 136, 0.22); stroke: #8a8f98; stroke-width: 1.2; }
+      .hl   { fill: rgba(44, 132, 250, 0.22); stroke: #5a8fd6; stroke-width: 1.2; }
+      .ar   { stroke: #5a8fd6; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+    </style>
+  </defs>
+
+  <text class="hd" x="10" y="20">Power-on current set by</text>
+  <text class="hd" x="272" y="20">Control hardware</text>
+  <text class="hd" x="440" y="20">Changed while running</text>
+  <text class="hd" x="620" y="20">Kept</text>
+
+  <rect class="box" x="10" y="34" width="236" height="44" rx="4"/>
+  <text class="t mono" x="20" y="53">PWM_MOTOR_CURRENT</text>
+  <text class="t" x="20" y="70">milliamps (MINIRAMBO)</text>
+  <line class="ar" x1="248" y1="56" x2="268" y2="56"/>
+  <rect class="hl" x="272" y="34" width="140" height="44" rx="4"/>
+  <text class="tm" x="342" y="53">PWM pin</text>
+  <text class="tm mono" x="342" y="69">to driver Vref</text>
+  <text class="t mono" x="440" y="60">M907, LCD</text>
+  <text class="t" x="620" y="60">M500</text>
+
+  <rect class="box" x="10" y="92" width="236" height="44" rx="4"/>
+  <text class="t mono" x="20" y="111">DIGIPOT_MOTOR_CURRENT</text>
+  <text class="t" x="20" y="128">raw 0-255 (RAMBO)</text>
+  <line class="ar" x1="248" y1="114" x2="268" y2="114"/>
+  <rect class="hl" x="272" y="92" width="140" height="44" rx="4"/>
+  <text class="tm" x="342" y="111">SPI digipot</text>
+  <text class="tm mono" x="342" y="127">to driver Vref</text>
+  <text class="t mono" x="440" y="118">M907, M908</text>
+  <text class="t" x="620" y="118">M500</text>
+
+  <rect class="box" x="10" y="150" width="236" height="44" rx="4"/>
+  <text class="t mono" x="20" y="169">DAC_MOTOR_CURRENT_DEFAULT</text>
+  <text class="t" x="20" y="186">percent (RIGIDBOARD_V2)</text>
+  <line class="ar" x1="248" y1="172" x2="268" y2="172"/>
+  <rect class="hl" x="272" y="150" width="140" height="44" rx="4"/>
+  <text class="tm" x="342" y="169">DAC chip</text>
+  <text class="tm mono" x="342" y="185">to driver Vref</text>
+  <text class="t mono" x="440" y="176">M907, M908, LCD</text>
+  <text class="t" x="620" y="176">In the chip: M910</text>
+
+  <rect class="box" x="10" y="208" width="236" height="44" rx="4"/>
+  <text class="t mono" x="20" y="227">DIGIPOT_I2C_MOTOR_CURRENTS</text>
+  <text class="t" x="20" y="244">amps (AZTEEG_X3_PRO)</text>
+  <line class="ar" x1="248" y1="230" x2="268" y2="230"/>
+  <rect class="hl" x="272" y="208" width="140" height="44" rx="4"/>
+  <text class="tm" x="342" y="227">I2C digipot</text>
+  <text class="tm mono" x="342" y="243">to driver Vref</text>
+  <text class="t mono" x="440" y="234">M907</text>
+  <text class="t" x="620" y="234">Not saved</text>
+</svg>

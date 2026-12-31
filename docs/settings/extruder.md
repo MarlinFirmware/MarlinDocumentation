@@ -170,7 +170,7 @@ settings:
   disabled: true
   brief: Parking Extruder
   long: Two separate X-carriages with extruders that connect to a moving part via a solenoid docking mechanism. Requires `SOL0_PIN` and `SOL1_PIN`.
-  comment: Two separate X-carriages with extruders that connect to a moving part via a solenoid docking mechanism. Requires `SOL0_PIN` and `SOL1_PIN`.
+  comment: Two separate X-carriages with extruders that connect to a moving part via a solenoid docking mechanism. Requires SOL0_PIN and SOL1_PIN.
 - name: MAGNETIC_PARKING_EXTRUDER
   file: Configuration.h
   type: switch
@@ -284,7 +284,7 @@ settings:
   type: switch
   disabled: true
   brief: Switching Toolhead
-  long: Support for swappable and dockable toolheads, such as the E3D Tool Changer. Toolheads are locked with a servo.
+  long: Support for swappable and dockable toolheads, such as the E3D Tool Changer. Toolheads are locked with a servo. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Switching Toolhead
 
@@ -294,7 +294,7 @@ settings:
   type: switch
   disabled: true
   brief: Magnetic Switching Toolhead
-  long: Support swappable and dockable toolheads with a magnetic docking mechanism using movement and no servo.
+  long: Support swappable and dockable toolheads with a magnetic docking mechanism using movement and no servo. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Magnetic Switching Toolhead
 
@@ -304,7 +304,7 @@ settings:
   type: switch
   disabled: true
   brief: Electromagnetic Switching Toolhead
-  long: Parking for CoreXY / HBot kinematics. Toolheads are parked at one edge and held with an electromagnet. Supports more than 2 Toolheads.
+  long: Parking for CoreXY / HBot kinematics. Toolheads are parked at one edge and held with an electromagnet. Supports more than 2 Toolheads. See the [Tool Changers](/docs/features/tool_changers.html) page.
   comment: |-
     Electromagnetic Switching Toolhead
 
@@ -314,8 +314,8 @@ settings:
   type: int
   units: mm
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
-  long: Adjust the relevant settings to your specifications for use with `SWITCHING_TOOLHEAD`, `PARKING_EXTRUDER` or `MAGNETIC_PARKING_EXTRUDER`.
-  comment: (mm) Y position of the toolhead dock
+  long: Where the toolhead docks are. `SWITCHING_TOOLHEAD_Y_POS` is the Y of the docks and `SWITCHING_TOOLHEAD_X_POS` lists one X per tool. Marlin puts the docks at the low-Y end when `Y_POS` is in the lower half of the Y travel, otherwise at the high-Y end. See [the dock geometry](/docs/features/tool_changers.html#the-dock-geometry).
+  comment: (mm) Y position of the toolhead dock. The docks are at the low-Y end if this is in the lower half of the Y travel, else at the high-Y end.
   members:
   - id: Y
     name: SWITCHING_TOOLHEAD_Y_POS
@@ -328,6 +328,7 @@ settings:
   type: int
   units: mm
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
+  comment: (mm) Security distance Y axis, from the dock toward the work area
   members:
   - id: Y
     name: SWITCHING_TOOLHEAD_Y_SECURITY
@@ -343,7 +344,7 @@ settings:
   units: mm
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
   brief: Minimum distance from dock for unobstructed X axis.
-  comment: (mm) Minimum distance from dock for unobstructed X axis
+  comment: (mm) Minimum distance from dock (toward the work area) for unobstructed X axis
 - name: SWITCHING_TOOLHEAD_SERVO_NR
   file: Configuration.h
   type: int
@@ -359,6 +360,26 @@ settings:
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
   brief: Angles for Lock, Unlock.
   comment: (degrees) Angles for Lock, Unlock
+- name: SWITCHING_TOOLHEAD_Z_POS
+  file: Configuration.h
+  type: int
+  default: 100
+  units: mm
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
+  brief: Z position of the docks, for printers where the toolhead moves in Z.
+  comment: (mm) Z position of the docks, for printers where the toolhead moves in Z. Leave disabled if the bed moves in Z.
+- name: SWITCHING_TOOLHEAD_Z_CLEAR
+  file: Configuration.h
+  type: int
+  default: 60
+  units: mm
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && SWITCHING_TOOLHEAD
+  brief: Lower the tools into the docks from above.
+  comment: (mm) Lower the tools into the docks from above. Z distance above the docks for unobstructed X moves. Requires `SWITCHING_TOOLHEAD_Z_POS`.
 - name: SWITCHING_TOOLHEAD_Y_RELEASE
   file: Configuration.h
   type: int
@@ -367,7 +388,7 @@ settings:
   requires: ANY(SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD) && MAGNETIC_SWITCHING_TOOLHEAD
   block_clause: '!SWITCHING_TOOLHEAD'
   brief: Security distance Y axis.
-  comment: (mm) Security distance Y axis
+  comment: (mm) Security distance Y axis, from the dock toward the work area
 - name: PRIME_BEFORE_REMOVE
   file: Configuration.h
   type: switch
@@ -668,6 +689,13 @@ settings:
   disabled: true
   requires: NONLINEAR_EXTRUSION
   comment: Enable if NLE should be ON by default
+- name: NONLINEAR_FACTORS
+  file: Configuration_adv.h
+  type: float[]
+  default: '{ 0.0f, 0.0f, 1.0f }'
+  disabled: true
+  requires: NONLINEAR_EXTRUSION
+  comment: Quadratic, Linear, Constant coefficients
 ---
 
 Options in the `extruder` section of the Marlin configuration files.

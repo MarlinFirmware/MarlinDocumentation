@@ -76,6 +76,17 @@ Combinations the build refuses:
 > If you print from a host, make sure the start G-code sends `M75`, or heats with `M109` / `M190` while
 > `PRINTJOB_TIMER_AUTOSTART` is on. Only the waiting commands start the timer; `M104` and `M140` alone do not.
 
+## Required Pins
+
+Each filament sensor needs one input pin.
+
+- [`FIL_RUNOUT_PIN`](/docs/appendix/pins.html#FIL_RUNOUT_PIN) is the first sensor (it is also known as [`FIL_RUNOUT1_PIN`](/docs/appendix/pins.html#FIL_RUNOUT1_PIN)). Most boards' pins files define it. Without it the build stops with "FILAMENT_RUNOUT_SENSOR requires FIL_RUNOUT_PIN."
+- [`FIL_RUNOUT2_PIN`](/docs/appendix/pins.html#FIL_RUNOUT2_PIN) through [`FIL_RUNOUT8_PIN`](/docs/appendix/pins.html#FIL_RUNOUT8_PIN) are required for the second through eighth sensor, according to `NUM_RUNOUT_SENSORS`. The build stops with "FIL_RUNOUT2_PIN is required with NUM_RUNOUT_SENSORS >= 2." (and so on). Pins above `NUM_RUNOUT_SENSORS` are ignored.
+- [`FIL_MOTION1_PIN`](/docs/appendix/pins.html#FIL_MOTION1_PIN) and its siblings are the inputs of filament motion (jam) sensors, one per sensor up to `NUM_MOTION_SENSORS`.
+
+You can set any of these in `Configuration.h` if the board does not provide the pin you want.
+The [Pins](/docs/appendix/pins.html) appendix explains how a board assigns pins, how to override one in `Configuration.h` or `Configuration_adv.h`, and how `-1` turns one off.
+
 ## How Marlin detects a runout
 
 ![Three timelines: a switch sensor counting checks down to a runout, a switch sensor with a runout distance, and a motion sensor whose pulses reset the countdown until the filament stops](/assets/images/features/runout-detection.svg){: .framed }
@@ -348,3 +359,10 @@ configured defaults. Host handling (`H`) is never saved.
 - [`M75`](/docs/gcode/M075.html), [`M76`](/docs/gcode/M076.html), [`M77`](/docs/gcode/M077.html): start, pause
   and stop the Print Job Timer
 - [`M500`](/docs/gcode/M500.html), [`M503`](/docs/gcode/M503.html): save and report settings
+
+## Videos and guides
+
+{% include video.html id="9gLSJIxiuwo" title="BTT Smart filament sensor guide - Detect filament runout and jams" by="Teaching Tech" %}
+
+- [Endstop and runout sensor troubleshooting](https://teachingtechyt.github.io/troubleshooting.html#endstops) — Teaching Tech troubleshooting guide
+- [Filament Runout Sensor - Native Marlin](https://www.youtube.com/watch?v=tl4VZ4zlxFQ) — Chris Riley (2018)

@@ -54,6 +54,15 @@ settings:
   disabled: true
   requires: CASE_LIGHT_ENABLE
   comment: Add Case Light options to the LCD menu
+- name: CASE_LIGHT_STATUS_BUTTON
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: CASE_LIGHT_ENABLE && ALL(TFT_COLOR_UI, TOUCH_SCREEN) && !NOVIN3DP_GALAXY_UI
+  brief: Add a touch button to the TFT Color UI Status Screen that turns the case light on and off.
+  long: The button goes last in the top row, so it never replaces a heater, fan or cutter item. It is left out if the row is already full. Not available with `NOVIN3DP_GALAXY_UI` or `CUSTOM_STATUS_SCREEN_ITEMS_ORDER`.
+  comment: 'TFT Color UI touch: Case Light toggle on the Status Screen'
 - name: CASE_LIGHT_USE_NEOPIXEL
   file: Configuration_adv.h
   type: switch

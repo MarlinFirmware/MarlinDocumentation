@@ -1,7 +1,7 @@
 # MarlinDocumentation — agent and contributor orientation
 
-This repository is the source of [marlinfw.org](https://marlinfw.org), the documentation site for
-[Marlin Firmware](https://github.com/MarlinFirmware/Marlin). It is a Jekyll site on the Just the Docs theme,
+This repository is the source of [marlinfw.org](//marlinfw.org), the documentation site for
+[Marlin Firmware](//github.com/MarlinFirmware/Marlin). It is a Jekyll site on the Just the Docs theme,
 with generated reference sections (Settings, G-code index, printer directory) and hand-written narrative sections.
 This file is the map. The rules for writing are in the
 [Documentation Style Guide](docs/development/style_guide.md); the generators and checks are described in
@@ -69,6 +69,7 @@ with no build error. `check_site.py` catches it; `grep error` on the build outpu
 | New Marlin release | `_data/marlin.yml` | Update `downloads[0]`, `patched`, `betas`; confirm the `Configurations` release branch exists. The landing page and Download page read this file. |
 | Firmware options changed | `docs/settings/` | `skills/regenerate-settings/SKILL.md` |
 | New or changed G-code | `docs/gcode/` | `skills/gcode-page/SKILL.md`, then `python3 _tools/gen_gcode_index.py` |
+| New or changed pin in the firmware | `_data/pins.yml` | `python3 _tools/check_pins.py --marlin <firmware>`, then add the missing family with its brief; feature pages keep a `Required Pins` section |
 | Option renamed or retired in `Changes.h` | `_data/obsolete.yml` | `python3 _tools/gen_obsolete.py --marlin <firmware>` (see `skills/regenerate-settings/`) |
 | Example configs changed | `docs/appendix/printers/` | `python3 _tools/gen_printers.py --configs ../Configurations` |
 | New narrative page or diagram | `docs/features/`, `docs/printers/`, `docs/configuration/` | `skills/write-page/SKILL.md`, `skills/diagram/SKILL.md` |

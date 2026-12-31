@@ -2,7 +2,7 @@
 """
 Generate _data/obsolete.yml: options that Marlin no longer accepts, from Marlin/src/inc/Changes.h.
 
-Each entry: name, until (last release that still had it, or null when it was gone before 1.1.0),
+Each entry: name, until (last release that still had it, or omitted when it was gone before 1.1.0),
 replaced_by (documented options named in the firmware's message), note (the firmware's message).
 
 The 'until' versions are computed by scanning Configuration.h / Configuration_adv.h at every release
@@ -30,6 +30,16 @@ class PlainDumper(yaml.SafeDumper):
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / '_data'
 NAME = re.compile(r'\b[A-Z][A-Z0-9_]{3,}\b')
+WORD = re.compile(r'\b[A-Za-z_][A-Za-z0-9_]{3,}\b')  # option names, including legacy mixed-case ones such as DEFAULT_Kp
+CONTEXT = re.compile(r'\bfor\s+[A-Z][A-Z0-9_]{3,}(?:\s*(?:,|or|and)\s*[A-Z][A-Z0-9_]{3,})*')
+
+# Names that no release's option headers mention but that a release's firmware source still read, so the
+# tag scan can't find their last version. Each value is the last release whose source read the name.
+SOURCE_UNTIL = {
+    # 2.1.3 tested these in Conditionals-5-post.h and its #error told users to enable them.
+    'TEMP_SENSOR_0_FORCE_HW_SPI': '2.1.3', 'TEMP_SENSOR_1_FORCE_HW_SPI': '2.1.3',
+    'TEMP_SENSOR_2_FORCE_HW_SPI': '2.1.3', 'TEMP_SENSOR_BED_FORCE_HW_SPI': '2.1.3',
+}
 SKIP = {'ENABLED', 'DISABLED', 'ANY', 'ALL', 'NONE', 'EITHER', 'BOTH', 'GITHUB_ACTION', 'HIGH', 'LOW', 'TRUE', 'FALSE',
         'MARLIN', 'PLEASE', 'NOTE', 'HINT', 'SEE', 'USE', 'AND', 'FOR', 'WITH', 'THE', 'XYZ', 'XYZE'}
 
@@ -49,6 +59,13 @@ def release_tags(fw):
     tags = set(re.findall(r'refs/tags/(\S+?)(?:\^\{\})?$', remote, re.M))
     tags = [t for t in tags if re.fullmatch(r'(1\.1\.\d+(\.\d+)?|2\.\d+\.\d+(\.\d+)*)', t)]
     return sorted(tags, key=vkey)
+
+
+def tag_defs(fw, tag):
+    """Names #define'd in the option headers at one firmware tag."""
+    text = ''.join(git(fw, 'show', f'{tag}:Marlin/{f}')
+                   for f in ('Configuration.h', 'Configuration_adv.h', 'boards.h', 'src/core/boards.h'))
+    return set(re.findall(r'^\s*(?://\s*)?#define\s+(\w+)', text, re.M))
 
 
 def expand(pattern):
@@ -86,7 +103,9 @@ def parse_changes(text, current):
         # A pattern rename ('A_[XY] is now B_[XY]') pairs each expansion positionally.
         toks = re.findall(r'[A-Z][A-Z0-9_\[\]()|]{3,}', msg)
         old_pats = [t for t in toks if set(expand(t)) & names]
-        new_pats = [t for t in toks if any(n in current and n not in names for n in expand(t))]
+        # Names in a 'for X or Y' clause (FEEDRATE_SCALING ... for SCARA or AXEL_TPARA) say where the rule applies (e.g. kinematics); they aren't replacements.
+        ctx = set(re.findall(r'[A-Z][A-Z0-9_]{3,}', ' '.join(CONTEXT.findall(msg))))
+        new_pats = [t for t in toks if t not in ctx and any(n in current and n not in names for n in expand(t))]
         per_name = {}
         if len(old_pats) == 1 and len(new_pats) == 1 and len(expand(old_pats[0])) == len(expand(new_pats[0])) > 1:
             for o, n in zip(expand(old_pats[0]), expand(new_pats[0])):
@@ -142,12 +161,38 @@ def main():
         entries[old] = {'name': old, 'replaced_by': [new] if new and new in current else [], 'note': None,
                         'source': 'abm', 'abm_from': frm, 'abm_new': new}
 
+    # A name that only appears in 2.1.3 pre-release tags was a dev-cycle rename that never shipped, so no
+    # release's configuration could contain it and it is not an obsolete option. Drop it.
+    dev_tags = git(fw, 'tag', '--list', '2.1.3-b*').split()
+    if dev_tags:
+        # "Released" means the name is mentioned in a release's option headers (a #define, a comment or an
+        # #if), since some options only ever appear in comments or conditions.
+        released = set()
+        for t in release_tags(fw):
+            text = ''.join(git(fw, 'show', f'{t}:Marlin/{f}')
+                           for f in ('Configuration.h', 'Configuration_adv.h', 'boards.h', 'src/core/boards.h'))
+            released |= set(WORD.findall(text))
+        dev_only = set()
+        for t in dev_tags:
+            dev_only |= tag_defs(fw, t)
+        # Changes.h keeps a check for every option it has ever removed, and a pre-1.1 removal can look just like a
+        # dev-cycle one there, so Changes.h-only names are reported for review rather than dropped.
+        dev_changes = set(WORD.findall(''.join(git(fw, 'show', f'{t}:Marlin/src/inc/Changes.h') for t in dev_tags)))
+        release_changes = set()
+        for t in release_tags(fw):
+            release_changes |= set(WORD.findall(git(fw, 'show', f'{t}:Marlin/src/inc/Changes.h')))
+        review = sorted(n for n in entries if n not in released and n not in dev_only and n in dev_changes - release_changes)
+        if review:
+            print('review (dev-cycle candidates, kept): ' + ' '.join(review), file=sys.stderr)
+        for n in [n for n in entries if n not in released and (n in dev_only or (n.startswith(('FTM_', 'FT_')) and n not in release_changes))]:
+            del entries[n]
+
     out_path = DATA / 'obsolete.yml'
     cached = {}
     if out_path.exists() and not a.rescan:
         cached = {e['name']: e for e in (yaml.safe_load(out_path.read_text()) or [])}
 
-    todo = [n for n in entries if n not in cached or 'until' not in cached[n]]
+    todo = [n for n in entries if n not in cached]
     if todo:
         tags = release_tags(fw)
         print(f'scanning {len(tags)} release tags for {len(todo)} names ...', file=sys.stderr)
@@ -160,10 +205,10 @@ def main():
                 if n in defs:
                     last[n] = t
         for n in todo:
-            entries[n]['until'] = last.get(n) or entries[n].get('abm_from')
+            entries[n]['until'] = last.get(n) or SOURCE_UNTIL.get(n) or entries[n].get('abm_from')
     for n, e in entries.items():
         if n in cached and 'until' not in e:
-            e['until'] = cached[n].get('until')
+            e['until'] = cached[n].get('until')  # absent in the file = gone before 1.1.0
     # ABM-sourced notes name the release that made the change: the one after the last that had the option.
     tags = release_tags(fw)
     for e in entries.values():
@@ -176,8 +221,8 @@ def main():
             when = 'after ' + e['until']
         e['note'] = f"Renamed to {e['abm_new']} {when}." if e['abm_new'] else f'Removed {when}.'
 
-    rows = [{'name': e['name'], 'until': e.get('until'), 'replaced_by': e['replaced_by'], 'note': e['note'],
-             'source': e['source']}
+    rows = [{'name': e['name'], **({'until': e['until']} if e.get('until') else {}),
+             'replaced_by': e['replaced_by'], 'note': e['note'], 'source': e['source']}
             for e in sorted(entries.values(), key=lambda e: e['name'])]
     out_path.write_text('# Generated by _tools/gen_obsolete.py from Marlin/src/inc/Changes.h and ABM migration-rules.js. Do not edit.\n'
                         + yaml.dump(rows, Dumper=PlainDumper, sort_keys=False, allow_unicode=True, width=1000))
@@ -185,11 +230,11 @@ def main():
     by_new = {}
     for e in rows:
         for n in e['replaced_by']:
-            by_new.setdefault(n, []).append({'name': e['name'], 'until': e['until']})
+            by_new.setdefault(n, []).append({'name': e['name'], **({'until': e['until']} if e.get('until') else {})})
     (DATA / 'obsolete_by_new.yml').write_text('# Generated by _tools/gen_obsolete.py. Do not edit.\n'
                                               + yaml.dump(by_new, Dumper=PlainDumper, sort_keys=True, allow_unicode=True, width=1000))
 
-    n_until = sum(1 for e in rows if e['until'])
+    n_until = sum(1 for e in rows if e.get('until'))
     n_repl = sum(1 for e in rows if e['replaced_by'])
     print(f'{len(rows)} obsolete options; {n_until} with a last version, {len(rows) - n_until} gone before 1.1.0; '
           f'{n_repl} with a documented replacement; {len(by_new)} current options have a former name')

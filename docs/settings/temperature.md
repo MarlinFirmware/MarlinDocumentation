@@ -483,6 +483,85 @@ settings:
     name: MAX31865_WIRE_OHMS_BED
     default: 0.0
     disabled: true
+- name: ADS1115_THERMISTORS
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  long: |-
+    Assign an ADS1115 input to each sensor with `ADS1115_CHANNEL_*`. Sensors with no channel stay on the MCU's ADC, and a sensor on the ADS1115 needs no `TEMP_n_PIN`. Every input (and `ADS1115_VREF_CHANNEL`) must be different, and each sensor must be a thermistor.
+
+    The ADS1115 is read over I2C, so set `I2C_SDA_PIN` / `I2C_SCL_PIN` if the board doesn't define them. If no full set of readings arrives for 1 second (a failed transfer, a conversion that doesn't finish, or a pull-up voltage 20% from `ADS1115_VREF_MV`), Marlin prints `ADS1115 read failed` and halts with a MINTEMP error.
+  comment: |-
+    ADS1115 16-bit I2C ADC for thermistors
+
+    Read thermistors through an ADS1115 instead of the MCU's ADC. Each thermistor still needs its pull-up resistor, and TEMP_SENSOR_n still selects its table. Read failures halt the printer. The inputs must not exceed the ADS1115 supply voltage, so use the same rail for its VDD and the pull-ups.
+- name: ADS1115_ADDRESS
+  file: Configuration_adv.h
+  type: enum
+  default: '0x48'
+  units: 0x48-0x4B
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  comment: (0x48-0x4B) Set by the ADDR pin.
+- name: ADS1115_VREF_MV
+  file: Configuration_adv.h
+  type: int
+  default: 5000
+  units: mV
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  long: The ADS1115 has its own voltage reference, so a reading depends on the pull-up voltage. Must be from 2000 to 5500.
+  comment: (mV) Voltage of the thermistor pull-ups.
+- name: ADS1115_VREF_CHANNEL
+  file: Configuration_adv.h
+  type: int
+  default: 3
+  units: 0-3
+  disabled: true
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  comment: (0-3) Input wired to the pull-up voltage, to correct for supply changes. Fault if 20% from `ADS1115_VREF_MV`.
+- name: ADS1115_RDY_PIN
+  file: Configuration_adv.h
+  type: int
+  default: -1
+  disabled: true
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  comment: Pin wired to ALERT/RDY, to check for a finished conversion without I2C traffic. Uses the pin's pull-up.
+- name: ADS1115_CHANNEL_*
+  file: Configuration_adv.h
+  type: int
+  units: 0-3
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  brief: (0-3) The ADS1115 input for each temperature sensor. Sensors with no channel use the MCU's ADC.
+  comment: (0-3) Input for `TEMP_SENSOR_0`
+  members:
+  - id: '0'
+    name: ADS1115_CHANNEL_0
+    default: 0
+  - id: '1'
+    name: ADS1115_CHANNEL_1
+    default: 1
+    disabled: true
+  - id: '2'
+    name: ADS1115_CHANNEL_2
+    default: 2
+    disabled: true
+  - id: BED
+    name: ADS1115_CHANNEL_BED
+    default: 1
+- name: ADS1115_CHANNEL_CHAMBER
+  file: Configuration_adv.h
+  type: int
+  default: 2
+  units: 0-3
+  disabled: true
+  since: 2.1.3.1
+  requires: ADS1115_THERMISTORS
+  comment: (0-3) Input for `TEMP_SENSOR_CHAMBER`
 - name: HEPHESTOS2_HEATED_BED_KIT
   file: Configuration_adv.h
   type: switch
@@ -633,10 +712,24 @@ settings:
   units: °C
   requires: TEMP_SENSOR_COOLER
   shared_comment: Laser Cooler options
-- name: TEMP_COOLER_HYSTERESIS
+- name: TEMP_COOLER_RESIDENCY_TIME
+  file: Configuration_adv.h
+  type: int
+  default: 0
+  units: seconds
+  requires: TEMP_SENSOR_COOLER
+  comment: (seconds) Time to wait for cooler to "settle" in M193
+- name: TEMP_COOLER_WINDOW
   file: Configuration_adv.h
   type: int
   default: 1
+  units: °C
+  requires: TEMP_SENSOR_COOLER
+  comment: (°C) Temperature proximity for the "temperature reached" timer
+- name: TEMP_COOLER_HYSTERESIS
+  file: Configuration_adv.h
+  type: int
+  default: 3
   units: °C
   requires: TEMP_SENSOR_COOLER
   comment: (°C) Temperature proximity considered "close enough" to the target
@@ -738,7 +831,7 @@ settings:
 
     The issue: If a thermistor falls out, it will report the much lower temperature of the air in the room, and the firmware will keep the heater on.
 
-    The solution: Once the temperature reaches the target, start observing. If the temperature stays too far below the target (hysteresis) for too long (period), the firmware will halt the machine as a safety precaution.
+    The solution: Once the temperature is within the hysteresis of the target, start observing. If the temperature stays too far below the target (hysteresis) for too long (period), the firmware will halt the machine as a safety precaution.
 
     If you get false positives for "Thermal Runaway", increase
 
@@ -754,7 +847,7 @@ settings:
 
     The issue: If a thermistor falls out, it will report the much lower temperature of the air in the room, and the firmware will keep the heater on.
 
-    The solution: Once the temperature reaches the target, start observing. If the temperature stays too far below the target (hysteresis) for too long (period), the firmware will halt the machine as a safety precaution.
+    The solution: Once the temperature is within the hysteresis of the target, start observing. If the temperature stays too far below the target (hysteresis) for too long (period), the firmware will halt the machine as a safety precaution.
 
     If you get false positives for "Thermal Runaway", increase
 
@@ -784,7 +877,7 @@ settings:
   units: seconds
   requires: ALL(HAS_HOTEND, THERMAL_PROTECTION_HOTENDS)
   comment: |-
-    Whenever an M104, M109, or M303 increases the target temperature, the firmware will wait for the `WATCH_TEMP_PERIOD` to expire. If the temperature hasn't increased by `WATCH_TEMP_INCREASE` degrees, the machine is halted and requires a hard reset. This test restarts with any M104/M109/M303, but only if the current temperature is far enough below the target for a reliable test.
+    Whenever an M104, M109, or M303 increases the target temperature, the firmware will wait for the `WATCH_TEMP_PERIOD` to expire. If the temperature hasn't increased by `WATCH_TEMP_INCREASE` degrees, the machine is halted and requires a hard reset. This test restarts with any M104/M109/M303 and repeats until the temperature is within `THERMAL_PROTECTION_HYSTERESIS` of the target, where Thermal Runaway protection takes over.
 
     If you get false positives for "Heating failed", increase `WATCH_TEMP_PERIOD` and/or decrease `WATCH_TEMP_INCREASE`. `WATCH_TEMP_INCREASE` should not be set below 2.
 - name: WATCH_TEMP_INCREASE
@@ -794,7 +887,7 @@ settings:
   units: °C
   requires: ALL(HAS_HOTEND, THERMAL_PROTECTION_HOTENDS)
   shared_comment: |-
-    Whenever an M104, M109, or M303 increases the target temperature, the firmware will wait for the `WATCH_TEMP_PERIOD` to expire. If the temperature hasn't increased by `WATCH_TEMP_INCREASE` degrees, the machine is halted and requires a hard reset. This test restarts with any M104/M109/M303, but only if the current temperature is far enough below the target for a reliable test.
+    Whenever an M104, M109, or M303 increases the target temperature, the firmware will wait for the `WATCH_TEMP_PERIOD` to expire. If the temperature hasn't increased by `WATCH_TEMP_INCREASE` degrees, the machine is halted and requires a hard reset. This test restarts with any M104/M109/M303 and repeats until the temperature is within `THERMAL_PROTECTION_HYSTERESIS` of the target, where Thermal Runaway protection takes over.
 
     If you get false positives for "Heating failed", increase `WATCH_TEMP_PERIOD` and/or decrease `WATCH_TEMP_INCREASE`. `WATCH_TEMP_INCREASE` should not be set below 2.
 - name: THERMAL_PROTECTION_*_PERIOD
@@ -911,6 +1004,66 @@ settings:
   disabled: true
   requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_VARIANCE_MONITOR
   comment: Variance detection window to override the THERMAL_PROTECTION...PERIOD settings above. Keep in mind that some heaters heat up faster than others.
+- name: THERMAL_PROTECTION_STUCK_HEATER
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER)
+  long: |-
+    While a protected hotend or bed has no target, Marlin tracks the lowest temperature it sees above `STUCK_HOTEND_MIN_TEMP` / `STUCK_BED_MIN_TEMP`. If the temperature then stays `STUCK_HOTEND_RISE` / `STUCK_BED_RISE` above that low point for `STUCK_HEATER_PERIOD`, it halts like a thermal runaway, with `Error:Heater stuck on, system stopped!` on serial and **HEATER STUCK ON** on the display. EXPERIMENTAL. See [Thermal Protection](/docs/features/thermal_protection.html#optional-checks).
+
+    - Only hotends and the bed are watched, since a chamber or cooler can warm up with its own heater off.
+    - Tracking restarts whenever the heater is given a target, so a heater turned off while hot just cools.
+    - Tracking also starts over after PID or MPC autotune (`M303` / `M306`), so a heater cooling down after tuning doesn't trip it.
+  comment: |-
+    Thermal Protection Stuck Heater Monitor - EXPERIMENTAL
+
+    Kill the machine if a hotend or bed keeps heating up while it is turned off.
+
+    A heater MOSFET or heater wire that fails "on" is otherwise only caught by MAXTEMP, at the very top of the temperature range. This feature watches every protected hotend and bed that has no target temperature (or has timed out) and halts the printer if its temperature rises more than the given amount above the lowest temperature seen while it was off, and stays there for the given period.
+
+    Monitoring only starts above the given minimum temperature, so a heater warmed up by another nearby heater (e.g., a nozzle parked over a hot bed) shouldn't cause a false positive. Raise the minimum if it does. To also cut power on an error use `PSU_CONTROL` or a SUICIDE_PIN.
+- name: STUCK_HEATER_PERIOD
+  file: Configuration_adv.h
+  type: int
+  default: 10
+  units: seconds
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_STUCK_HEATER
+  comment: (s) Time the temperature rise must persist
+- name: STUCK_HOTEND_MIN_TEMP
+  file: Configuration_adv.h
+  type: int
+  default: 120
+  units: °C
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_STUCK_HEATER
+  comment: (°C) Watch hotends above this temperature
+- name: STUCK_HOTEND_RISE
+  file: Configuration_adv.h
+  type: int
+  default: 20
+  units: °C
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_STUCK_HEATER
+  comment: (°C) Hotend rise above the lowest temperature seen while off
+- name: STUCK_BED_MIN_TEMP
+  file: Configuration_adv.h
+  type: int
+  default: 50
+  units: °C
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_STUCK_HEATER
+  comment: (°C) Watch the bed above this temperature
+- name: STUCK_BED_RISE
+  file: Configuration_adv.h
+  type: int
+  default: 10
+  units: °C
+  since: 2.1.3.1
+  requires: ANY(THERMAL_PROTECTION_HOTENDS, THERMAL_PROTECTION_BED, THERMAL_PROTECTION_CHAMBER, THERMAL_PROTECTION_COOLER) && THERMAL_PROTECTION_STUCK_HEATER
+  comment: (°C) Bed rise above the lowest temperature seen while off
 - name: PID_EXTRUSION_SCALING
   file: Configuration_adv.h
   type: switch

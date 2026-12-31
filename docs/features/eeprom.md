@@ -45,6 +45,7 @@ bad:
 | [`EEPROM_BOOT_SILENT`](/docs/settings/eeprom.html#EEPROM_BOOT_SILENT) | enabled | Don't print the full `M503` settings report while loading at boot. Errors are still printed. |
 | [`EEPROM_AUTO_INIT`](/docs/settings/eeprom.html#EEPROM_AUTO_INIT) | disabled | When the stored data fails any check, reset to the defaults and save them right away, with no prompt. |
 | [`EEPROM_INIT_NOW`](/docs/settings/eeprom.html#EEPROM_INIT_NOW) | disabled | Throw away the stored settings on the first boot after every new build, and save the defaults. |
+| [`EEPROM_AUTOSAVE_AFTER`](/docs/settings/eeprom.html#EEPROM_AUTOSAVE_AFTER) | disabled (5000 ms) | Save automatically this many milliseconds after a supporting display changes a setting. See [Automatic saving](#automatic-saving). |
 | [`DISABLE_M503`](/docs/settings/eeprom.html#DISABLE_M503) | disabled | Remove `M503` and the settings report to save flash. The `Configuration.h` comment puts the saving at about 2700 bytes and says to leave it disabled for releases. |
 
 Some features have their own switch for extra data in the same storage, such as
@@ -238,6 +239,32 @@ A successful store shows **Settings Stored** on the status line. With a buzzer, 
 and a failed load the error beep. Some options save on their own without an `M500`, such as
 [`LCD_LANGUAGE_AUTO_SAVE`](/docs/settings/lcd.html#LCD_LANGUAGE_AUTO_SAVE) and
 [`TOUCH_CALIBRATION_AUTO_SAVE`](/docs/settings/lcd.html#TOUCH_CALIBRATION_AUTO_SAVE).
+
+### Automatic saving
+
+With [`EEPROM_AUTOSAVE_AFTER`](/docs/settings/eeprom.html#EEPROM_AUTOSAVE_AFTER) enabled, a display that supports it
+asks Marlin to save after you change a stored setting on it, so you don't need `M500`:
+
+- The save happens this many milliseconds (5000 in the example) after the **last** change. Every change restarts
+  the wait, so adjusting several values in a row gives one write, not one per tap.
+- While a print job is running or moves are queued, the save waits and happens once the printer is idle.
+- It is a normal full save, the same as `M500`: everything in memory is written, including values you changed by
+  G-code since the last save.
+- The value must be greater than 0, or the build stops with an error.
+
+Today only the Creality CR-6 SE touch screen (`DGUS_LCD_UI CREALITY_TOUCH`) asks for autosaves: its own settings
+(brightness, standby, sound), Z offset, a successful PID tune, E-steps and axis settings. After the save it shows
+**Settings saved**, or **Failed to save settings** if the write failed. If nothing changed since the last save, it
+keeps the previous status message. A factory reset from that screen still saves immediately. MarlinUI menus
+don't autosave: use **Store Settings** or `M500`.
+
+Choose based on how you work: autosave means changes made on the screen survive a power cut without a separate
+step, but it also stores experiments you might not want to keep. With the option disabled, nothing is saved
+until you send `M500`, so a restart undoes any change you didn't save.
+
+{: .note }
+> On boards that keep settings in flash, each save wears the flash a little. The delay keeps writes to one per
+> burst of edits, and saves never happen during a print.
 
 {: .important }
 > `M503` shows what is in **memory**, not what is stored. After an `M502`, or after changing a value without

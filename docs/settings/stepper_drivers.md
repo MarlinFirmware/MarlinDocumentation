@@ -305,7 +305,7 @@ settings:
 
     **We don't recommend this hack.** There are much better ways to address the problem of stepper/driver overheating. Some examples: stepper/driver heatsink, active cooling, dual motors on the axis, reduce micro-stepping, check belt for over tension, check components for smooth motion, etc.
   comment: |-
-    Disable axis steppers immediately when they're not being stepped.
+    Disable axis steppers immediately when they're not being stepped. The axis must hold its position mechanically while unpowered. The position remains trusted.
 
     WARNING: When motors turn off there is a chance of losing position accuracy!
   members:

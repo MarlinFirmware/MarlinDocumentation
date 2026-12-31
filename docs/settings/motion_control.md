@@ -17,7 +17,7 @@ settings:
   comment: |-
     Fixed-time-based Motion Control -- BETA FEATURE
 
-    Enable/disable and set parameters with G-code M493 and M494. See ft_types.h for named values used by FTM options.
+    Enable/disable and set parameters with G-code M493 and M494. See ft_types.h for named values used by FTM options. See https://marlinfw.org/docs/features/ft_motion.html#input-shaper-settings for shaper tuning.
 - name: FTM_IS_DEFAULT_MOTION
   file: Configuration_adv.h
   type: switch
@@ -104,7 +104,7 @@ settings:
   type: enum
   requires: FT_MOTION
   long: |-
-    Set the default shaper modes for both X and Y axes. These control how motion commands are shaped to reduce vibrations and improve performance. Available options include:
+    Set the default shaper mode for each axis. These control how motion commands are shaped to reduce vibrations and improve performance. Available options include:
     - `ftMotionShaper_NONE`: No shaping (default).
     - `ftMotionShaper_ZV, ZVD, ZVDD, ZVDDD`: Zero-Vibration shapers.
     - `ftMotionShaper_EI, 2HEI, 3HEI`: Enhanced Input shapers.
@@ -125,8 +125,8 @@ settings:
   type: float
   units: Hz
   requires: FT_MOTION
-  long: Set the default peak frequencies for X and Y axes, as well as default parameters for Linear Advance. These settings can be fine-tuned based on your specific printer setup.
-  comment: (Hz) Default peak frequency used by input shapers
+  long: The resonant frequency each axis's Input Shaper tries to cancel. Measure it with an accelerometer or a ringing tower. See [Input Shaper Settings](/docs/features/ft_motion.html#input-shaper-settings). Change it at runtime with [`M493`](/docs/gcode/M493.html) `A`.
+  comment: (Hz) Default X peak frequency used by input shapers
   members:
   - id: X
     name: FTM_SHAPING_DEFAULT_FREQ_X
@@ -141,7 +141,8 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: FT_MOTION
-  comment: Zeta used by input shapers for X axis
+  long: 'The damping ratio (ζ) the Input Shaper assumes for the axis: how quickly its ringing dies out on its own, from 0 (never) to 1 (critically damped). It sets the size of the shaper''s echoes, so **a higher value means less shaping effect**. It is a description of the machine, not a strength setting, so use a measured value (typically 0.05 to 0.2). See [Input Shaper Settings](/docs/features/ft_motion.html#zeta). Change it at runtime with [`M493`](/docs/gcode/M493.html) `I`.'
+  comment: Assumed X damping ratio. Higher = less shaping. See marlinfw.org/docs/features/ft_motion.html#zeta
   members:
   - id: X
     name: FTM_SHAPING_ZETA_X
@@ -156,8 +157,8 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: FT_MOTION
-  long: Specify the vibration tolerance levels for the X and Y axes, which are particularly important when using Enhanced Input (EI) shaper modes.
-  comment: Vibration tolerance used by EI input shapers for X axis
+  long: The fraction of residual vibration the shaper may leave at the target frequency in return for working over a wider band. Only the EI, 2HEI and 3HEI shapers use it; the others ignore it. At 0 EI behaves like ZVD. See [Input Shaper Settings](/docs/features/ft_motion.html#vibration-tolerance). Change it at runtime with [`M493`](/docs/gcode/M493.html) `Q`.
+  comment: Residual X vibration allowed (EI shapers only). See marlinfw.org/docs/features/ft_motion.html#vibration-tolerance
   members:
   - id: X
     name: FTM_SHAPING_V_TOL_X
@@ -192,19 +193,20 @@ settings:
   default: 21.0
   units: Hz
   requires: FT_MOTION
-  comment: (Hz) Default peak frequency used by input shapers
+  comment: (Hz) Default E peak frequency used by input shapers
 - name: FTM_SHAPING_ZETA_E
   file: Configuration_adv.h
   type: float
   default: 0.03
   requires: FT_MOTION
-  comment: Zeta used by input shapers for E axis
+  long: The damping ratio the extruder's Input Shaper assumes. Higher values mean less shaping. See [Input Shaper Settings](/docs/features/ft_motion.html#zeta).
+  comment: Assumed E damping ratio. Higher = less shaping. See marlinfw.org/docs/features/ft_motion.html#zeta
 - name: FTM_SHAPING_V_TOL_E
   file: Configuration_adv.h
   type: float
   default: 0.05
   requires: FT_MOTION
-  comment: Vibration tolerance used by EI input shapers for E axis
+  comment: Residual E vibration allowed (EI shapers only). See marlinfw.org/docs/features/ft_motion.html#vibration-tolerance
 - name: FTM_SMOOTHING
   file: Configuration_adv.h
   type: switch
@@ -252,6 +254,12 @@ settings:
   default: 1.875
   requires: FT_MOTION && FTM_POLYS
   comment: Max acceleration overshoot factor for POLY6 (1.25 to 1.875)
+- name: FTM_MINIMUM_CRUISE_RATIO
+  file: Configuration_adv.h
+  type: float
+  default: 0.5
+  requires: FT_MOTION
+  comment: Minimum fraction of distance to spend at cruising speed (0.0f disables) Reduces vibrations and extrusion artefacts in short blocks like small surface features and thin solid infills
 - name: FTM_CONSTANT_JOLT
   file: Configuration_adv.h
   type: switch
@@ -356,7 +364,8 @@ settings:
   file: Configuration_adv.h
   type: float
   requires: ANY(INPUT_SHAPING_X, INPUT_SHAPING_Y, INPUT_SHAPING_Z) && INPUT_SHAPING_X
-  comment: 'Damping ratio of the X axis (range: 0.0 = no damping to 1.0 = critical damping).'
+  long: The damping ratio the classic ZV Input Shaper assumes for the axis, from 0 (undamped) to 1 (critically damped). It is a description of the machine, so **a higher value means less shaping effect**. See [Input Shaper Settings](/docs/features/ft_motion.html#zeta).
+  comment: Assumed X damping ratio (0=undamped, 1=critical). Higher = less shaping. marlinfw.org/docs/features/ft_motion.html#zeta
   members:
   - id: X
     name: SHAPING_ZETA_X

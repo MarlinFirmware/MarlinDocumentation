@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (253 pages).
+Every G-code page, organized by category (268 pages).
 
 ### Motion
 
@@ -67,6 +67,7 @@ Commands that control movement of the printer axes.
 | [G4](/docs/gcode/G004.html) | Dwell | 1.0.0-beta |
 | [G5](/docs/gcode/G005.html) | Bézier Cubic Spline Move | 1.1.0 |
 | [G6](/docs/gcode/G006.html) | Direct Stepper Move | - |
+| [G7](/docs/gcode/G007.html) | Laser Raster Line | 2.1.3.1 |
 | [G10](/docs/gcode/G010.html) | Retract | 1.0.0-beta |
 | [G11](/docs/gcode/G011.html) | Recover | 1.0.0-beta |
 | [G60](/docs/gcode/G060.html) | Stored Positions | - |
@@ -154,12 +155,14 @@ Probing, bed leveling, and machine calibration.
 | [M217](/docs/gcode/M217.html) | Filament swap parameters | 2.0.0 |
 | [M218](/docs/gcode/M218.html) | Set Hotend Offset | - |
 | [M290](/docs/gcode/M290.html) | Babystep | 1.1.7 |
+| [M293, M294](/docs/gcode/M293-M294.html) | Babystep Z Up and Down | 2.1.3 |
 | [M401](/docs/gcode/M401.html) | Deploy Probe | - |
 | [M402](/docs/gcode/M402.html) | Stow Probe | - |
 | [M422](/docs/gcode/M422.html) | Set Z Motor XY | 2.0.4 |
 | [M423](/docs/gcode/M423.html) | X Twist Compensation | 2.0.9.4 |
 | [M425](/docs/gcode/M425.html) | Backlash compensation | - |
 | [M665](/docs/gcode/M665.html) | Delta Configuration | - |
+| [M665](/docs/gcode/M665-polargraph.html) | Polargraph Configuration | - |
 | [M665](/docs/gcode/M665-scara.html) | SCARA Configuration | - |
 | [M666](/docs/gcode/M666.html) | Set Delta endstop adjustments | - |
 | [M666](/docs/gcode/M666-dual.html) | Dual endstop offsets | - |
@@ -269,9 +272,11 @@ Host interaction, reporting, and serial communication.
 | [M118](/docs/gcode/M118.html) | Serial print | - |
 | [M154](/docs/gcode/M154.html) | Position Auto-Report | 2.0.8.1 |
 | [M155](/docs/gcode/M155.html) | Temperature Auto-Report | - |
+| [M485](/docs/gcode/M485.html) | Send RS485 Packet | 2.1.3 |
 | [M550](/docs/gcode/M550.html) | Machine Name | - |
 | [M575](/docs/gcode/M575.html) | Serial baud rate | 2.0.0 |
 | [M876](/docs/gcode/M876.html) | Handle Prompt Response | - |
+| [M960](/docs/gcode/M960.html) | CAN Bus Status | 2.1.3 |
 
 ### EEPROM and Settings
 
@@ -298,6 +303,7 @@ Display, messages, sounds, and the LCD.
 | [M250](/docs/gcode/M250.html) | LCD Contrast | - |
 | [M255](/docs/gcode/M255.html) | LCD Sleep/Backlight Timeout | 2.0.9.4 |
 | [M256](/docs/gcode/M256.html) | LCD Brightness | 2.0.9.2 |
+| [M257](/docs/gcode/M257.html) | Switch Display Source | 2.1.3.1 |
 | [M300](/docs/gcode/M300.html) | Play Tone | - |
 | [M414](/docs/gcode/M414.html) | LCD language | 2.0.8 |
 
@@ -312,6 +318,7 @@ Power, steppers, tools, macros, and other machine control.
 | [M5](/docs/gcode/M005.html) | Spindle / Laser Off | 1.1.2 |
 | [M7-M9](/docs/gcode/M007-M009.html) | Coolant Controls | - |
 | [M10, M11](/docs/gcode/M010-M011.html) | Vacuum / Blower Control | 2.0.8 |
+| [M12](/docs/gcode/M012.html) | Closed Loop Sync | 2.0.0 |
 | [M17](/docs/gcode/M017.html) | Enable Steppers | - |
 | [M18, M84](/docs/gcode/M018.html) | Disable steppers | - |
 | [M42](/docs/gcode/M042.html) | Set Pin State | - |
@@ -343,9 +350,14 @@ Power, steppers, tools, macros, and other machine control.
 | [M412](/docs/gcode/M412.html) | Filament Runout | 2.0.0 |
 | [M413](/docs/gcode/M413.html) | Power-loss Recovery | 2.0.0 |
 | [M605](/docs/gcode/M605.html) | Multi Nozzle Mode | - |
+| [M649](/docs/gcode/M649.html) | Laser Raster and Pulse Options | 2.1.3.1 |
 | [M672](/docs/gcode/M672.html) | Duet Smart Effector sensitivity | 2.0.2 |
 | [M701](/docs/gcode/M701.html) | Load filament | - |
 | [M702](/docs/gcode/M702.html) | Unload filament | - |
+| [M704](/docs/gcode/M704.html) | Preload to MMU | 2.1.3 |
+| [M705](/docs/gcode/M705.html) | Eject Filament | 2.1.3 |
+| [M706](/docs/gcode/M706.html) | Cut Filament | 2.1.3 |
+| [M709](/docs/gcode/M709.html) | MMU Power and Reset | 2.1.3 |
 | [M810-M819](/docs/gcode/M810-M819.html) | G-code macros | - |
 | [M820](/docs/gcode/M820.html) | Report G-code macros | 2.1.3 |
 | [M900](/docs/gcode/M900.html) | Linear Advance Factor | - |
@@ -424,6 +436,8 @@ Diagnostics and developer tools.
 | [M100](/docs/gcode/M100.html) | Free Memory | - |
 | [M119](/docs/gcode/M119.html) | Endstop States | - |
 | [M122](/docs/gcode/M122.html) | TMC Debugging | 1.1.7 |
+| [M707](/docs/gcode/M707.html) | Read MMU Register | 2.1.3 |
+| [M708](/docs/gcode/M708.html) | Write MMU Register | 2.1.3 |
 | [M7219](/docs/gcode/M7219.html) | MAX7219 Control | - |
 
 ### Network
@@ -435,6 +449,7 @@ Ethernet and network settings.
 | [M552](/docs/gcode/M552.html) | Ethernet IP Address, Network IF | 2.0.8 |
 | [M553](/docs/gcode/M553.html) | Ethernet Subnet Mask | 2.0.8 |
 | [M554](/docs/gcode/M554.html) | Ethernet Gateway IP Address | 2.0.8 |
+| [M587](/docs/gcode/M587.html) | MKS WiFi Network | 2.1.3 |
 
 ### I2C and External Devices
 
@@ -500,8 +515,8 @@ Click on any command in the table above to view its detailed documentation.
 
 If you find errors or want to improve the documentation, please:
 
-1. Fork the [MarlinDocumentation](https://github.com/MarlinFirmware/MarlinDocumentation) repository
+1. Fork the [MarlinDocumentation](//github.com/MarlinFirmware/MarlinDocumentation) repository
 2. Edit the G-code page in the `docs/gcode/` directory
 3. Submit a pull request
 
-See the [Contributing Guide](/docs/development/contributing.html) for more information.
+See the [Contributing Guide](/docs/basics/contributing.html) for more information.
