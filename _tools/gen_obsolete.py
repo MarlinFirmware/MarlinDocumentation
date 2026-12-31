@@ -31,6 +31,15 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / '_data'
 NAME = re.compile(r'\b[A-Z][A-Z0-9_]{3,}\b')
 WORD = re.compile(r'\b[A-Za-z_][A-Za-z0-9_]{3,}\b')  # option names, including legacy mixed-case ones such as DEFAULT_Kp
+CONTEXT = re.compile(r'\bfor\s+[A-Z][A-Z0-9_]{3,}(?:\s*(?:,|or|and)\s*[A-Z][A-Z0-9_]{3,})*')
+
+# Names that no release's option headers mention but that a release's firmware source still read, so the
+# tag scan can't find their last version. Each value is the last release whose source read the name.
+SOURCE_UNTIL = {
+    # 2.1.3 tested these in Conditionals-5-post.h and its #error told users to enable them.
+    'TEMP_SENSOR_0_FORCE_HW_SPI': '2.1.3', 'TEMP_SENSOR_1_FORCE_HW_SPI': '2.1.3',
+    'TEMP_SENSOR_2_FORCE_HW_SPI': '2.1.3', 'TEMP_SENSOR_BED_FORCE_HW_SPI': '2.1.3',
+}
 SKIP = {'ENABLED', 'DISABLED', 'ANY', 'ALL', 'NONE', 'EITHER', 'BOTH', 'GITHUB_ACTION', 'HIGH', 'LOW', 'TRUE', 'FALSE',
         'MARLIN', 'PLEASE', 'NOTE', 'HINT', 'SEE', 'USE', 'AND', 'FOR', 'WITH', 'THE', 'XYZ', 'XYZE'}
 
@@ -94,7 +103,9 @@ def parse_changes(text, current):
         # A pattern rename ('A_[XY] is now B_[XY]') pairs each expansion positionally.
         toks = re.findall(r'[A-Z][A-Z0-9_\[\]()|]{3,}', msg)
         old_pats = [t for t in toks if set(expand(t)) & names]
-        new_pats = [t for t in toks if any(n in current and n not in names for n in expand(t))]
+        # Names in a 'for X or Y' clause (FEEDRATE_SCALING ... for SCARA or AXEL_TPARA) say where the rule applies (e.g. kinematics); they aren't replacements.
+        ctx = set(re.findall(r'[A-Z][A-Z0-9_]{3,}', ' '.join(CONTEXT.findall(msg))))
+        new_pats = [t for t in toks if t not in ctx and any(n in current and n not in names for n in expand(t))]
         per_name = {}
         if len(old_pats) == 1 and len(new_pats) == 1 and len(expand(old_pats[0])) == len(expand(new_pats[0])) > 1:
             for o, n in zip(expand(old_pats[0]), expand(new_pats[0])):
@@ -194,7 +205,7 @@ def main():
                 if n in defs:
                     last[n] = t
         for n in todo:
-            entries[n]['until'] = last.get(n) or entries[n].get('abm_from')
+            entries[n]['until'] = last.get(n) or SOURCE_UNTIL.get(n) or entries[n].get('abm_from')
     for n, e in entries.items():
         if n in cached and 'until' not in e:
             e['until'] = cached[n].get('until')  # absent in the file = gone before 1.1.0
