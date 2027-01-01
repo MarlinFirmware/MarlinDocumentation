@@ -91,8 +91,21 @@ Define `Z_STEPPER_ALIGN_XY` as one `{ X, Y }` pair per Z stepper:
 - The coordinates are machine coordinates and do not shift with the `M206` home offset.
 
 If you leave `Z_STEPPER_ALIGN_XY` undefined, Marlin picks the points for you from the edges of the probeable
-area. For two steppers it uses the left and right edges at the Y center; set `Z_STEPPERS_ORIENTATION` to `1`
-for motors at the front and back instead. For three or four steppers the points go to the corners (and, with
+area. For two steppers `Z_STEPPERS_ORIENTATION` says where the first point (for Z1) goes:
+
+| Value | Z1 point | Z2 point |
+|-------|----------|----------|
+| `0` (default) | left edge, Y center | right edge, Y center |
+| `1` | front edge, X center | back edge, X center |
+| `2` | right edge, Y center | left edge, Y center |
+| `3` | back edge, X center | front edge, X center |
+
+Values `2` and `3` (since 2.1.3.2) are `0` and `1` in reverse, for printers whose Z1 motor is on the right or at
+the back. Any other value stops the build. If you change the value on a printer that has already saved its
+settings, the old points stay in EEPROM and keep being used. Send [`M422 R`](/docs/gcode/M422.html) to load the new
+defaults, then [`M500`](/docs/gcode/M500.html) to save them.
+
+For three or four steppers the points go to the corners (and, with
 three, one edge center), and `Z_STEPPERS_ORIENTATION` chooses which corner is first. The diagram in
 `Configuration_adv.h` above that option shows the four layouts.
 

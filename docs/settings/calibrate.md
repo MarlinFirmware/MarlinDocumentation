@@ -686,10 +686,11 @@ settings:
   default: 0
   disabled: true
   requires: Z_STEPPER_AUTO_ALIGN && !Z_STEPPER_ALIGN_XY
+  brief: Where the automatic Z alignment points go when Z_STEPPER_ALIGN_XY is not defined. With two Z steppers, 0 puts Z1 on the left, 1 at the front, 2 on the right and 3 at the back (2 and 3 since 2.1.3.2). After changing it, send M422 R then M500 to replace the points saved in EEPROM.
   comment: |-
     Orientation for the automatically-calculated probe positions. Override Z stepper align points with 'M422 S&lt;index&gt; X&lt;pos&gt; Y&lt;pos&gt;'
 
-    2 Steppers:  (0)     (1) |       |   2   | | 1   2 |       | |       |   1   |
+    2 Steppers:  (0)     (1)     (2)     (3) |       |   2   |       |   1   | | 1   2 |       | 2   1 |       | |       |   1   |       |   2   |
 
     3 Steppers:  (0)     (1)     (2)     (3) |   3   | 1     | 2   1 |     2 | |       |     3 |       | 3     | | 1   2 | 2     |   3   |     1 |
 
