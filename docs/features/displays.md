@@ -223,6 +223,33 @@ The `SHOW_BOOTSCREEN` logo, `LCD_TIMEOUT_TO_STATUS`, `STATUS_MESSAGE_SCROLLING`,
 [LCD settings page](/docs/settings/lcd.html). Custom images are covered on
 [Boot and Status Screens](/docs/configuration/boot_status_screen.html).
 
+## The Configuration menu
+
+On a MarlinUI display (character LCDs, graphical LCDs and color TFTs with the standard menus), the **Configuration**
+menu changed in 2.1.3.2. Marlin 2.1.3.1 and earlier still have the old layout.
+
+**2.1.3.2 and later.** There is no **Advanced Settings** menu. **Configuration** lists these categories, each shown
+only when the firmware has something to put in it:
+
+| Category | What it holds (when enabled) |
+|----------|------------------------------|
+| **Motion** | Set Home Offsets, Homing Feedrate, Max Speed, Acceleration, Input Shaping, Jerk or Junction Dev, Steps/mm, Backlash, Drive Strength, TMC Drivers, Kinematics Settings |
+| **Temperature** | Preheat settings, Hotend Idle Timeout, Heater Tuning (PID, MPC and autotune), Controller Fan, Fan Tacho Check |
+| **Extruder** | Tool Change, Tool Migration, Tool Offsets, IDEX Mode, Retract, Advance K, nonlinear extrusion |
+| **Filament** | Runout Sensor, volumetric extrusion and filament diameter, load and unload lengths, runout and motion distances |
+| **Probe** | Delta Calibration, BLTouch, TouchMI. Hidden while the printer is busy. |
+| **Display & Sound** | Brightness, Contrast, LCD Timeout, Sound |
+| **System** | Power Outage, media update, Password Settings, Export Settings, Debug Menu |
+
+Below the categories are **Store Settings**, **Load Settings**, **Restore Defaults** and **Initialize EEPROM**.
+**Restore Defaults** now asks for confirmation. **Steps/mm**, **Tool Offsets** and **IDEX Mode** are hidden while
+the printer is busy.
+
+**2.1.3.1 and earlier.** **Configuration** holds **Advanced Settings** (home offsets, speeds, acceleration, jerk,
+steps/mm, backlash, drive strength, TMC drivers, a **Temperature** and a **Filament** submenu, password, Initialize
+EEPROM, Export Settings) plus a flat list of other items such as Tool Change, Retract, Runout Sensor, Controller Fan
+and Debug Menu. **Restore Defaults** acts without asking.
+
 ## Enabling the display
 
 1. Uncomment **one** controller option in the "LCD / Controller Selection" part of `Configuration.h`. Marlin

@@ -326,7 +326,7 @@ timeout plus the idle time.
 
 With [`CONTROLLER_FAN_EDITABLE`](/docs/settings/fans.html#CONTROLLER_FAN_EDITABLE), [`M710`](/docs/gcode/M710.html)
 changes the four settings, and [`CONTROLLER_FAN_MENU`](/docs/settings/fans.html#CONTROLLER_FAN_MENU) adds
-**Configuration › Controller Fan** to the LCD with the same items.
+**Configuration › Temperature › Controller Fan** (**Configuration › Controller Fan** in 2.1.3.1 and earlier) to the LCD with the same items.
 
 | `M710` | LCD item | Setting |
 |---|---|---|
@@ -418,7 +418,7 @@ assuming two per revolution as on standard PC fans; the configuration notes that
   **Fan speed fault**. If a print is running and that hotend has a target, the printer is halted. If it has no
   target, the next command pauses the print (with `PARK_HEAD_ON_PAUSE`) or halts it. If the printer is idle, the
   hotend's target is set to 0. Once the fan turns again and the printer is idle, the alert clears.
-- The check can be switched off and on at the LCD (**Configuration › Fan Tacho Check**) and is saved with `M500`.
+- The check can be switched off and on at the LCD (**Configuration › Temperature › Fan Tacho Check**, or **Configuration › Fan Tacho Check** in 2.1.3.1 and earlier) and is saved with `M500`.
   It is on after `M502`.
 
 A 3-wire fan on a switched header only produces a valid speed signal while it is powered. If

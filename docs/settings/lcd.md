@@ -2326,7 +2326,7 @@ settings:
   disabled: true
   since: 2.1.3.1
   requires: HAS_MEDIA && HAS_MARLINUI_MENU && DISABLED(DISABLE_M503, SDCARD_READONLY)
-  brief: Add "Export Settings" to the Advanced Settings menu, to write the current settings to the SD card.
+  brief: Add "Export Settings" to the Configuration > System menu (Advanced Settings in 2.1.3.1 and earlier), to write the current settings to the SD card.
   long: The file `M503.G` in the root of the SD card holds the [`M503`](/docs/gcode/M503.html) report. Print it to load the settings again, for example after a firmware update resets the EEPROM. Requires `M503` (no `DISABLE_M503`) and a writable SD card (no `SDCARD_READONLY`).
   comment: Write settings to the SD card root as M503.g. Replay to restore settings.
 - name: BINARY_FILE_TRANSFER

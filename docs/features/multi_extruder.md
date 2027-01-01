@@ -282,7 +282,7 @@ need exactly 5 `EXTRUDERS` and `NOZZLE_PARK_FEATURE`. The unit has its own comma
 [`TOOLCHANGE_FILAMENT_SWAP`](/docs/settings/tool_change.html#TOOLCHANGE_FILAMENT_SWAP) retracts the old filament and
 primes the new one at each tool change. It is essential on a single nozzle and useful on any printer whose idle
 nozzle oozes. All of these can be changed at runtime with [`M217`](/docs/gcode/M217.html) or the display's
-**Configuration > Tool Change** menu, and saved with [`M500`](/docs/gcode/M500.html).
+**Configuration > Extruder > Tool Change** menu (**Configuration > Tool Change** in 2.1.3.1 and earlier), and saved with [`M500`](/docs/gcode/M500.html).
 
 | Setting | Default | `M217` | What it does |
 |---|---|---|---|

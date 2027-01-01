@@ -447,7 +447,8 @@ X2, `M912 E1` clears E1 only).
 
 ## The LCD menu
 
-On a display with menus, **Configuration > Advanced Settings > TMC Drivers** has:
+On a display with menus, **Configuration > Motion > TMC Drivers** has (**Configuration > Advanced Settings > TMC Drivers** in
+2.1.3.1 and earlier; see [menu layout](/docs/features/displays.html#the-configuration-menu)):
 
 - **Driver Current**: the run current of each driver, 100 to 3000 mA.
 - **Hybrid Threshold** and **Homing Hybrid Thrs**, with `HYBRID_THRESHOLD` and `HOMING_HYBRID_THRESHOLD`.

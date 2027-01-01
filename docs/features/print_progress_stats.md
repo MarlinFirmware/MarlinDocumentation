@@ -166,8 +166,8 @@ display. That line also holds the status message, so the two take turns:
   `PROGRESS_BAR_MSG_TIME`, then leaves the bar in place.
 - [`PROGRESS_MSG_EXPIRE`](/docs/settings/lcd.html#PROGRESS_MSG_EXPIRE) (0, keep forever) clears a message after
   that many milliseconds once the bar is showing. The countdown is held while the print is paused.
-- [`LCD_PROGRESS_BAR_TEST`](/docs/settings/lcd.html#LCD_PROGRESS_BAR_TEST) adds **Configuration > Debug Menu >
-  Progress Bar Test**, where turning the knob moves the bar from 0 to 100%.
+- [`LCD_PROGRESS_BAR_TEST`](/docs/settings/lcd.html#LCD_PROGRESS_BAR_TEST) adds **Configuration > System > Debug Menu >
+  Progress Bar Test** (no **System** level in 2.1.3.1 and earlier), where turning the knob moves the bar from 0 to 100%.
 
 TFTGLCD panels turn the bar on automatically when media support is enabled.
 

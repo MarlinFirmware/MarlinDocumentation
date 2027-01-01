@@ -161,7 +161,7 @@ which would leave a mark on the part.
   spreads the correction over that many millimeters of travel. The configuration warns that it costs memory and
   computation.
 - [`BACKLASH_GCODE`](/docs/settings/motion.html#BACKLASH_GCODE) adds [`M425`](/docs/gcode/M425.html), the
-  **Advanced Settings > Backlash** menu (Correction in %, a distance per axis, Smoothing), and EEPROM storage.
+  **Configuration > Motion > Backlash** menu (**Advanced Settings > Backlash** in 2.1.3.1 and earlier) (Correction in %, a distance per axis, Smoothing), and EEPROM storage.
   Without it the configured values are fixed in the firmware.
 - [`MEASURE_BACKLASH_WHEN_PROBING`](/docs/settings/motion.html#MEASURE_BACKLASH_WHEN_PROBING) (enabled by
   default under `BACKLASH_GCODE`) measures Z backlash every time the probe touches the bed.

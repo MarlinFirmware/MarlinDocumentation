@@ -86,7 +86,7 @@ The symptoms in the [troubleshooting table](#troubleshooting) overlap (ringing, 
 4. **Change JD as the print goes up.** Raise JD in steps over the height of the print, for example `0.010`, `0.015`, `0.020`, ... `0.050`, changing every 5 mm. You can:
    - Add `M205 J<value>` lines to the G-code file at the matching layer changes (search for your slicer's layer-change comment), or
    - Use your slicer's "insert G-code at height" or layer-change custom G-code feature, or
-   - Change *Configuration > Advanced Settings > Junction Dev* on the LCD while printing.
+   - Change *Configuration > Motion > Junction Dev* (*Configuration > Advanced Settings > Junction Dev* in 2.1.3.1 and earlier; see [menu layout](/docs/features/displays.html#the-configuration-menu)) on the LCD while printing.
 5. **Inspect the result.** Pick the section with the highest JD that still has clean corners: no ringing echoes right after the corner, no rounded or bulging corners, and no blobs.
 6. **Save it.** Send `M205 J<value>` and then [`M500`](/docs/gcode/M500.html) to store it in EEPROM, or set `JUNCTION_DEVIATION_MM` in `Configuration.h` and rebuild.
 

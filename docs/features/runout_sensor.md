@@ -293,11 +293,15 @@ right at the extruder, and set up a motion sensor as described in
 
 On a display with menus:
 
-- **Configuration > Runout Sensor** turns detection on and off (the same flag as `M412 S`) and resets the sensor.
-- **Configuration > Advanced Settings > Filament > Runout Dist mm** sets the runout distance (1–999 mm), and
+- **Configuration > Filament > Runout Sensor** turns detection on and off (the same flag as `M412 S`) and resets
+  the sensor.
+- **Configuration > Filament > Runout Dist mm** sets the runout distance (1–999 mm), and
   **Motion Dist mm** sets the jam distance (0–10 mm) with `FILAMENT_SWITCH_AND_MOTION`.
-- With [`LCD_ENDSTOP_TEST`](/docs/settings/lcd.html#LCD_ENDSTOP_TEST), **Configuration > Debug Menu > Endstop
-  Test** shows a **Filament** line per sensor reading `PRESENT` or `out`.
+- In 2.1.3.1 and earlier, **Runout Sensor** is directly under **Configuration**, the distances are under
+  **Configuration > Advanced Settings > Filament**, and **Debug Menu** is directly under **Configuration**
+  ([menu layout](/docs/features/displays.html#the-configuration-menu)).
+- With [`LCD_ENDSTOP_TEST`](/docs/settings/lcd.html#LCD_ENDSTOP_TEST), **Configuration > System > Debug Menu >
+  Endstop Test** shows a **Filament** line per sensor reading `PRESENT` or `out`.
 
 `M500` saves the enabled state, the runout distance and the motion distance, and
 [`M503`](/docs/gcode/M503.html) lists them as an `M412` line under "Filament runout sensor". `M502` restores the
@@ -328,7 +332,7 @@ configured defaults. Host handling (`H`) is never saved.
 | Continue missing after a change | The sensor still reads "no filament" | As above. If the sensor is fine, check `FIL_RUNOUT_STATE`. |
 | `M600` runs on the wrong tool | Multiple sensors without `%c` in the script | Use `"M600 T%c"`. |
 | **Runout Sensor** menu item missing | Firmware built without `FILAMENT_RUNOUT_SENSOR`, or a display without the standard Marlin menus | Rebuild with the sensor enabled. Other display UIs have their own settings screens. |
-| **Runout Dist mm** missing | Firmware built without `FILAMENT_RUNOUT_DISTANCE_MM`, or without an **Advanced Settings > Filament** menu | Define `FILAMENT_RUNOUT_DISTANCE_MM`; use `M412 D` meanwhile. |
+| **Runout Dist mm** missing | Firmware built without `FILAMENT_RUNOUT_DISTANCE_MM`, or without a **Configuration > Filament** menu (**Advanced Settings > Filament** in 2.1.3.1) | Define `FILAMENT_RUNOUT_DISTANCE_MM`; use `M412 D` meanwhile. |
 | Build error about `M600` | The default script with `ADVANCED_PAUSE_FEATURE` disabled | Enable it, or change the script. |
 
 ## Pitfalls
