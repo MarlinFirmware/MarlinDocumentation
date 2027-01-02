@@ -49,8 +49,8 @@ Each zone is its own heater: it has its own target temperature, its own PID loop
 
 - **Thermal protection** runs for every zone. MAXTEMP, MINTEMP, thermal runaway and the heating watchdog are checked
   per zone using the normal bed settings (`BED_MAXTEMP`, `BED_MINTEMP`, `THERMAL_PROTECTION_BED_PERIOD` and so on). A
-  fault in one zone halts the printer like any bed fault, and the serial message names the zone, for example
-  `Bed zone 2 MAXTEMP` or `Bed zone 1 heating failed`. See [Thermal Protection](/docs/features/thermal_protection.html).
+  fault in one zone halts the printer like any bed fault. Most faults name the zone on the serial port, for example
+  `Bed zone 2 MAXTEMP` or `Bed zone 1 heating failed`. Thermal runaway doesn't say which zone it was. See [Thermal Protection](/docs/features/thermal_protection.html).
 - **Active zones.** One set of zones is *active*. Bed commands that don't name a zone (`M140 S60`, `M190 S60`,
   LCD preheat) apply to the active zones only. Pick the active zones with [`M142`](/docs/gcode/M142.html).
 - **Features that heat the bed on their own**, such as [`G26`](/docs/gcode/G026.html), [`G76`](/docs/gcode/G076.html) and
@@ -139,7 +139,8 @@ M500                    ; save
 
 [`M303`](/docs/gcode/M303.html) reports the result as `M304 A1 P… I… D…`. Set values by hand with
 [`M304 A<zone> P… I… D…`](/docs/gcode/M304.html). `M304` with no parameters lists every zone. With `PID_EDIT_MENU` and
-`PID_AUTOTUNE_MENU`, the Advanced Settings Temperature menu has **Zone _n_ PID-P/I/D** and **Autotune Zone _n_** items.
+`PID_AUTOTUNE_MENU`, **Configuration > Temperature > Heater Tuning** has **Zone _n_ PID-P/I/D** and **Autotune Zone _n_**
+items.
 
 For how to judge a result and the test conditions, see [PID Temperature Control](/docs/features/pid_tuning.html).
 
