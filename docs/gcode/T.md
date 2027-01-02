@@ -49,6 +49,9 @@ Use `T0`, `T1`, etc. to switch to the respective physical or virtual tool. See [
 
 In Marlin 2.1.3 and up you can use `T` with no tool number to report the current tool index to the serial console.
 
+#### For a Plotter Pen Changer
+With `PEN_CHANGER`, `T` changes pens and also takes `T-1` to put the pen back. See [T0-T15: Change Pen](T-pen-changer.html).
+
 #### For MMU 2 (and Clones)
 See the [MMU2 Special Commands](T-mmu2.html) page for information about special commands `T?`, `Tc`, and `Tx`.
 
