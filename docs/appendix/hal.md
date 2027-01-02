@@ -65,6 +65,25 @@ Espressif ESP32 (dual-core Xtensa) using the upstream Arduino-ESP32 core on the 
   ----|---------|-----|-----|----|-----|---
   [ESP32](//www.espressif.com/en/products/socs/esp32)|Tensilica Xtensa LX6|240MHz|---|---|3.3V|---
 
+##### ESP-IDF 5 environments
+
+Since 2.1.3.2 there are two more PlatformIO environments that build with arduino-esp32 3.0.4 (ESP-IDF 5.1) and ESP3DLib 3.0 for `ESP3D_WIFISUPPORT`:
+
+  environment|board
+  ----|----
+  `esp32_idf5`|`BOARD_ESPRESSIF_ESP32`
+  `mks_tinybee_idf5`|`BOARD_MKS_TINYBEE`
+
+- The older environments (`esp32_idf3`, `esp32_idf4`, `mks_tinybee`, etc.) are unchanged. Other ESP32 boards stay on their current environments.
+- There are no new Configuration options.
+- ESP3DLib is pinned to a fork ([ellensp/ESP3DLib](//github.com/ellensp/ESP3DLib) at `b54e574`) until [luc-github/ESP3DLib#99](//github.com/luc-github/ESP3DLib/pull/99) and [#101](//github.com/luc-github/ESP3DLib/pull/101) are merged.
+- Only the MKS TinyBee and a generic ESP32 devkit have been tested on hardware.
+
+{: .warning }
+> **Moving an MKS TinyBee to `mks_tinybee_idf5`:** `mks_tinybee_idf5` uses a new partition table (`esp32_8MB.csv`) with a 128 KB NVS instead of the 20 KB NVS in `default_8MB.csv`. The first flash over USB writes that table, so saved Marlin settings and ESP3D settings, including WiFi credentials, are erased. Record your settings with `M503` before you flash.
+>
+> An update over the web interface or OTA does not change the partition table. That board keeps the 20 KB NVS, where `M500` can fail without reporting an error when ESP3DLib 3.0 is used. Flash over USB once to get the new table.
+
 #### GD32_MFL
 
 GigaDevice GD32F1/GD32F3 MCUs using the third-party MFL Arduino core ([bmourit/ArduinoCore-MFL](//github.com/bmourit/ArduinoCore-MFL)). This is not the Maple or STM32duino core.
