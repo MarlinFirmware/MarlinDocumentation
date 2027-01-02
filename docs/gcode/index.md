@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (270 pages).
+Every G-code page, organized by category (272 pages).
 
 ### Motion
 
@@ -154,6 +154,7 @@ Probing, bed leveling, and machine calibration.
 | [M210](/docs/gcode/M210.html) | Homing Feedrate | 2.1.3 |
 | [M217](/docs/gcode/M217.html) | Filament swap parameters | 2.0.0 |
 | [M218](/docs/gcode/M218.html) | Set Hotend Offset | - |
+| [M218](/docs/gcode/M218-pen-changer.html) | Set Pen Offset | 2.1.3.2 |
 | [M290](/docs/gcode/M290.html) | Babystep | 1.1.7 |
 | [M293, M294](/docs/gcode/M293-M294.html) | Babystep Z Up and Down | 2.1.3 |
 | [M401](/docs/gcode/M401.html) | Deploy Probe | - |
@@ -374,6 +375,7 @@ Power, steppers, tools, macros, and other machine control.
 | [M999](/docs/gcode/M999.html) | STOP Restart | - |
 | [T?, Tc, Tx](/docs/gcode/T-mmu2.html) | MMU2 Special Commands | 2.0.0 |
 | [T0-T7](/docs/gcode/T.html) | Select or Report Tool | - |
+| [T0-T15](/docs/gcode/T-pen-changer.html) | Change Pen | 2.1.3.2 |
 
 ### Trinamic Drivers
 
