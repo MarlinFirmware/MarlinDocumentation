@@ -46,6 +46,7 @@ repeated here.
 
 - [Thermal Protection](/docs/features/thermal_protection.html): the heater safety checks, MINTEMP/MAXTEMP, the watchdog, and what each error means.
 - [PID Temperature Control](/docs/features/pid_tuning.html): tune the hotend, bed and chamber with M303, or choose bang-bang.
+- [Bed Heating Zones](/docs/features/bed_zones.html): split a large bed into separately heated zones, select them with M142 and tune each one.
 - [Model Predictive Temperature Control](/docs/features/model_predictive_control.html): a physics-based alternative to PID for steadier hotend temperatures.
 - [Fans](/docs/features/fans.html): part-cooling fans and their PWM options, hotend auto fans, the controller fan, chamber and cooler fans.
 - [Power Supply Control](/docs/features/psu_control.html): switch the supply with M80/M81, automatic power on and off, idle shutdown.

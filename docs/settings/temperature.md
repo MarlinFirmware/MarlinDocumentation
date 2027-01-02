@@ -591,6 +591,96 @@ settings:
   units: °C
   requires: '!PIDTEMPBED && ANY(BED_LIMIT_SWITCHING, PELTIER_BED)'
   comment: (°C) Only set the relevant heater state when ABS(T-target) &gt; `BED_LIMIT_HYSTERESIS`
+- name: BED_ZONES
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.2
+  long: |-
+    Split the heated bed into 2 to 16 zones that heat independently. Each zone has its own heater output, thermistor, PID or bang-bang loop and thermal protection, and G-code can heat one zone, a group of zones, or the active zones chosen with [`M142`](/docs/gcode/M142.html). See [Bed Heating Zones](/docs/features/bed_zones.html) for setup.
+
+    The bed must use a thermistor (`TEMP_SENSOR_BED`), and each zone after the first needs a spare heater output and a spare thermistor input on the board. The build stops if `BED_ZONES` is combined with `PELTIER_BED` or with one of these displays: JyersUI, ProUI, Sovol SV06 RTS, Creality RTS, DGUS (classic and Reloaded), or the MKS LVGL UI (`TFT_LVGL_UI`).
+
+    Tested in the simulator only. It has not been tested on real hardware yet.
+  comment: |-
+    Bed Heating Zones
+
+    Divide the heated bed into independently controlled zones, each with its own heater output pin and thermistor input pin. Zones are selected by bitmask or individual index via G-code (M140/M190 K&lt;mask&gt; / A&lt;index&gt;, M142 to set the persistent active mask).
+
+    Requires HAS_HEATED_BED.
+- name: BED_ZONES_COUNT
+  file: Configuration_adv.h
+  type: int
+  default: 4
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: The number of zones, one per heater. The build accepts 1 to 16, but the zone features (M142, the `A`/`K` parameters and the per-zone reports) only exist with 2 or more. With 1 the bed works as a normal single bed.
+  comment: 'Number of zones (1–16). Must be an explicit integer — used in preprocessor #if guards. SanityCheck.h verifies the pin arrays match this count.'
+- name: BED_ZONE_HEATER_PINS
+  file: Configuration_adv.h
+  type: array
+  default: '{ HEATER_BED_PIN, 4, 5, 6 }'
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: One heater output pin per zone, exactly `BED_ZONES_COUNT` entries. The first entry must be `HEATER_BED_PIN`. The other zones need spare heater outputs (for example an unused hotend heater output) rated for the zone heater's current. All zones use the `HEATER_BED_INVERTING` setting.
+  comment: Heater output pins for each zone. Zone 0 defaults to the board's HEATER_BED_PIN. Additional zones require explicit pin assignments.
+- name: BED_ZONE_SENSOR_PINS
+  file: Configuration_adv.h
+  type: array
+  default: '{ TEMP_BED_PIN, 3, 4, 5 }'
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: One thermistor input pin per zone, exactly `BED_ZONES_COUNT` entries. The first entry must be `TEMP_BED_PIN`. The other zones need spare analog thermistor inputs.
+  comment: Thermistor input pins for each zone. Zone 0 defaults to the board's TEMP_BED_PIN.
+- name: BED_ZONE_SENSOR_TYPE_*
+  file: Configuration_adv.h
+  type: int
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: The thermistor type for zone 1, 2, and so on, using the same numbers as `TEMP_SENSOR_BED`. Zone 0 always uses `TEMP_SENSOR_BED`, and any zone left undefined uses it too, so define these only for zones with a different thermistor.
+  comment: Thermistor types for each zone (same type codes as `TEMP_SENSOR_BED`). Zone 0 always uses `TEMP_SENSOR_BED`. Define zone 1+ only when they differ from `TEMP_SENSOR_BED`. The correct thermistor table will be included automatically via ANY_THERMISTOR_IS.
+  members:
+  - id: '1'
+    name: BED_ZONE_SENSOR_TYPE_1
+    default: 1
+    disabled: true
+  - id: '2'
+    name: BED_ZONE_SENSOR_TYPE_2
+    default: 5
+  - id: '3'
+    name: BED_ZONE_SENSOR_TYPE_3
+    default: 1
+    disabled: true
+- name: BED_ZONE_MASK_COUNT
+  file: Configuration_adv.h
+  type: int
+  default: 2
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: The number of zone presets in `BED_ZONE_MASKS`. Leave undefined (or 0) for no presets, in which case all zones are active at power-on.
+  comment: |-
+    Named zone mask presets (numbered 0-based, no string names). Each mask is a uint16_t bitmask: bit n selects zone n. Preset 0 is the power-on default (also the M502 reset value). Use M142 P&lt;index&gt; to select a preset, M142 K&lt;bitmask&gt; for a raw mask.
+
+    Example: 4-zone bed (zones 0-3), two presets: P0 — all four zones (0b00001111 = 15) P1 — front two zones only (0b00000011 = 3)
+- name: BED_ZONE_MASKS
+  file: Configuration_adv.h
+  type: array
+  default: '{ 0b00001111, 0b00000011 }'
+  since: 2.1.3.2
+  requires: BED_ZONES
+  long: Zone presets for [`M142 P`](/docs/gcode/M142.html). Each entry is a bitmask where bit *n* selects zone *n*, and there must be exactly `BED_ZONE_MASK_COUNT` entries. Preset 0 is the active set at power-on and after `M502`.
+  shared_comment: |-
+    Named zone mask presets (numbered 0-based, no string names). Each mask is a uint16_t bitmask: bit n selects zone n. Preset 0 is the power-on default (also the M502 reset value). Use M142 P&lt;index&gt; to select a preset, M142 K&lt;bitmask&gt; for a raw mask.
+
+    Example: 4-zone bed (zones 0-3), two presets: P0 — all four zones (0b00001111 = 15) P1 — front two zones only (0b00000011 = 3)
+- name: BED_ZONE_PID_VALUES
+  file: Configuration_adv.h
+  type: array
+  default: '{ { DEFAULT_BED_KP, DEFAULT_BED_KI, DEFAULT_BED_KD }, {          10.00,          0.023,          305.4  }, {          10.00,          0.023,          305.4  }, {          10.00,          0.023,          305.4  } }'
+  since: 2.1.3.2
+  requires: BED_ZONES && PIDTEMPBED
+  long: Default PID values for each zone as `{ Kp, Ki, Kd }`, one entry per zone. Without this option every zone starts with `DEFAULT_BED_KP`, `DEFAULT_BED_KI` and `DEFAULT_BED_KD`. Tune a zone with `M303 E-1 A<zone>`, set it with `M304 A<zone>`, and save with `M500`.
+  comment: Per-zone { Kp, Ki, Kd } — must have exactly `BED_ZONES_COUNT` entries. Zone 0 uses `DEFAULT_BED_K*` from Configuration.h; adjust zones 1+ as needed.
 - name: HEATER_CHAMBER_PIN
   file: Configuration_adv.h
   type: enum

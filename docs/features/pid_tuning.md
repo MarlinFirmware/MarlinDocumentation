@@ -148,6 +148,9 @@ the Preheat 1 bed temperature. Bed cycles are slow because the bed is slow to he
 to take far longer than a hotend tune. The firmware waits at least 5 s between power switches on a bed or chamber (3 s on a hotend) so sensor noise
 cannot trigger a false crossing.
 
+With [bed heating zones](/docs/features/bed_zones.html), add `A<zone>` to tune one zone (`M303 E-1 A1 S60 C8 U1`).
+Each zone has its own PID values.
+
 ### Heated chamber
 
 ```gcode
