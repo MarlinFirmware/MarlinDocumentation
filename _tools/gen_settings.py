@@ -53,7 +53,7 @@ def slug(section): return re.sub(r'[^a-z0-9]+', '_', section.lower()).strip('_')
 # Page titles for sections whose name doesn't title-case well
 TITLES = {
   'lcd': 'LCD', 'cnc': 'CNC', 'psu control': 'PSU Control', 'mpc temp': 'MPC Temperature',
-  'pid temp': 'PID Temperature', 'idex': 'IDEX', 'scara': 'SCARA', 'tpara': 'TPARA',
+  'pid temp': 'PID Temperature', 'idex': 'IDEX', 'scara': 'SCARA', 'rotary delta': 'Rotary Delta', 'tpara': 'TPARA',
   'bltouch': 'BLTouch', 'eeprom': 'EEPROM', 'gcode': 'G-code', 'i2c encoders': 'I2C Encoders',
   'i2cbus': 'I2C Bus', 'nanodlp': 'NanoDLP', 'none': 'Uncategorized', 'develop': 'Development',
   'stats': 'Statistics', 'info': 'Info', 'photo': 'Photo Trigger',
