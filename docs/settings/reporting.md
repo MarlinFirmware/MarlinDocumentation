@@ -33,6 +33,20 @@ settings:
   type: switch
   disabled: true
   comment: Report the new fan speed when changed by M106 (and others)
+- name: FAN_MULTIPLIER
+  file: Configuration_adv.h
+  type: switch
+  disabled: true
+  since: 2.1.3.2
+  requires: HAS_FAN
+  long: 'Add `M106` parameters and LCD items that override the slicer''s part-cooling fan speeds during a print. `M106 L` locks the fans so `M106` and `M107` no longer change them, and `M106 U` unlocks. `M106 R<ratio>` scales the output of all part-cooling fans by 0.1 to 10. Neither setting is saved, both reset at power-up, and the end of a print job unlocks the fans. Not compatible with `LASER_SYNCHRONOUS_M106_M107`. See [Fan lock and multiplier](/docs/features/fans.html#fan-lock-and-multiplier).'
+  comment: |-
+    Add LCD menu items and M106 parameters to adjust part cooling fans while printing.
+
+    - Lock Fans: Ignore M106 / M107 speed changes (e.g., from the slicer). M106 L locks, M106 U unlocks. The end of a print job also unlocks.
+    - Fan Multiplier: Scale all part cooling fan speeds by a factor from 0.1 to 10. M106 R&lt;ratio&gt;.
+
+    Note: These settings are not saved and reset at power-up.
 - name: AUTO_REPORT_TEMPERATURES
   file: Configuration_adv.h
   type: switch

@@ -247,6 +247,30 @@ at full speed while tuning with `M303` or `M306 T`, enable
 for the fan instead of slowing the fan, see `PID_FAN_SCALING` in
 [PID Temperature Control](/docs/features/pid_tuning.html).
 
+### Fan lock and multiplier
+
+With [`FAN_MULTIPLIER`](/docs/settings/reporting.html#FAN_MULTIPLIER) (Marlin 2.1.3.2 and newer) you can override the
+slicer's part-fan speeds during a print, from G-code or the LCD, without editing the file.
+
+- **Lock:** `M106 L` locks the fans after applying any speed on the same line, so `M106 S255 L` sets full speed and
+  holds it. While locked, `M106` and `M107` don't change the fans. `M106 U` unlocks and does not apply a speed that
+  was sent while locked.
+- **Job end:** the end of a print job also unlocks, then applies the last speed each fan was sent while locked, so
+  the final `M107` in a file still turns the fan off. A fan that was sent nothing keeps its speed. The job ends
+  when the print job timer stops: at the end of a print from the media, on `M77`, or, with
+  [`PRINTJOB_TIMER_AUTOSTART`](/docs/settings/host.html#PRINTJOB_TIMER_AUTOSTART), when all the heaters are turned
+  off. A host print that never starts the timer (no `M75`, and no `PRINTJOB_TIMER_AUTOSTART`) has no job end, so
+  the fans stay locked until `M106 U`.
+- **Multiplier:** `M106 R<ratio>` scales the output of all part-cooling fans by 0.1 to 10. `M106 R0.8` runs them at
+  80 % of what the slicer asks for. A fan that is on never drops to zero, and the output stops at 255.
+- `L`, `U` and `R` without `S` (or `I`) leave the fan speed alone.
+- The LCD temperature menu has **Lock Fans** and **Fan Multiplier** items. The menu's fan speed items still work
+  while the fans are locked.
+- Neither setting is saved. Both reset at power-up, and the end of a job doesn't reset the multiplier.
+- `FAN_MULTIPLIER` needs at least one fan and can't be combined with
+  [`LASER_SYNCHRONOUS_M106_M107`](/docs/settings/cnc.html#LASER_SYNCHRONOUS_M106_M107), where it would scale the
+  laser power.
+
 ### Other features that change the part fan
 
 - [`PROBING_FANS_OFF`](/docs/settings/probes.html#PROBING_FANS_OFF) stops the part fans while probing, to reduce
