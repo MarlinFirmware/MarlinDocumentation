@@ -93,7 +93,7 @@ Options in the `kinematics` section of the Marlin configuration files.
 
 ## Kinematic Types
 
-Marlin always runs one kinematic type. Cartesian is the default, and every other type is chosen by enabling one option in `Configuration.h`. Delta, SCARA, TPARA, Polar and Polargraph are the *kinematic* types: Marlin cuts each straight line into short segments and converts every segment to motor positions, so they need `CLASSIC_JERK` (see below). The rest need no segmentation.
+Marlin always runs one kinematic type. Cartesian is the default, and every other type is chosen by enabling one option in `Configuration.h`. Delta, Rotary Delta, SCARA, TPARA, Polar and Polargraph are the *kinematic* types: Marlin cuts each straight line into short segments and converts every segment to motor positions, so they need `CLASSIC_JERK` (see below). The rest need no segmentation.
 
 | Type | Option | How it moves |
 |------|--------|--------------|
@@ -101,6 +101,7 @@ Marlin always runs one kinematic type. Cartesian is the default, and every other
 | Core (CoreXY, CoreXZ, CoreYZ) | `COREXY` and variants | Two motors share the work of two axes through one belt loop. A pure X or Y move turns both motors. See [CoreXY printers](/docs/printers/corexy.html). |
 | Markforged | `MARKFORGED_XY`, `MARKFORGED_YX` | A Core-like belt path with a different motor arrangement. |
 | Delta | `DELTA` | Three vertical carriages move an effector through six rods. See the [Delta settings](/docs/settings/delta.html) and [Delta printers](/docs/printers/delta.html). |
+| Rotary Delta (beta) | `ROTARY_DELTA` | Three motors on a fixed base swing three arms, and rods from the arms carry the effector. See [Rotary Delta printers](/docs/printers/rotary_delta.html) and [Rotary Delta settings](/docs/settings/rotary_delta.html). |
 | SCARA | `SCARA` | Two joints swing an upper arm and a forearm in the XY plane. See [SCARA printers](/docs/printers/scara.html) and [SCARA settings](/docs/settings/scara.html). |
 | TPARA | `AXEL_TPARA` | A three-joint arm (base rotation, shoulder, elbow) that moves the nozzle in all three axes. See [SCARA printers](/docs/printers/scara.html#tpara) and [TPARA settings](/docs/settings/tpara.html). |
 | Polar | `POLAR` | One axis moves the nozzle along a radius and another rotates it around the center. See [Polar printers](/docs/printers/polar.html) and [Polar settings](/docs/settings/polar.html). |
@@ -132,6 +133,7 @@ The X, Y, and Z parameters of `M201`, `M203`, and `M205` map to the motors as fo
 | Cartesian | X axis | Y axis | Z axis | mm |
 | CoreXY / Markforged | Motor A | Motor B | Z axis | mm of belt |
 | Delta | Tower A carriage | Tower B carriage | Tower C carriage | mm of carriage travel |
+| Rotary Delta | Arm A | Arm B | Arm C | degrees |
 | SCARA | Shoulder joint | Elbow motor¹ | Z axis | degrees (Z in mm) |
 | TPARA | Base rotation | Shoulder joint | Elbow joint | degrees |
 | Polar | Radius | Rotation | Z axis | mm / degrees |
@@ -149,8 +151,8 @@ On CoreXY a pure X or pure Y move turns both motors at the same speed as the noz
 - A carriage can move much faster than the nozzle. When the nozzle moves horizontally toward or away from a tower, that carriage moves at about `tan(θ)` times the nozzle speed, where θ is the rod angle from vertical. Near the edge of the bed, where the rods are flatter, this can be 1.5–2× the nozzle speed, and carriage accelerations can be higher still. Leave enough headroom in `M203` and `M201`, or moves near the edge will be slowed down.
 - Set `M204` (nozzle acceleration) to the value you actually want to print with, and set `M201` (carriage acceleration) high enough that it rarely limits normal moves. If `M201` is close to `M204`, the effective acceleration will change across the bed.
 
-### Jerk on Delta, SCARA, and Polar
+### Jerk on Delta, Rotary Delta, SCARA, and Polar
 
 Junction Deviation is not supported on these machines (or on TPARA and Polargraph), so `CLASSIC_JERK` must be enabled; Marlin stops the build with an error otherwise. Jerk on these machines is the largest instant change in **motor** speed allowed between two segments.
 
-Marlin splits every straight line into short segments (`DEFAULT_SEGMENTS_PER_SECOND`, or `M665 S` on [Delta](/docs/gcode/M665.html) and [SCARA](/docs/gcode/M665-scara.html)) and converts each one to motor moves. A SCARA never makes segments shorter than 0.5mm, so slow moves get fewer segments per second than that setting. Even when the nozzle moves in a straight line at constant speed, the motor speeds change a little from one segment to the next. If jerk is too low, the planner slows down at every segment boundary and motion becomes jerky or "stop-and-go." Most example delta configurations use 5–10mm/s for all three towers. If motion is choppy, raise jerk before you change the segment rate.
+Marlin splits every straight line into short segments (`DEFAULT_SEGMENTS_PER_SECOND`, or `M665 S` on [Delta](/docs/gcode/M665.html), [Rotary Delta](/docs/gcode/M665-rotary-delta.html), and [SCARA](/docs/gcode/M665-scara.html)) and converts each one to motor moves. A SCARA never makes segments shorter than 0.5mm, so slow moves get fewer segments per second than that setting. Even when the nozzle moves in a straight line at constant speed, the motor speeds change a little from one segment to the next. If jerk is too low, the planner slows down at every segment boundary and motion becomes jerky or "stop-and-go." Most example delta configurations use 5–10mm/s for all three towers. If motion is choppy, raise jerk before you change the segment rate.
