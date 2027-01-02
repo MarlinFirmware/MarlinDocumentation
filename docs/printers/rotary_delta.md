@@ -111,8 +111,10 @@ These are known issues in the beta:
 
 ## Example Configurations
 
-Two examples, the IcePick Delta and a Rotary Delta for the [Marlin Simulator](simulator.html), are in
-[Configurations#1361](https://github.com/MarlinFirmware/Configurations/pull/1361), which has not been merged yet.
+- [IcePick Delta](https://github.com/MarlinFirmware/Configurations/tree/bugfix-2.1.x/config/examples/RotaryDelta/IcePick).
+  This configuration has not been run on a real IcePick Delta.
+- [Rotary Delta](https://github.com/MarlinFirmware/Configurations/tree/bugfix-2.1.x/config/examples/Simulator/Rotary%20Delta)
+  for the [Marlin Simulator](simulator.html).
 
 ## Related
 
