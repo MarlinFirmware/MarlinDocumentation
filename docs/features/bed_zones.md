@@ -112,10 +112,11 @@ outer ring of zones (`0b1111100110011111`) and one for the 2 × 2 center (`0b000
 | Heat the active zones to 60°C | `M140 S60` |
 | Heat zone 2 only | `M140 S60 A2` |
 | Heat zones 0 and 2 and wait for them | `M190 S60 K5` |
-| Turn off all zones of a 4-zone bed | `M140 S0 K15` |
+| Turn off the whole bed | `M140 S0` |
+| Turn off zone 2 only | `M140 S0 A2` |
 
 Changing the active zones with `M142` doesn't change any zone's target. A zone you heated keeps heating until you set
-its target to 0, for example with `M140 S0 A<zone>`. `M140 S0` alone turns off only the active zones.
+its target to 0. `M140 S0` turns off every zone, active or not, so normal end G-code turns off the whole bed.
 
 In a slicer's start G-code, put `M142` before the bed heating commands, so the same G-code heats the right zones
 whatever was active before. For example, for a print that fits on the front half of the bed:
