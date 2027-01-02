@@ -54,7 +54,7 @@ G1 Z0.2 F60 ; Move Z down 0.2mm at 60 mm/min
 
 ## Command Categories
 
-Every G-code page, organized by category (268 pages).
+Every G-code page, organized by category (269 pages).
 
 ### Motion
 
@@ -185,6 +185,7 @@ Heaters, fans, and temperature control.
 | [M109](/docs/gcode/M109.html) | Wait for Hotend Temperature | - |
 | [M140](/docs/gcode/M140.html) | Set Bed Temperature | - |
 | [M141](/docs/gcode/M141.html) | Set Chamber Temperature | - |
+| [M142](/docs/gcode/M142.html) | Select Bed Zones | 2.1.3.2 |
 | [M143](/docs/gcode/M143.html) | Set Laser Cooler Temperature | 2.0.8 |
 | [M190](/docs/gcode/M190.html) | Wait for Bed Temperature | - |
 | [M191](/docs/gcode/M191.html) | Wait for Chamber Temperature | - |
