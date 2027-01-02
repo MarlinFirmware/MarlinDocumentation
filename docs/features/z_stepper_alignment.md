@@ -109,6 +109,10 @@ For three or four steppers the points go to the corners (and, with
 three, one edge center), and `Z_STEPPERS_ORIENTATION` chooses which corner is first. The diagram in
 `Configuration_adv.h` above that option shows the four layouts.
 
+With four steppers the points go clockwise, seen from above. With the default `0`, Z1 is front left, Z2 back left,
+Z3 back right and Z4 front right. Up to version 2.1.3.1 the diagram showed Z2 and Z4 the wrong way round. If
+your motors are wired to match it, set the points yourself with `Z_STEPPER_ALIGN_XY`.
+
 ### Z_STEPPER_ALIGN_STEPPER_XY
 
 With three or four Z motors you can also tell Marlin where the lead screws actually are. Define
