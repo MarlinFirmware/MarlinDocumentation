@@ -108,7 +108,7 @@ Send `M907` alone on a PWM or SPI board to print the current settings.
 For the DAC, [`M909`](/docs/gcode/M909.html) prints each channel's percentage and current in amps and
 [`M910`](/docs/gcode/M910.html) writes the present values to the DAC chip's own memory.
 
-On the LCD, the PWM kind has a **Drive Strength** menu under Advanced Settings with an entry for each channel
+On the LCD, the PWM kind has a **Drive Strength** menu under **Configuration > Motion** (**Advanced Settings** in 2.1.3.1 and earlier) with an entry for each channel
 (100 to 2000 mA). DAC boards have the same menu with a percent for each driver and a **DAC EEPROM Write** item.
 SPI and I2C boards have no MarlinUI menu for this.
 

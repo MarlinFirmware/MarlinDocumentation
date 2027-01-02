@@ -194,7 +194,8 @@ applied.
 ### From the LCD
 
 With [`PID_AUTOTUNE_MENU`](/docs/settings/pid_temp.html#PID_AUTOTUNE_MENU) enabled, the menu
-**Configuration > Advanced Settings > Temperature** gains an `Autotune E1 PID` entry (one per hotend when
+**Configuration > Temperature > Heater Tuning** (**Configuration > Advanced Settings > Temperature** in 2.1.3.1
+and earlier) gains an `Autotune E1 PID` entry (one per hotend when
 [`PID_PARAMS_PER_HOTEND`](/docs/settings/hotend_temp.html#PID_PARAMS_PER_HOTEND) is enabled), plus
 `Autotune Bed PID` and `Autotune Chamber PID` when those heaters use PID. Set the fan speed from the Tune or
 Temperature menu first. Turn the encoder to pick the tuning temperature (it starts at the Preheat 1 temperature) and

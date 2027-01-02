@@ -120,8 +120,9 @@ settings are reset to defaults. Without it, resetting to defaults removes the pa
 
 ### From the LCD
 
-Open **Advanced Settings** › **Password Settings**. If a password is already set, you must enter it first; a wrong
-code sends you back to **Advanced Settings** and locks the printer (see [Pitfalls](#pitfalls)). The menu has:
+Open **Configuration** › **System** › **Password Settings** (**Configuration** › **Advanced Settings** › **Password
+Settings** in 2.1.3.1 and earlier; see [menu layout](/docs/features/displays.html#the-configuration-menu)). If a password is already set, you must enter it first;
+a wrong code sends you back to **System** (**Advanced Settings** in 2.1.3.1) and locks the printer (see [Pitfalls](#pitfalls)). The menu has:
 
 - **Set/Edit Password**: opens the **Edit Password** screen. Turn the knob to pick a digit from 0 to 9 on the
   **Enter Digit** line and click to accept it. The line shows which digit you are on, and the entered digits replace

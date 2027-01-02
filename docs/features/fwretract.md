@@ -196,7 +196,8 @@ New values take effect at the next `G10` or `G11`.
 
 ### From the display
 
-With the standard menus, **Configuration > Retract** holds **Auto-Retract**, **Retract mm**, **Retract V**,
+With the standard menus, **Configuration > Extruder > Retract** (**Configuration > Retract** in 2.1.3.1 and
+earlier) holds **Auto-Retract**, **Retract mm**, **Retract V**,
 **Hop mm**, **Unretr. mm** and **Unretract V**, plus **Swap Re.mm**, **S Unretr. mm** and **S UnRet V** on printers
 with more than one extruder. Speeds here are in mm/s. The Configuration menu is available during a print, so you can
 change retraction while you watch the result. DWIN-based displays have their own **Firmware Retract** menu with a

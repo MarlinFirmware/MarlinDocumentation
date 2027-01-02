@@ -231,8 +231,11 @@ All of them work over USB from a host, from the SD card and from the LCD. On a M
 
 - **Configuration** ▸ **Store Settings**, **Load Settings** and **Restore Defaults** are at the end of the menu.
   **Load Settings** and **Restore Defaults** are hidden while the printer is busy. **Store Settings** stays.
-- **Configuration** ▸ **Advanced Settings** ▸ **Initialize EEPROM** asks **Initialize EEPROM?** with **Init** and
-  **Cancel**. It is left out with [`SLIM_LCD_MENUS`](/docs/settings/interface.html#SLIM_LCD_MENUS).
+- **Configuration** ▸ **Restore Defaults** asks **Restore Defaults?** with **Reset** and **Cancel**. In 2.1.3.1 and
+  earlier it acts at once, without asking.
+- **Configuration** ▸ **Initialize EEPROM**, after **Restore Defaults**, asks **Initialize EEPROM?** with **Init** and
+  **Cancel**. It is left out with [`SLIM_LCD_MENUS`](/docs/settings/interface.html#SLIM_LCD_MENUS). In 2.1.3.1 and
+  earlier it is under **Configuration** ▸ **Advanced Settings** ([menu layout](/docs/features/displays.html#the-configuration-menu)).
 - Several other menus have their own **Store Settings** item: probe and leveling, delta calibration, password.
 
 A successful store shows **Settings Stored** on the status line. With a buzzer, a good result gives the "okay" beep
